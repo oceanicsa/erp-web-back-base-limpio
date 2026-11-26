@@ -1,0 +1,7 @@
+{{ cuerpo }}
+
+Equipo Unno ERP
+Oceanic Software Empresarial
+
+Este es un mensaje automático, por favor no responda a este correo.
+© {{ year }} Oceanic Software Empresarial

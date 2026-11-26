@@ -1,0 +1,134 @@
+{# prettier-ignore #}
+{# @formatter:off #}
+{% extends "pdf_templates/base.html" %}
+{% load number_format %}
+
+{% block title %}Movimiento - {{ documento.prefijo }}{{ documento.numero_documento }}{% endblock %}
+
+{% block content %}
+
+{% block extra_css %}
+<style>
+    @page {
+        size: letter;
+        @bottom-right {
+            content: "Página " counter(page) " de " counter(pages);
+            font-size: 8.5pt;
+            color: #555;
+        }
+    }
+    .items-table {
+        page-break-inside: auto !important;
+    }
+    .items-table tr {
+        page-break-inside: avoid !important;
+        page-break-after: auto !important;
+    }
+    .items-table thead {
+        display: table-header-group;
+    }
+    .items-table tfoot {
+        display: table-footer-group;
+    }
+</style>
+{% endblock %}
+
+<!-- ========== HEADER CON LOGO, TITULO Y INFO DOCUMENTO ========== -->
+<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+    <!-- LOGO (IZQUIERDA) -->
+    <div style="flex: 0 0 20%; align-self: flex-start;">
+        {% include "pdf_templates/snippets/logo_empresa_slot.html" with logo_h=100 logo_w=100 %}
+    </div>
+
+    <!-- NOMBRE EMPRESA Y TITULO (CENTRADO EN LA MITAD) -->
+    <div style="flex: 1; text-align: center; min-width: 0; padding: 0 10px; align-self: flex-start;">
+        <div style="font-size: 14pt; font-weight: bold; margin-bottom: 3px; word-wrap: break-word; overflow-wrap: break-word; hyphens: auto; line-height: 1.3;">{{ empresa.razon_social}}</div>
+        <div style="font-size: 11pt; font-weight: bold;">Entrada a bodega</div>
+    </div>
+
+    <!-- INFO DOCUMENTO (DERECHA, MÁS ABAJO) -->
+    <div style="flex: 0 0 30%; text-align: right; align-self: flex-start; margin-top: 35px;">
+        <div style="font-size: 8pt; margin-bottom: 3px;"><strong>Número</strong> {{ documento.prefijo }} - {{ documento.numero_documento }}</div>
+        <div style="font-size: 7.5pt; margin-bottom: 3px;"><strong>Fecha Documento:</strong> {{ documento.fecha|date:"d/m/Y" }}</div>
+        <div style="font-size: 7.5pt; margin-bottom: 3px;"><strong>Tercero</strong> {{ adquiriente.identificacion|default:"0" }} {{ adquiriente.razon_social|default:"" }}</div>
+        <div style="font-size: 7.5pt; margin-bottom: 3px;">Fecha Impresion Documenta {{ documento.created_at|date:"d/m/Y" }}</div>
+    </div>
+</div>
+
+<!-- ========== DATOS DEL EMISOR Y TERCERO ========== -->
+<div style="display: flex; gap: 10px; margin-bottom: 8px;">
+    <!-- EMISOR -->
+    <div style="flex: 1; border: 1px solid #bdc3c7;">
+        <div style="background-color: #e8ecf0; color: #374151; padding: 3px 6px; font-weight: bold; font-size: 8.5pt;">Datos del Emisor</div>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 8px; padding: 6px; font-size: 7pt;">
+            <div><strong>{{ empresa|etiqueta_nit_empresa }}:</strong> {{ empresa.nit|default:"N/A"|formato_nit }}</div>
+            <div><strong>Dirección:</strong> {{ empresa.direccion|default:"N/A" }}</div>
+            <div><strong>Teléfono:</strong> {{ empresa.telefono|default:"N/A" }}</div>
+            <div><strong>E-mail:</strong> {{ empresa.email|default:"N/A" }}</div>
+        </div>
+    </div>
+    <!-- TERCERO -->
+    <div style="flex: 1; border: 1px solid #bdc3c7;">
+        <div style="background-color: #e8ecf0; color: #374151; padding: 3px 6px; font-weight: bold; font-size: 8.5pt;">Datos del Tercero</div>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 8px; padding: 6px; font-size: 7pt;">
+            <div><strong>NIT:</strong> {{ adquiriente.identificacion|default:"N/A" }}</div>
+            <div><strong>Dirección:</strong> {{ adquiriente.direccion|default:"N/A" }}</div>
+            <div><strong>Teléfono:</strong> {{ adquiriente.telefono|default:"N/A" }}</div>
+            <div><strong>E-mail:</strong> {{ adquiriente.email|default:"N/A" }}</div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== OBSERVACIONES (ANTES DE LA TABLA) ========== -->
+{% if documento.observaciones %}
+<div style="text-align: left; margin-bottom: 8px;">
+    <div style="font-size: 7.5pt;"><strong>Observaciones:</strong> {{ documento.observaciones|observaciones_impresion }}</div>
+</div>
+{% endif %}
+
+<!-- ========== TABLA DE ITEMS (7 COLUMNAS) ========== -->
+<table class="items-table" style="width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 7pt;">
+    <thead>
+        <tr style="background-color: #e8ecf0; color: #374151; font-weight: bold;">
+            <th style="padding: 4px 3px; text-align: center; border: 1px solid #d1d5db; width: 8%;">Bod</th>
+            <th style="padding: 4px 3px; text-align: left; border: 1px solid #d1d5db; width: 12%;">Producto</th>
+            <th style="padding: 4px 3px; text-align: left; border: 1px solid #d1d5db; width: 30%;">Descripcion</th>
+            <th style="padding: 4px 3px; text-align: right; border: 1px solid #d1d5db; width: 10%;">Cantidad</th>
+            <th style="padding: 4px 3px; text-align: center; border: 1px solid #d1d5db; width: 8%;">Und</th>
+            <th style="padding: 4px 3px; text-align: right; border: 1px solid #d1d5db; width: 15%;">Vr.Unitario</th>
+            <th style="padding: 4px 3px; text-align: right; border: 1px solid #d1d5db; width: 17%;">Valor Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td style="padding: 3px; text-align: center; border: 1px solid #bdc3c7;">{{ item.bodega.codigo|default:"01" }}</td>
+            <td style="padding: 3px; border: 1px solid #bdc3c7;">{{ item.producto.codigo|default:"-" }}</td>
+            <td style="padding: 3px; border: 1px solid #bdc3c7;">{{ item.producto.descripcion }}</td>
+            <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">{{ item.cantidad_fmt }}</td>
+            <td style="padding: 3px; text-align: center; border: 1px solid #bdc3c7;">{{ item.producto.unidad_medida.codigo|default:"UND" }}</td>
+            <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">{{ item.precio_unitario_fmt }}</td>
+            <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7; font-weight: bold;">{{ item.tot_gran_total_fmt }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- ========== TOTALES (SOLO TOTAL) ========== -->
+<div style="display: flex; justify-content: flex-end; margin-bottom: 10px;">
+    <div style="width: 32%; text-align: right; font-size: 8pt;">
+        <div style="display: flex; justify-content: space-between; padding: 4px 0; border-top: 2px solid #d1d5db; border-bottom: 2px solid #d1d5db; font-size: 9pt; font-weight: bold;">
+            <span><strong>Total Documento</strong></span>
+            <span><strong>{{ documento_totales_fmt.tot_gran_total }}</strong></span>
+        </div>
+    </div>
+</div>
+
+<!-- ========== USUARIO QUE ELABORO DOCUMENTO ========== -->
+<div style="margin-bottom: 5px;">
+    <div style="padding: 4px 0; font-size: 7pt;">
+        <strong>Usuario que elaboro Documento</strong> {{ usuario_elaboro|default:"N/A" }}
+    </div>
+</div>
+
+{% endblock %}

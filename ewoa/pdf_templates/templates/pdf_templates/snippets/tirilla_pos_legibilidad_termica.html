@@ -1,0 +1,82 @@
+  /* Legibilidad en impresora térmica: negro puro; negrita solo en totales destacados */
+  body {
+    color: #000;
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: {{ ancho_impresion_util_mm }}mm !important;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+
+  .items-table {
+    width: 100%;
+    max-width: 100%;
+  }
+  .items-table td,
+  .items-table th {
+    padding-left: 1px;
+    padding-right: 1px;
+    overflow-wrap: anywhere;
+    word-wrap: break-word;
+  }
+
+  .col-prod { width: 38%; text-align: left; word-wrap: break-word; overflow-wrap: anywhere; }
+  .col-cant { width: 15%; font-size: {{ precuenta_tipografia.body }}; text-align: right; }
+  .col-unit { width: 22%; font-size: {{ precuenta_tipografia.body }}; text-align: right; }
+  .col-price {
+    width: 20%;
+    font-size: {{ precuenta_tipografia.body }};
+    text-align: right;
+  }
+  .col-total { width: 25%; font-size: {{ precuenta_tipografia.body }}; text-align: right; }
+
+  .items-table.cols-3 .col-prod {
+    width: 38%;
+    text-align: left;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+  }
+  .items-table.cols-3 .col-cant {
+    width: 14%;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .items-table.cols-3 .col-total {
+    width: 48%;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    padding-right: 0 !important;
+  }
+  .items-table.cols-3 thead th.col-total {
+    text-align: right;
+  }
+  .items-table.cols-3 td.col-total,
+  .items-table.cols-3 th.col-total {
+    overflow-wrap: normal;
+    word-wrap: normal;
+  }
+
+  .items-table tbody tr.cuadre-fp-detail td,
+  .items-table tbody tr.recibo-row td {
+    font-size: {{ precuenta_tipografia.body }};
+    font-weight: 400;
+    color: #000;
+  }
+  .items-table tbody tr.cuadre-fp-detail td.col-total,
+  .items-table tbody tr.recibo-row td.col-total {
+    font-weight: 700;
+  }
+
+  .tirilla-kv-row.bold .tirilla-kv-val,
+  .tirilla-kv-val.total-pay,
+  .total-pay,
+  .total-box-value,
+  .kv-value.total-cierre-neto,
+  .fp-detail.bold > span,
+  .items-table tbody tr.cuadre-fp-main td.col-total {
+    font-weight: 700;
+    color: #000;
+  }
+  .items-table tbody tr.cuadre-fp-main td.col-cant {
+    font-weight: 400;
+  }

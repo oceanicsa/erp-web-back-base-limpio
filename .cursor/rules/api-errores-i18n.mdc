@@ -1,0 +1,44 @@
+---
+description: Errores API tenant — segundo idioma (es/en) con Django gettext
+alwaysApply: true
+---
+
+# API — mensajes de error e i18n (`erp-web-back`)
+
+## Cómo funciona
+
+- Idioma por request: `LocaleMiddleware` + cabecera **`Accept-Language`** (p. ej. `en`, `en-US`).
+- `LANGUAGE_CODE` por defecto: **es** (`config/settings/base.py`).
+- Traducciones: **`locale/en/LC_MESSAGES/django.po`** → compilar con
+  `python manage_prod.py compilemessages -l en` (o en deploy).
+
+## Qué debe hacer el agente al crear errores API
+
+1. Textos visibles al usuario (`message`, `solution`, `errors[].message`) en **español** en código.
+2. Envolver con **`from django.utils.translation import gettext as _`**:
+   - Clases en `ewoa/**/errors/errores_*.py` (como `errores_gasto_documento.py`, `errores_separado_abono.py`).
+   - Mensajes dinámicos: `_("Saldo: %(x)s.") % {"x": valor}` **antes** de pasarlos al error.
+3. Añadir **msgid** equivalente en `locale/en/LC_MESSAGES/django.po` con `msgstr` en inglés.
+4. Test de referencia: `ewoa/users/tests/test_locale_en.py` (patrón `translation.override("en")`).
+
+## Contrato JSON (front)
+
+```json
+{
+  "message": "…",
+  "errors": [
+    {
+      "code": "SEPAB_001",
+      "message": "…",
+      "solution": "…",
+      "field": "…"
+    }
+  ]
+}
+```
+
+El front muestra `message` / `solution`; no traduce códigos por catálogo propio salvo casos puntuales (p. ej. proceso diario).
+
+## Referencia
+
+- Módulo Separados: códigos `SEPAB_*`, doc front `docs/modulo-separados-api.md`.

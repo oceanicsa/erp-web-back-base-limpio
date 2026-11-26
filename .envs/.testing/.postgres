@@ -1,0 +1,12 @@
+# PostgreSQL - Testing (RDS vía PgBouncer)
+# ------------------------------------------------------------------------------
+# Instancia RDS = ewoa (PRODUCCIÓN). NO confundir con ewoa-test (stacks operaciones/testing_2).
+# Django -> PgBouncer; PgBouncer -> RDS (POSTGRES_HOST)
+POSTGRES_HOST=ewoa.cfmoeo9wpfuc.us-east-2.rds.amazonaws.com
+POSTGRES_PORT=5432
+POSTGRES_DB=ewoa_test
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=ocsxxi2026
+ADMIN_POSTGRES_DB=ewoa_test
+ADMIN_POSTGRES_USER=postgres
+ADMIN_POSTGRES_PASSWORD=ocsxxi2026

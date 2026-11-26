@@ -1,0 +1,65 @@
+{% load number_format %}
+{% for nodo in nodos %}
+{% if nivel == 0 %}
+<div class="bg-cli">
+    <table style="width: 100%; border-collapse: collapse; font-size: 7pt; border: 1px solid #d4d4d4; border-radius: 6px; overflow: hidden;">
+        <tr style="background: {% if nodo.es_mayor %}#f8fafc{% else %}#fff{% endif %};">
+            <td style="padding: 6px 4px; width: 14%; font-weight: 700; font-family: monospace; color: #334155;">{{ nodo.cuenta }}</td>
+            <td style="padding: 6px 4px; width: 56%; font-weight: 700; color: #334155;">{{ nodo.nombre_cuenta }}</td>
+            <td style="padding: 6px 4px; width: 30%; text-align: right; font-weight: 700; font-family: 'Courier New', monospace; color: #1e3a5f;">{{ nodo.saldo_final|formato_colombiano:2 }}</td>
+        </tr>
+    </table>
+    {% if nodo.hijos %}
+    <div class="bg-det-bloque">
+        <table class="bg-det-main">
+            <thead>
+                <tr style="background: #f1f5f9; color: #1e3a5f;">
+                    <th style="padding: 5px 4px; text-align: left; width: 18%;">Cuenta</th>
+                    <th style="padding: 5px 4px; text-align: left; width: 52%;">Nombre</th>
+                    <th style="padding: 5px 4px; text-align: right; width: 30%;">Saldo final</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% include "pdf_templates/snippets/balance_general_arbol.html" with nodos=nodo.hijos nivel=nivel|add:1 only %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</div>
+{% else %}
+<tr class="bg-fila-cuenta" style="background: {% if nodo.es_mayor %}#f8fafc{% else %}#fff{% endif %}; border-bottom: 1px solid #e2e8f0;">
+    <td style="padding: 6px 4px; vertical-align: top; font-family: monospace; font-weight: {% if nodo.es_mayor %}700{% else %}500{% endif %}; color: #334155;">
+        {% if nodo.es_tercero and nodo.nit %}{{ nodo.nit }}{% else %}{{ nodo.cuenta }}{% endif %}
+    </td>
+    <td style="padding: 6px 4px; vertical-align: top; color: {% if nodo.es_tercero %}#64748b{% else %}#334155{% endif %}; font-style: {% if nodo.es_tercero %}italic{% else %}normal{% endif %}; font-weight: {% if nodo.es_mayor %}700{% else %}400{% endif %};">
+        {% if nodo.es_tercero %}{{ nodo.nit_descripcion }}{% else %}{{ nodo.nombre_cuenta }}{% endif %}
+    </td>
+    <td style="padding: 6px 4px; text-align: right; vertical-align: top; font-family: 'Courier New', monospace; font-weight: {% if nodo.es_mayor %}700{% else %}600{% endif %}; color: #1e3a5f;">
+        {{ nodo.saldo_final|formato_colombiano:2 }}
+    </td>
+</tr>
+{% if nodo.hijos %}
+<tr>
+    <td colspan="3" class="bg-hijos-wrap">
+        {% if nodo.es_mayor %}
+        <div class="bg-hijos-title">Subcuentas</div>
+        {% elif nodo.es_tercero == False %}
+        <div class="bg-hijos-title">Detalle</div>
+        {% endif %}
+        <table class="bg-hijos">
+            <thead>
+                <tr>
+                    <th style="padding: 5px 4px; text-align: left; width: 18%;">Cuenta</th>
+                    <th style="padding: 5px 4px; text-align: left; width: 52%;">Nombre</th>
+                    <th style="padding: 5px 4px; text-align: right; width: 30%;">Saldo final</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% include "pdf_templates/snippets/balance_general_arbol.html" with nodos=nodo.hijos nivel=nivel|add:1 only %}
+            </tbody>
+        </table>
+    </td>
+</tr>
+{% endif %}
+{% endif %}
+{% endfor %}

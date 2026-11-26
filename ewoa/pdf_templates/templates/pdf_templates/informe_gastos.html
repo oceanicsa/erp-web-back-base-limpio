@@ -1,0 +1,211 @@
+{% extends "pdf_templates/base_informe.html" %}
+{% load number_format %}
+
+{% block title %}Informe de gastos{% endblock %}
+
+{% block titulo_informe_estilo %}display: inline-block; background: #e8ecf0; color: #1e3a5f; border: 1px solid #d1d5db; padding: 8px 35px; border-radius: 6px; font-size: 11pt; font-weight: 700; letter-spacing: 0.3px;{% endblock %}
+
+{% block titulo_informe %}{{ titulo_informe|default:"Informe de gastos" }}{% endblock %}
+
+{% block subtitulo_informe %}
+{% if filtros.fecha %}
+<div style="font-size: 8pt; color: #1e3a5f; margin-top: 6px; font-weight: 600;">{{ filtros.fecha }}</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    @page { size: letter; margin: 10mm 8mm 12mm 8mm; }
+    .gastos-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        font-size: 7pt;
+        border: 1px solid #e2e8f0;
+    }
+    .gastos-table thead { display: table-header-group; }
+    .gastos-table tr { page-break-inside: avoid; }
+    .gastos-table th, .gastos-table td {
+        padding: 3px 4px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    .gastos-table thead th {
+        font-weight: 600;
+        color: #1e3a5f;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .cat-header { background: #e8ecf0; color: #1e3a5f; font-weight: 700; }
+    .cat-subtotal {
+        background: #e2e8f0;
+        font-weight: 700;
+        color: #1e3a5f;
+        border-top: 1px solid #cbd5e1;
+    }
+    .fila-totales {
+        background: linear-gradient(to right, #e2e8f0, #f1f5f9);
+        border-top: 1px solid #d1d5db;
+        font-weight: 700;
+        color: #1e3a5f;
+    }
+    .fila-totales td { color: #1e3a5f; }
+    .total-registros {
+        margin-top: 8px;
+        font-size: 9pt;
+        font-weight: 700;
+        color: #1e3a5f;
+        text-align: center;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+{% if filtros_filas %}
+<div style="border-radius: 6px; overflow: hidden; margin: 8px 0 6px 0; font-size: 7pt; border: 1px solid #e2e8f0;">
+    <table style="width: 100%; border-collapse: collapse; background: #fff;">
+        {% for l1, v1, l2, v2 in filtros_filas %}
+        <tr>
+            {% if l1 %}
+            <td style="padding: 5px 10px; width: 18%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">{{ l1 }}</td>
+            <td style="padding: 5px 10px; width: 32%; color: #334155; border-bottom: 1px solid #e2e8f0;">{{ v1 }}</td>
+            {% else %}
+            <td colspan="2" style="border-bottom: 1px solid #e2e8f0;"></td>
+            {% endif %}
+            {% if l2 %}
+            <td style="padding: 5px 10px; width: 18%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">{{ l2 }}</td>
+            <td style="padding: 5px 10px; color: #334155; border-bottom: 1px solid #e2e8f0;">{{ v2 }}</td>
+            {% else %}
+            <td colspan="2" style="border-bottom: 1px solid #e2e8f0;"></td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endif %}
+
+{% if sin_datos %}
+<div style="padding: 16px; text-align: center; color: #64748b; font-size: 8pt; border: 1px dashed #cbd5e1; border-radius: 6px;">
+    {% include "pdf_templates/snippets/mensaje_informe_sin_datos.html" %}
+</div>
+{% else %}
+<table class="gastos-table">
+    <colgroup>
+        <col style="width: 30%;" />
+        <col style="width: 18%;" />
+        <col style="width: 13%;" />
+        <col style="width: 13%;" />
+        <col style="width: 13%;" />
+        <col style="width: 13%;" />
+    </colgroup>
+    <thead>
+        <tr style="background: #f1f5f9;">
+            <th style="text-align: left;">Gasto</th>
+            <th style="text-align: left;">Categoría</th>
+            <th style="text-align: right;">Valor base</th>
+            <th style="text-align: right;">IVA</th>
+            <th style="text-align: right;">Imp. consumo</th>
+            <th style="text-align: right;">Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for grupo in grupos %}
+        <tr class="cat-header">
+            <td colspan="6">Categoría: {{ grupo.categoria }}</td>
+        </tr>
+        {% for fila in grupo.filas %}
+        <tr style="border-bottom: 1px solid #e2e8f0; background: {% cycle '#fff' '#f8fafc' %};">
+            <td>{{ fila.gasto }}</td>
+            <td>{{ fila.categoria }}</td>
+            <td style="text-align: right;">{{ fila.valor_base|formato_colombiano:2 }}</td>
+            <td style="text-align: right;">{{ fila.valor_iva|formato_colombiano:2 }}</td>
+            <td style="text-align: right;">{{ fila.valor_consumo|formato_colombiano:2 }}</td>
+            <td style="text-align: right;">{{ fila.valor_total|formato_colombiano:2 }}</td>
+        </tr>
+        {% endfor %}
+        <tr class="cat-subtotal">
+            <td colspan="2">Subtotal categoría</td>
+            <td style="text-align: right;">{{ grupo.subtotales.valor_base|formato_colombiano:2 }}</td>
+            <td style="text-align: right;">{{ grupo.subtotales.valor_iva|formato_colombiano:2 }}</td>
+            <td style="text-align: right;">{{ grupo.subtotales.valor_consumo|formato_colombiano:2 }}</td>
+            <td style="text-align: right;">{{ grupo.subtotales.valor_total|formato_colombiano:2 }}</td>
+        </tr>
+        {% endfor %}
+        <tr class="fila-totales">
+            <td colspan="2">Total general</td>
+            <td style="text-align: right;">{{ totales.valor_base|formato_colombiano:2 }}</td>
+            <td style="text-align: right;">{{ totales.valor_iva|formato_colombiano:2 }}</td>
+            <td style="text-align: right;">{{ totales.valor_consumo|formato_colombiano:2 }}</td>
+            <td style="text-align: right;">{{ totales.total|formato_colombiano:2 }}</td>
+        </tr>
+    </tbody>
+</table>
+<div class="total-registros">Total registros: {{ total_registros }}</div>
+
+{# Dona estándar Oceanic (mismo layout que saldos / kardex / panel_distribucion) #}
+{% if grafico_participacion %}
+<div style="margin-top: 22px; background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%); border-radius: 12px; padding: 20px 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; page-break-inside: avoid;">
+    <div style="margin-bottom: 18px;">
+        <div style="font-size: 10pt; font-weight: 700; color: #1e3a5f; letter-spacing: 0.3px;">Distribución por categoría</div>
+        <div style="font-size: 7pt; color: #64748b; margin-top: 3px;">Participación porcentual del total de gastos por categoría</div>
+    </div>
+    <table style="width: 100%; border-collapse: collapse;">
+        <tr>
+            <td class="informe-grafico-dona" style="width: 40%; vertical-align: middle; padding: 15px;">
+                <svg viewBox="0 0 100 100" width="140" height="140" style="display: inline-block;">
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="#f1f5f9" stroke-width="12"></circle>
+                    {% for item in grafico_participacion %}
+                    <path d="{{ item.arc_path }}" fill="none" stroke="{{ item.color }}" stroke-width="12"></path>
+                    {% endfor %}
+                    <circle cx="50" cy="50" r="30" fill="white"></circle>
+                </svg>
+                <div class="informe-grafico-dona__centro" style="margin-top: -95px; position: relative;">
+                    <div style="font-size: 7pt; color: #94a3b8; font-weight: 500;">Total</div>
+                    <div style="font-size: 14pt; font-weight: 800; color: #1e3a5f; margin-top: 2px;">{{ grafico_participacion|length }}</div>
+                    <div style="font-size: 6pt; color: #94a3b8; margin-top: 1px;">categorías</div>
+                </div>
+                <div style="height: 50px;"></div>
+            </td>
+            <td style="width: 60%; vertical-align: middle; padding: 10px 15px;">
+                {% for item in grafico_participacion %}
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: {% if forloop.last %}0{% else %}8{% endif %}px;">
+                    <tr>
+                        <td style="background: linear-gradient(135deg, {{ item.bg_light }} 0%, {{ item.bg_dark }} 100%); border-radius: 8px; padding: 10px 14px; border-left: 4px solid {{ item.color }};">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 65%; vertical-align: middle;">
+                                        <div style="font-size: 6pt; color: {{ item.color_claro }}; font-weight: 600; letter-spacing: 0.5px;">{{ item.categoria }}</div>
+                                        <div style="font-size: 11pt; font-weight: 800; color: {{ item.color_oscuro }}; margin-top: 2px;">$ {{ item.valor_fmt }}</div>
+                                    </td>
+                                    <td style="width: 35%; text-align: right; vertical-align: middle;">
+                                        <div style="display: inline-block; background: {{ item.color }}; color: white; padding: 5px 10px; border-radius: 15px; font-size: 9pt; font-weight: 700;">
+                                            {{ item.porcentaje }}%
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+                {% endfor %}
+                <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                    <tr>
+                        <td style="padding: 0;">
+                            <div style="background: #f1f5f9; border-radius: 6px; height: 10px; overflow: hidden;">
+                                <table style="width: 100%; border-collapse: collapse; height: 10px;">
+                                    <tr>
+                                        {% for item in grafico_participacion %}
+                                        <td style="width: {{ item.porcentaje }}%; background: linear-gradient(90deg, {{ item.color }}, {{ item.color_gradiente }}); height: 10px; padding: 0;"></td>
+                                        {% endfor %}
+                                    </tr>
+                                </table>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

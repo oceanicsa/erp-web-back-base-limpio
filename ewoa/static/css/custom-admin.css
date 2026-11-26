@@ -1,0 +1,23 @@
+body {
+  background-color: lightgray;
+  font-size: 14px;
+  font-family: monospace, sans-serif;
+}
+
+a {
+  color: black;
+}
+
+a.grp-section {
+  color: #333;
+}
+
+.grp-collapse.grp-open > h2.grp-collapse-handler {
+  background: black;
+  color: white;
+}
+
+.grp-collapse.grp-open > h3.grp-collapse-handler {
+  background: darkgray;
+  color: lightgray;
+}

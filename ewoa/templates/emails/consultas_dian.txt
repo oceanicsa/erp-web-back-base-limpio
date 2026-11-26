@@ -1,0 +1,24 @@
+{{ saludo }}
+
+{{ intro }}
+{% if tipo == "obligaciones" and filas_obligaciones %}
+
+A continuación encontrarás un resumen del estado actual:
+{{ seccion_titulo }}
+{% for fila in filas_obligaciones %}
+Tipo de Saldo: {{ fila.tipo_saldo }}
+Cantidad: {{ fila.cantidad }}
+Valor: {{ fila.valor }}
+
+{% endfor %}{% endif %}{% if tipo == "vencimientos" and filas_vencimientos %}
+
+A continuación encontrarás un resumen del estado actual:
+{{ seccion_titulo }}
+{% for fila in filas_vencimientos %}
+Fecha: {{ fila.fecha }}
+Obligación: {{ fila.obligacion }}
+
+{% endfor %}{% endif %}
+
+Atentamente,
+{{ firma }}

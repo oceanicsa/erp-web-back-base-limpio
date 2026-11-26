@@ -1,0 +1,11 @@
+[MASTER]
+load-plugins=pylint_django
+
+[MESSAGES CONTROL]
+disable=C0114,C0116,R0903,W0613,C0103
+
+[FORMAT]
+max-line-length=88
+
+[TYPECHECK]
+ignored-modules=django,rest_framework

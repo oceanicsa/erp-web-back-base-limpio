@@ -1,0 +1,23 @@
+Hola {{ nombre_usuario }},
+
+Te damos la bienvenida a Unno de Oceanic Software Empresarial.
+
+Has sido vinculado a la empresa:
+
+{{ empresa }}
+
+Datos de acceso
+Correo: {{ correo }}
+
+
+Puedes ingresar a la plataforma desde aquí:
+
+{{ login_url }}
+
+Usa la misma contraseña que ya utilizas actualmente en Unno.
+
+Si no reconoces esta invitación, por favor comunícate con el administrador de tu empresa.
+
+Saludos,
+Equipo Unno
+Oceanic Software Empresarial

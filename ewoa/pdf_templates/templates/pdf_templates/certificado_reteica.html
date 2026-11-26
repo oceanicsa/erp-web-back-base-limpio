@@ -1,0 +1,110 @@
+{# prettier-ignore #}
+{# @formatter:off #}
+{% extends "pdf_templates/base_informe.html" %}
+{% load number_format %}
+
+{% block title %}{{ titulo_informe }}{% endblock %}
+
+{% block titulo_informe %}{{ titulo_informe }}{% endblock %}
+
+{% block subtitulo_informe %}
+{% if subtitulo_informe %}
+<div style="font-size: 8pt; color: #1e3a5f; margin-top: 6px; font-weight: 600;">{{ subtitulo_informe }}</div>
+{% endif %}
+{% endblock %}
+
+{% block titulo_informe_estilo %}display: inline-block; background: #e8ecf0; color: #1e3a5f; border: 1px solid #d1d5db; padding: 8px 35px; border-radius: 6px; font-size: 11pt; font-weight: 700; letter-spacing: 0.3px;{% endblock %}
+
+{% block extra_css %}
+<style>
+    @page { size: letter; margin: 12mm 10mm 14mm 10mm; }
+    .cert-block { page-break-after: always; }
+    .cert-block:last-child { page-break-after: auto; }
+</style>
+{% endblock %}
+
+{% block content %}
+{% if sin_datos %}
+<div style="padding: 16px; text-align: center; color: #64748b; font-size: 8pt; border: 1px dashed #cbd5e1; border-radius: 6px;">
+    {% include "pdf_templates/snippets/mensaje_informe_sin_datos.html" %}
+</div>
+{% else %}
+{% for cert in certificados %}
+<div class="cert-block" style="margin-top: 8px;">
+    <div style="border: 1px solid #d4d4d4; border-radius: 8px; overflow: hidden;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 7.5pt; background: #f8fafc;">
+            <tr>
+                <td style="padding: 6px 10px; width: 18%; font-weight: 600; color: #1e3a5f;">Agente retenedor</td>
+                <td style="padding: 6px 10px; background: #fff;" colspan="3">
+                    {{ empresa.razon_social }} — {{ empresa|etiqueta_nit_empresa }} {{ empresa.nit|default:"N/A"|formato_nit }}
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 6px 10px; font-weight: 600; color: #1e3a5f;">NIT</td>
+                <td style="padding: 6px 10px; background: #fff;">
+                    {{ cert.tercero.nit_formateado|default:cert.tercero.nit }}
+                </td>
+                <td style="padding: 6px 10px; width: 14%; font-weight: 600; color: #1e3a5f;">Expedición</td>
+                <td style="padding: 6px 10px; background: #fff; width: 28%;">{{ fecha_expedicion_fmt }} — {{ ciudad }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 6px 10px; font-weight: 600; color: #1e3a5f;">Razón social</td>
+                <td style="padding: 6px 10px; background: #fff;" colspan="3">
+                    <strong>{{ cert.tercero.razon_social }}</strong>
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 6px 10px; font-weight: 600; color: #1e3a5f;">Dirección</td>
+                <td style="padding: 6px 10px; background: #fff;" colspan="3">
+                    {{ cert.tercero.direccion|default:"—" }}
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 6px 10px; font-weight: 600; color: #1e3a5f;">Teléfono</td>
+                <td style="padding: 6px 10px; background: #fff;">
+                    {{ cert.tercero.telefono|default:"—" }}
+                </td>
+                <td style="padding: 6px 10px; font-weight: 600; color: #1e3a5f;">Cuenta retención</td>
+                <td style="padding: 6px 10px; background: #fff;">
+                    <span style="font-family: monospace; font-weight: 700;">{{ cert.cuenta_contable }}</span>
+                    {{ cert.cuenta_descripcion }}
+                </td>
+            </tr>
+        </table>
+
+        <table style="width: 100%; border-collapse: collapse; font-size: 7pt; margin-top: 0;">
+            <thead>
+                <tr style="background: #f1f5f9; color: #1e3a5f;">
+                    <th style="padding: 5px 6px; text-align: left;">Concepto</th>
+                    <th style="padding: 5px 6px; text-align: right; width: 60px;">Tarifa %</th>
+                    <th style="padding: 5px 6px; text-align: right; width: 100px;">Base</th>
+                    <th style="padding: 5px 6px; text-align: right; width: 100px;">Valor retenido</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for linea in cert.lineas %}
+                <tr style="border-bottom: 1px solid #e2e8f0; background: {% cycle '#ffffff' '#f8fafc' %};">
+                    <td style="padding: 5px 6px;">{{ linea.descripcion }}</td>
+                    <td style="padding: 5px 6px; text-align: right; font-family: 'Courier New', monospace;">{{ linea.tarifa|formato_colombiano:2 }}</td>
+                    <td style="padding: 5px 6px; text-align: right; font-family: 'Courier New', monospace;">{{ linea.base|formato_colombiano:2 }}</td>
+                    <td style="padding: 5px 6px; text-align: right; font-family: 'Courier New', monospace;">{{ linea.valor|formato_colombiano:2 }}</td>
+                </tr>
+                {% endfor %}
+                <tr style="background: #e2e8f0; font-weight: 700;">
+                    <td colspan="2" style="padding: 6px;">Total</td>
+                    <td style="padding: 6px; text-align: right; font-family: 'Courier New', monospace;">{{ cert.total_base|formato_colombiano:2 }}</td>
+                    <td style="padding: 6px; text-align: right; font-family: 'Courier New', monospace;">{{ cert.total_valor|formato_colombiano:2 }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        {% if observacion %}
+        <div style="padding: 8px 12px; font-size: 7pt; color: #475569; background: #fff; border-top: 1px solid #e2e8f0;">
+            <strong style="color: #1e3a5f;">Observación:</strong> {{ observacion|observaciones_impresion }}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+{% endif %}
+{% endblock %}

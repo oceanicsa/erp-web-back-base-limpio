@@ -1,0 +1,88 @@
+{# prettier-ignore #}
+{% extends "pdf_templates/base_informe.html" %}
+{% load number_format %}
+{% block title %}{% if data.tipo_documento_egreso == 'nota_credito' or egreso.tipo_documento_egreso == 2 %}Nota crédito CxP{% else %}Nota Credito Egreso{% endif %}{% endblock %}
+{% block extra_css %}
+<style>
+  .ce-table { width: 100%; border-collapse: collapse; font-size: 8pt; margin-top: 8px; }
+  .ce-table th, .ce-table td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; }
+  .ce-table th { background: #f1f5f9; }
+  .ce-num { text-align: right; }
+</style>
+{% endblock %}
+{% block header_informe %}
+<div style="margin-bottom: 0; padding-bottom: 10px; border-bottom: 1px solid #d1d5db;">
+  <table style="width: 100%; border-collapse: collapse; table-layout: fixed;">
+    <tr>
+      <td style="width: 16%; vertical-align: middle;">
+        {% include "pdf_templates/snippets/logo_empresa_slot.html" with logo_h=62 logo_w=62 logo_radius=True %}
+      </td>
+      <td style="width: 68%; text-align: center; vertical-align: middle; padding: 0 10px;">
+        <div style="display: inline-block; background: #e8ecf0; color: #1e3a5f; border: 1px solid #d1d5db; padding: 8px 24px; border-radius: 6px; font-size: 10.5pt; font-weight: 700;">
+          {% if data.tipo_documento_egreso == 'nota_credito' or egreso.tipo_documento_egreso == 2 %}Nota crédito CxP{% else %}Comprobante de egreso CxP{% endif %}
+        </div>
+        <div style="font-size: 8pt; color: #1e3a5f; margin-top: 6px; font-weight: 600;">
+          Número {{ data.numero_egreso|default:egreso.numero_egreso }} — {{ data.fecha|date:"d/m/Y" }}
+        </div>
+      </td>
+      <td style="width: 16%; text-align: right; vertical-align: middle;">
+        <div style="font-size: 8.8pt; font-weight: 700; color: #1e3a5f;">{{ empresa.razon_social|default:"" }}</div>
+        <div style="font-size: 7.3pt; color: #64748b;">{{ empresa|etiqueta_nit_empresa }}: {{ empresa.nit|default:""|formato_nit }}</div>
+</td>
+    </tr>
+  </table>
+</div>
+{% endblock %}
+{% block content %}
+<div style="font-size: 8.5pt; line-height: 1.5;">
+  <p><strong>Bodega:</strong> {{ data.bodega_desc|default:"" }}</p>
+  <p><strong>Proveedor / tercero:</strong> {{ data.tercero_desc|default:"" }}</p>
+  <p><strong>Descripción:</strong> {{ data.descripcion|default:"" }}</p>
+  <p><strong>Valor abonos (obligaciones):</strong> <span class="ce-num">{{ data.valor_pagado|default_if_none:0|formato_colombiano:2 }}</span>
+     &nbsp;|&nbsp; <strong>Anticipo aplicado:</strong> {{ data.valor_anticipo_aplicado|default_if_none:0|formato_colombiano:2 }}
+     &nbsp;|&nbsp; <strong>Excedente:</strong> {{ data.valor_excedente|default_if_none:0|formato_colombiano:2 }}
+  </p>
+</div>
+{% if data.valor_cuenta_bancaria %}
+<h3 style="font-size: 9pt; margin: 10px 0 4px;">Cuenta bancaria / caja</h3>
+<table class="ce-table">
+  <thead><tr><th>Cuenta bancaria / caja</th><th class="ce-num">Valor pagado</th></tr></thead>
+  <tbody>
+    {% for c in data.valor_cuenta_bancaria %}
+    <tr>
+      <td>{{ c.cuenta_bancaria_caja_desc|default:c.cuenta_bancaria_caja }}</td>
+      <td class="ce-num">{{ c.valor_pagado|formato_colombiano:2 }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% if data.obligaciones_pagadas %}
+<h3 style="font-size: 9pt; margin: 10px 0 4px;">Obligaciones pagadas</h3>
+<table class="ce-table">
+  <thead>
+    <tr>
+      <th>Prefijo</th>
+      <th>Número</th>
+      <th class="ce-num">Abonado</th>
+      <th class="ce-num">Descuento</th>
+      <th class="ce-num">Retefuente</th>
+      <th class="ce-num">Reteica</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for o in data.obligaciones_pagadas %}
+    <tr>
+      <td>{{ o.factura_prefijo|default:"" }}</td>
+      <td>{{ o.factura_numero|default:"" }}</td>
+      <td class="ce-num">{{ o.valor_pagado|formato_colombiano:2 }}</td>
+      <td class="ce-num">{{ o.valor_descuento|formato_colombiano:2 }}</td>
+      <td class="ce-num">{{ o.valor_retefuente|formato_colombiano:2 }}</td>
+      <td class="ce-num">{{ o.valor_reteica|formato_colombiano:2 }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+<p style="margin-top: 12px; font-size: 7.5pt; color: #64748b;">Usuario: {{ data.usuario|default:"" }}</p>
+{% endblock %}

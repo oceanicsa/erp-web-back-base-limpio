@@ -1,0 +1,315 @@
+{# prettier-ignore #}
+{% extends "pdf_templates/base_informe.html" %}
+{% load number_format %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    {% if not opciones.mostrarNumeracionPaginas %}
+    @page {
+        @bottom-right { content: none; }
+    }
+    {% endif %}
+
+    body {
+        font-family: {{ estilos.fontFamily|default:"Arial, Helvetica, sans-serif" }};
+        color: {{ estilos.text|default:"#1e3a5f" }};
+        background: {{ estilos.blockBg|default:"#ffffff" }};
+        {% if opciones.tamanoFuente == "pequeno" %}
+        font-size: 8pt;
+        {% elif opciones.tamanoFuente == "grande" %}
+        font-size: 10pt;
+        {% else %}
+        font-size: 9pt;
+        {% endif %}
+    }
+
+    {% if opciones.tamanoFuente == "pequeno" %}
+    .ip-tabla th, .ip-tabla td, .ip-filtros { font-size: 7pt; }
+    .ip-titulo-chip { font-size: 10pt; }
+    {% elif opciones.tamanoFuente == "grande" %}
+    .ip-tabla th, .ip-tabla td, .ip-filtros { font-size: 9pt; }
+    .ip-titulo-chip { font-size: 12pt; }
+    {% endif %}
+
+    {% if opciones.bordesTablaCompletos %}
+    .ip-tabla th, .ip-tabla td {
+        border: 1px solid {{ estilos.border|default:"#e2e8f0" }};
+    }
+    {% endif %}
+
+    .ip-encabezado-estandar {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid {{ estilos.border|default:"#d1d5db" }};
+        page-break-inside: avoid;
+    }
+
+    .ip-encabezado-estandar td {
+        vertical-align: middle;
+        border: none;
+        padding: 0 6px;
+    }
+
+    .ip-encabezado-estandar__titulo-wrap {
+        text-align: center;
+    }
+
+    .ip-encabezado-estandar__empresa {
+        text-align: right;
+    }
+
+    .ip-titulo-chip {
+        display: inline-block;
+        background: {{ estilos.tituloBg|default:"#e8ecf0" }};
+        color: {{ estilos.tituloText|default:"#1e3a5f" }};
+        border: 1px solid {{ estilos.border|default:"#d1d5db" }};
+        padding: 8px 35px;
+        border-radius: 6px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        font-size: 11pt;
+    }
+
+    .ip-empresa-nombre {
+        font-size: 9pt;
+        font-weight: 700;
+        color: {{ estilos.text|default:"#1e3a5f" }};
+        margin-bottom: 2px;
+    }
+
+    .ip-empresa-nit {
+        font-size: 7.5pt;
+        color: #64748b;
+    }
+
+    .ip-filtros {
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid {{ estilos.border|default:"#e2e8f0" }};
+        margin-bottom: 12px;
+        font-size: 8pt;
+    }
+
+    .ip-filtros table {
+        width: 100%;
+    }
+
+    .ip-filtros th {
+        width: 22%;
+        text-align: left;
+        background: {{ estilos.tableHeaderBg|default:"#f1f5f9" }};
+        color: {{ estilos.tableHeaderText|default:"#1e3a5f" }};
+        padding: 6px 8px;
+        font-weight: 700;
+    }
+
+    .ip-filtros td {
+        text-align: left;
+        color: {{ estilos.text|default:"#1e3a5f" }};
+        padding: 6px 8px;
+        border-bottom: 1px solid {{ estilos.border|default:"#e2e8f0" }};
+    }
+
+    .ip-tabla-bloque {
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid {{ estilos.border|default:"#e2e8f0" }};
+        margin-bottom: 12px;
+        width: 100%;
+    }
+
+    .ip-tabla {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+    .ip-tabla thead {
+        display: table-header-group;
+    }
+
+    .ip-tabla th {
+        background: {{ estilos.tableHeaderBg|default:estilos.headerBg|default:"#f1f5f9" }};
+        color: {{ estilos.tableHeaderText|default:estilos.headerText|default:"#1e3a5f" }};
+        padding: 6px 8px;
+        font-size: 8pt;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .ip-tabla td {
+        border-bottom: 1px solid {{ estilos.border|default:"#e2e8f0" }};
+        padding: 5px 8px;
+        font-size: 8pt;
+        color: {{ estilos.text|default:"#1e3a5f" }};
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .ip-tabla .align-left {
+        text-align: left;
+    }
+    .ip-tabla .align-center {
+        text-align: center;
+    }
+    .ip-tabla .align-right {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+    }
+    .ip-totales .align-right {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+    }
+
+    {% if opciones.filasAlternadas %}
+    .ip-tabla tbody tr:nth-child(even) { background: #f8fafc; }
+    {% endif %}
+
+    {% if opciones.densidadCompacta %}
+    .ip-tabla th, .ip-tabla td { padding-top: 3px; padding-bottom: 3px; }
+    {% endif %}
+
+    .ip-totales td {
+        font-weight: 700;
+        background: #e2e8f0 !important;
+        border-top: 2px solid #cbd5e1;
+    }
+
+    .ip-pie {
+        margin-top: 16px;
+        font-size: 8pt;
+        color: #64748b;
+        border-top: 1px solid {{ estilos.border|default:"#e2e8f0" }};
+        padding-top: 8px;
+        text-align: center;
+    }
+
+    .ip-sin-datos {
+        text-align: center;
+        padding: 24px;
+        color: #64748b;
+    }
+
+    .ip-resumen-registros {
+        margin-bottom: 10px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid {{ estilos.border|default:"#e2e8f0" }};
+        background: {{ estilos.tableHeaderBg|default:"#f1f5f9" }};
+        color: {{ estilos.text|default:"#1e3a5f" }};
+        font-size: 8pt;
+        font-weight: 700;
+    }
+
+    .ip-fecha-generacion {
+        margin-top: 10px;
+        font-size: 7.5pt;
+        color: #64748b;
+        text-align: right;
+    }
+
+    .ip-texto-libre {
+        margin-bottom: 10px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px dashed {{ estilos.border|default:"#e2e8f0" }};
+        white-space: pre-wrap;
+        font-size: 8pt;
+        color: {{ estilos.text|default:"#1e3a5f" }};
+    }
+
+    .ip-texto-libre--center { text-align: center; }
+    .ip-texto-libre--right { text-align: right; }
+</style>
+{% endblock %}
+
+{% block header_informe %}{% endblock %}
+
+{% block content %}
+{% for item in bloques_render %}
+    {% if item.tipo == "encabezado" %}
+        <table class="ip-encabezado-estandar">
+            <tr>
+                <td style="width: 18%;">
+                    {% include "pdf_templates/snippets/logo_empresa_slot.html" with logo_h=70 logo_w=70 logo_radius=True %}
+                </td>
+                <td class="ip-encabezado-estandar__titulo-wrap">
+                    <span class="ip-titulo-chip">{{ titulo }}</span>
+                </td>
+                <td class="ip-encabezado-estandar__empresa" style="width: 28%;">
+                    <div class="ip-empresa-nombre">{{ empresa.razon_social }}</div>
+                    <div class="ip-empresa-nit">{{ empresa|etiqueta_nit_empresa }}: {{ empresa.nit|default:"N/A" }}</div>
+                </td>
+            </tr>
+        </table>
+    {% elif item.tipo == "titulo" %}
+        <div style="text-align: center; margin-bottom: 12px;">
+            <span class="ip-titulo-chip">{{ titulo }}</span>
+        </div>
+    {% elif item.tipo == "filtros_aplicados" and filtros_items %}
+        <div class="ip-filtros">
+            <table>
+                {% for filtro in filtros_items %}
+                <tr>
+                    <th>{{ filtro.label }}</th>
+                    <td>{{ filtro.valor }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    {% elif item.tipo == "resumen_registros" %}
+        <div class="ip-resumen-registros">Total de registros: {{ total_registros }}</div>
+    {% elif item.tipo == "tabla_datos" %}
+        {% if sin_datos %}
+            <p class="ip-sin-datos">No hay registros para los filtros seleccionados.</p>
+        {% else %}
+            <div class="ip-tabla-bloque">
+            <table class="ip-tabla">
+                <colgroup>
+                    {% for col in columnas %}
+                    <col style="width: {{ col.width_pct|default:0 }}%;" />
+                    {% endfor %}
+                </colgroup>
+                <thead>
+                    <tr>
+                        {% for col in columnas %}
+                        <th class="align-{{ col.align|default:'left' }}">{{ col.label }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for fila in filas_ordenadas %}
+                    <tr>
+                        {% for celda in fila.celdas %}
+                        <td class="align-{{ celda.align|default:'left' }}">{{ celda.valor }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                    {% if "totales" in bloques and tiene_totales %}
+                    <tr class="ip-totales">
+                        {% for celda in totales_ordenados %}
+                        <td class="align-{{ celda.align|default:'left' }}">{{ celda.valor }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+            </div>
+        {% endif %}
+    {% elif item.tipo == "fecha_generacion" %}
+        <div class="ip-fecha-generacion">
+            Generado el {{ fecha_generacion|date:"d/m/Y H:i" }}
+        </div>
+    {% elif item.tipo == "pie" %}
+        <div class="ip-pie">Informe personalizable · {{ tabla_label }}</div>
+    {% elif item.tipo == "texto_libre" %}
+        <div class="ip-texto-libre ip-texto-libre--{{ item.texto.alineacion|default:'left' }}">{{ item.texto.contenido }}</div>
+    {% endif %}
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrahead %}
+{# NOTE: this can be used to select an admin theme based on a setting #}
+<link href="{% static 'css/custom-admin.css' %}" rel="stylesheet" type="text/css">
+{% endblock extrahead %}

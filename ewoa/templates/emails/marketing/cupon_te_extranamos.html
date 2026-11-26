@@ -1,0 +1,21 @@
+{% extends "emails/base_correo.html" %}
+
+{% block email_title %}{{ asunto }}{% endblock %}
+{% block header_title %}{{ titulo_cabecera|default:asunto }} 💛{% endblock %}
+
+{% block post_title %}
+{% if dias_inactividad %}
+<tr>
+  <td style="padding-bottom:20px;">
+    {% include "emails/marketing/_stat_badge.html" with icono="⏰" texto=dias_inactividad|stringformat:"s"|add:" días sin visitarnos" only %}
+  </td>
+</tr>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{% for parrafo in parrafos %}
+<p style="margin:0{% if not forloop.last %} 0 16px{% endif %};font-size:16px;line-height:1.7;color:#475569;">{{ parrafo|linebreaksbr }}</p>
+{% endfor %}
+{% include "emails/marketing/_footer_baja.html" %}
+{% endblock %}

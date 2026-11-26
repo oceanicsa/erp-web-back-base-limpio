@@ -1,0 +1,633 @@
+{# prettier-ignore #}
+{# @formatter:off #}
+{% extends "pdf_templates/base_informe.html" %}
+
+{% block title %}Consultas Ventas{% endblock %}
+
+{% block titulo_informe_estilo %}display: inline-block; background: #e8ecf0; color: #1e3a5f; border: 1px solid #d1d5db; padding: 8px 35px; border-radius: 6px; font-size: 11pt; font-weight: 700; letter-spacing: 0.3px;{% endblock %}
+
+{% block titulo_informe %}Consultas Ventas{% endblock %}
+
+{% block subtitulo_informe %}
+<div class="subtitulo-fecha">
+    Rango de Fechas: {{ fecha_desde|date:"Y/m/d" }} — {{ fecha_hasta|date:"Y/m/d" }}
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    @page {
+        size: letter landscape;
+        margin: 8mm 8mm 8mm 8mm;
+    }
+
+    body {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+        padding: 2mm 3mm !important;
+        box-sizing: border-box !important;
+    }
+
+    /* ========== COLORES Y VARIABLES ========== */
+    /* Color primario: #1e3a5f (azul oscuro) */
+    /* Color borde: #e2e8f0 (gris claro) */
+    /* Fondo header: #f1f5f9 (gris claro) */
+
+    /* ========== COMPONENTES BASE ========== */
+    .subtitulo-fecha {
+        font-size: 8pt;
+        color: #1e3a5f;
+        margin-top: 6px;
+        font-weight: 600;
+    }
+
+    .contenedor-info,
+    .contenedor-tabla {
+        border-radius: 6px;
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
+    }
+
+    .contenedor-info {
+        margin: 10px 0 8px 0;
+        font-size: 7pt;
+    }
+
+    .contenedor-tabla {
+        margin-top: 12px;
+        margin-bottom: 15px;
+    }
+
+    /* ========== TABLAS ========== */
+    .tabla-base {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+    }
+
+    .ventas-table {
+        page-break-inside: auto !important;
+        font-size: 7pt;
+        table-layout: fixed;
+    }
+
+    .ventas-table tr {
+        page-break-inside: avoid !important;
+        page-break-after: auto !important;
+    }
+
+    .ventas-table thead {
+        display: table-header-group;
+    }
+
+    .ventas-table tfoot {
+        display: table-row-group;
+    }
+
+    /* ========== CELDAS DE INFORMACIÓN ========== */
+    .celda-info {
+        padding: 5px 10px;
+        color: #1e3a5f;
+    }
+
+    .celda-info-label {
+        padding: 5px 10px;
+        width: 15%;
+        font-weight: 600;
+        color: #1e3a5f;
+        background: #f1f5f9;
+    }
+
+    .celda-info-borde {
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    /* ========== CELDAS DE ENCABEZADO ========== */
+    .fila-header {
+        background: #f1f5f9;
+    }
+
+    .celda-header {
+        padding: 6px 2px;
+        font-size: 6.5pt;
+        font-weight: 600;
+        color: #1e3a5f;
+        border-bottom: 1px solid #e2e8f0;
+        border-right: 1px solid #e2e8f0;
+    }
+
+    .celda-header-center {
+        text-align: center;
+    }
+
+    .celda-header-left {
+        text-align: left;
+    }
+
+    .celda-header-sin-borde-derecho {
+        border-right: none;
+    }
+
+    /* ========== CELDAS DE DATOS ========== */
+    .fila-datos,
+    .fila-datos td {
+        background-color: #ffffff !important;
+    }
+
+    .celda-datos {
+        padding: 5px 4px;
+        border-bottom: 1px solid #e2e8f0;
+        border-right: 1px solid #e2e8f0;
+        color: #1e3a5f;
+        background-color: #ffffff !important;
+    }
+
+    .celda-datos-center {
+        text-align: center;
+    }
+
+    .celda-datos-left {
+        text-align: left;
+    }
+
+    .celda-datos-bold {
+        font-weight: 600;
+    }
+
+    .celda-datos-sin-borde-derecho {
+        border-right: none;
+    }
+
+    /* ========== CELDAS NUMÉRICAS ========== */
+    .celda-numero {
+        font-family: 'Courier New', monospace;
+        font-size: 5.5pt;
+        white-space: nowrap;
+        padding: 5px 3px;
+        border-bottom: 1px solid #e2e8f0;
+        border-right: 1px solid #e2e8f0;
+        color: #1e3a5f;
+        text-align: center;
+        background-color: #ffffff !important;
+    }
+
+    .celda-numero-total {
+        font-weight: 600;
+        word-break: break-word;
+        overflow-wrap: break-word;
+        border-right: none;
+    }
+
+    /* ========== FILA DE TOTALES ========== */
+    .fila-totales {
+        background: linear-gradient(to right, #e2e8f0, #f1f5f9);
+        border-top: 1px solid #d1d5db;
+    }
+
+    .celda-totales-label {
+        padding: 8px 10px;
+        padding-left: 15px;
+        text-align: left;
+        font-weight: 700;
+        font-size: 7pt;
+        color: #1e3a5f;
+        border-top: 1px solid #d1d5db;
+        border-right: 1px solid #e2e8f0;
+    }
+
+    .celda-totales-numero {
+        padding: 8px 8px;
+        font-weight: 700;
+        font-size: 6pt;
+        color: #1e3a5f;
+        border-top: 1px solid #d1d5db;
+        border-right: 1px solid #e2e8f0;
+        text-align: center;
+    }
+
+    .celda-totales-final {
+        border-right: none;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+
+    /* ========== FILA VACÍA ========== */
+    .celda-vacia {
+        padding: 25px;
+        text-align: center;
+        color: #94a3b8;
+        font-style: italic;
+        font-size: 8pt;
+    }
+
+    .icono-vacio {
+        margin-bottom: 8px;
+    }
+
+    /* ========== UTILIDADES ========== */
+    .truncate {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 100%;
+    }
+
+    /* ========== SECCIÓN GRÁFICO ========== */
+    .seccion-analisis {
+        margin-top: 22px;
+    }
+
+    .seccion-grafico {
+        page-break-before: always;
+        margin-top: 15px;
+    }
+
+    .titulo-grafico {
+        color: #1e3a5f;
+        font-size: 10pt;
+        font-weight: 700;
+        margin-bottom: 12px;
+        text-align: center;
+        border-bottom: 1px solid #d1d5db;
+        padding-bottom: 6px;
+    }
+
+    .contenedor-grafico {
+        border: 2px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 12px;
+        background: white;
+        margin-top: 10px;
+    }
+
+    .item-grafico {
+        margin-bottom: 8px;
+    }
+
+    .item-grafico-header {
+        margin-bottom: 2px;
+    }
+
+    .tabla-item-grafico {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .celda-badge {
+        width: 26px;
+        text-align: center;
+    }
+
+    .badge-posicion {
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        line-height: 18px;
+        color: white;
+        border-radius: 50%;
+        font-size: 7pt;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    .badge-1 { background: #3b82f6; }
+    .badge-2 { background: #10b981; }
+    .badge-3 { background: #f59e0b; }
+    .badge-4 { background: #ef4444; }
+    .badge-5 { background: #8b5cf6; }
+    .badge-6 { background: #ec4899; }
+    .badge-7 { background: #14b8a6; }
+    .badge-8 { background: #f97316; }
+    .badge-9 { background: #6366f1; }
+    .badge-10 { background: #06b6d4; }
+
+    .texto-item-grafico {
+        font-size: 7pt;
+        color: #1e3a5f;
+        font-weight: 600;
+        padding-left: 6px;
+    }
+
+    .barra-contenedor {
+        width: 100%;
+        height: 18px;
+        background: #f1f5f9;
+        border-radius: 4px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .barra-progreso {
+        height: 100%;
+        opacity: 0.85;
+    }
+
+    .barra-1 { background: #3b82f6; }
+    .barra-2 { background: #10b981; }
+    .barra-3 { background: #f59e0b; }
+    .barra-4 { background: #ef4444; }
+    .barra-5 { background: #8b5cf6; }
+    .barra-6 { background: #ec4899; }
+    .barra-7 { background: #14b8a6; }
+    .barra-8 { background: #f97316; }
+    .barra-9 { background: #6366f1; }
+    .barra-10 { background: #06b6d4; }
+
+    .barra-etiqueta {
+        position: absolute;
+        right: 6px;
+        top: 3px;
+        font-size: 6.5pt;
+        font-weight: 700;
+        color: #1e3a5f;
+    }
+
+    .nota-grafico {
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid #e2e8f0;
+        text-align: center;
+        font-size: 6pt;
+        color: #64748b;
+        font-style: italic;
+    }
+
+    /* ========== TARJETAS RESUMEN ========== */
+    .seccion-tarjetas {
+        margin-top: 22px;
+    }
+
+    .tabla-tarjetas {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ========== INFORMACIÓN DEL INFORME ========== -->
+<div class="contenedor-info">
+    <table class="tabla-base">
+        <tr>
+            <td class="celda-info-label celda-info-borde">Agrupación</td>
+            <td class="celda-info celda-info-borde">{{ agrupacion }}</td>
+            <td class="celda-info-label celda-info-borde">Incluir Impuestos</td>
+            <td class="celda-info celda-info-borde">{{ incluir_impuestos }}</td>
+        </tr>
+        <tr>
+            <td class="celda-info-label">Restar NC</td>
+            <td class="celda-info">{{ restar_notas_credito }}</td>
+            <td class="celda-info-label">Total Registros</td>
+            <td class="celda-info">{{ totales.total_registros }}</td>
+        </tr>
+    </table>
+</div>
+
+<!-- ========== TABLA DE VENTAS ========== -->
+<div class="contenedor-tabla">
+<table class="tabla-base ventas-table">
+    <colgroup>
+        <col style="width: 3%;">
+        {% if tiene_segunda_agrupacion %}
+        {% if mostrar_fecha_documento %}
+        <col style="width: 11%;">
+        <col style="width: 5%;">
+        <col style="width: 7%;">
+        {% else %}
+        <col style="width: 18%;">
+        <col style="width: 9%;">
+        {% endif %}
+        {% else %}
+        <col style="width: 23%;">
+        {% endif %}
+        <col style="width: 6%;">
+        <col style="width: 12%;">
+        <col style="width: 11%;">
+        <col style="width: 5%;">
+        <col style="width: 9%;">
+        <col style="width: 18%;">
+    </colgroup>
+    <thead>
+        <tr class="fila-header">
+            <th class="celda-header celda-header-center">#</th>
+            {% if tiene_segunda_agrupacion %}
+            <th class="celda-header celda-header-left">{{ nombre_columna1|default:"Agrupación 1" }}</th>
+            <th class="celda-header celda-header-left">{{ nombre_columna2|default:"Agrupación 2" }}</th>
+            {% if mostrar_fecha_documento %}
+            <th class="celda-header celda-header-center">Fecha</th>
+            {% endif %}
+            {% else %}
+            <th class="celda-header celda-header-left">Descripción</th>
+            {% endif %}
+            <th class="celda-header celda-header-center">Cantidad</th>
+            <th class="celda-header celda-header-center">Precio</th>
+            <th class="celda-header celda-header-center">IVA</th>
+            <th class="celda-header celda-header-center">INC</th>
+            <th class="celda-header celda-header-center">Descuento</th>
+            <th class="celda-header celda-header-center celda-header-sin-borde-derecho">Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for venta in ventas %}
+        <tr class="fila-datos" style="background-color: #ffffff;">
+            <!-- Posición -->
+            <td class="celda-datos celda-datos-center celda-datos-bold">
+                {{ forloop.counter }}
+            </td>
+
+            {% if tiene_segunda_agrupacion %}
+            <!-- Agrupación 1 -->
+            <td class="celda-datos celda-datos-left">
+                <div class="truncate">{{ venta.agrupacion1_desc }}</div>
+            </td>
+            <!-- Agrupación 2 -->
+            <td class="celda-datos celda-datos-left">
+                <div class="truncate">{{ venta.agrupacion2_desc|default:"-" }}</div>
+            </td>
+            {% if mostrar_fecha_documento %}
+            <td class="celda-datos celda-datos-center">
+                {{ venta.fecha_documento|default:"-" }}
+            </td>
+            {% endif %}
+            {% else %}
+            <!-- Descripción única -->
+            <td class="celda-datos celda-datos-left">
+                <div class="truncate">{{ venta.agrupacion1_desc }}</div>
+            </td>
+            {% endif %}
+
+            <!-- Cantidad -->
+            <td class="celda-numero">
+                {{ venta.cantidad }}
+            </td>
+
+            <!-- Precio -->
+            <td class="celda-numero">
+                {{ venta.precio_total }}
+            </td>
+
+            <!-- IVA -->
+            <td class="celda-numero">
+                {{ venta.iva }}
+            </td>
+
+            <!-- INC -->
+            <td class="celda-numero">
+                {{ venta.inc }}
+            </td>
+
+            <!-- Descuento -->
+            <td class="celda-numero">
+                {{ venta.descuento }}
+            </td>
+
+            <!-- Total -->
+            <td class="celda-numero celda-numero-total">
+                {{ venta.total }}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="{% if tiene_segunda_agrupacion %}{% if mostrar_fecha_documento %}10{% else %}9{% endif %}{% else %}8{% endif %}" class="celda-vacia">
+                <div class="icono-vacio">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5">
+                        <path d="M9 17h6M9 13h6M9 9h6M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+                    </svg>
+                </div>
+                {% include "pdf_templates/snippets/mensaje_informe_sin_datos.html" %}
+            </td>
+        </tr>
+        {% endfor %}
+
+        {% if ventas %}
+        <!-- Fila de Totales Generales al final del tbody -->
+        <tr class="fila-totales">
+            <td colspan="{% if tiene_segunda_agrupacion %}{% if mostrar_fecha_documento %}4{% else %}3{% endif %}{% else %}2{% endif %}" class="celda-totales-label">
+                Totales generales ({{ totales.total_registros }} registros)
+            </td>
+            <td class="celda-numero celda-totales-numero">
+                {{ totales.total_cantidad }}
+            </td>
+            <td class="celda-numero celda-totales-numero">
+                {{ totales.total_precio }}
+            </td>
+            <td class="celda-numero celda-totales-numero">
+                {{ totales.total_iva }}
+            </td>
+            <td class="celda-numero celda-totales-numero">
+                {{ totales.total_inc }}
+            </td>
+            <td class="celda-numero celda-totales-numero">
+                {{ totales.total_descuento }}
+            </td>
+            <td class="celda-numero celda-totales-numero celda-totales-final">
+                {{ totales.total_general }}
+            </td>
+        </tr>
+        {% endif %}
+    </tbody>
+</table>
+</div>
+
+<!-- ========== TARJETAS DE RESUMEN ========== -->
+{% if ventas %}
+<div class="seccion-tarjetas">
+    <table class="tabla-tarjetas">
+        <tr>
+            {% with color="verde" titulo="Total precio" valor=totales.total_precio_fmt badge=totales.total_registros|stringformat:"d"|add:" registros" ancho="25%" padding_derecha="10px" font_size="10pt" %}
+                {% include "pdf_templates/includes/card_metrica.html" %}
+            {% endwith %}
+
+            {% with color="azul" titulo="Total IVA" valor=totales.total_iva_fmt badge="impuesto" ancho="25%" padding_derecha="10px" font_size="10pt" %}
+                {% include "pdf_templates/includes/card_metrica.html" %}
+            {% endwith %}
+
+            {% with color="naranja" titulo="Total descuento" valor=totales.total_descuento_fmt badge="descuentos aplicados" ancho="25%" padding_derecha="10px" font_size="10pt" %}
+                {% include "pdf_templates/includes/card_metrica.html" %}
+            {% endwith %}
+
+            {% with color="violeta" titulo="Total general" valor=totales.total_general_fmt badge="con impuestos" ancho="25%" font_size="10pt" %}
+                {% include "pdf_templates/includes/card_metrica.html" %}
+            {% endwith %}
+        </tr>
+    </table>
+</div>
+
+<!-- ========== TOTALES POR FORMA DE PAGO ========== -->
+{% if formas_pago_totales.hay_datos %}
+<div class="seccion-analisis">
+    <h2 class="titulo-grafico">
+        Totales por Forma de Pago
+    </h2>
+
+    <div class="contenedor-grafico">
+        {% for item in formas_pago_totales.items %}
+        <div class="item-grafico">
+            <div class="item-grafico-header">
+                <table class="tabla-item-grafico">
+                    <tr>
+                        <td class="celda-badge">
+                            <span class="badge-posicion badge-{{ forloop.counter }}">{{ forloop.counter }}</span>
+                        </td>
+                        <td class="texto-item-grafico">{{ item.nombre|truncatechars:45 }}</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="barra-contenedor">
+                {% widthratio item.porcentaje 1 1 as ancho %}
+                <div class="barra-progreso barra-{{ forloop.counter }}" style="width: {{ ancho }}%;"></div>
+                <div class="barra-etiqueta">{{ item.porcentaje }}% • $ {{ item.valor_fmt }}</div>
+            </div>
+        </div>
+        {% endfor %}
+
+        <div class="nota-grafico">
+            Porcentajes calculados sobre el total general de ventas
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- ========== GRÁFICO ESTADÍSTICO ========== -->
+{% if top_10.hay_datos %}
+<div class="seccion-grafico">
+    <h2 class="titulo-grafico">
+        Análisis de Ventas - Top 10{% if top_10.total_items > 10 %} de {{ top_10.total_items }}{% endif %}
+    </h2>
+
+    <!-- GRÁFICO DE BARRAS HORIZONTALES -->
+    <div class="contenedor-grafico">
+        {% for item in top_10.items %}
+        <div class="item-grafico">
+            <div class="item-grafico-header">
+                <table class="tabla-item-grafico">
+                    <tr>
+                        <td class="celda-badge">
+                            <span class="badge-posicion badge-{{ forloop.counter }}">{{ forloop.counter }}</span>
+                        </td>
+                        <td class="texto-item-grafico">{{ item.nombre|truncatechars:45 }}</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="barra-contenedor">
+                {% widthratio item.porcentaje 1 1 as ancho %}
+                <div class="barra-progreso barra-{{ forloop.counter }}" style="width: {{ ancho }}%;"></div>
+                <div class="barra-etiqueta">{{ item.porcentaje }}% • $ {{ item.valor_fmt }}</div>
+            </div>
+        </div>
+        {% endfor %}
+
+        <!-- Nota informativa -->
+        <div class="nota-grafico">
+            Porcentajes calculados sobre el total general de ventas
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% endif %}
+
+{% endblock %}

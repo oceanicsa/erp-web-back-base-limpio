@@ -1,0 +1,303 @@
+{
+  "Suscripcion": {
+    "vue_route_name": "Suscripcion",
+    "label": "Ir a suscripción"
+  },
+  "ConfiguracionEmpresa": {
+    "vue_route_name": "ConfiguracionEmpresa",
+    "label": "Configuración de empresa"
+  },
+  "Productos": {
+    "vue_route_name": "Productos",
+    "label": "Ir a productos"
+  },
+  "Terceros": {
+    "vue_route_name": "TercerosModalView",
+    "label": "Ir a terceros"
+  },
+  "Bodegas": {
+    "vue_route_name": "Bodegas",
+    "label": "Ir a bodegas"
+  },
+  "Usuarios": {
+    "vue_route_name": "Usuarios",
+    "label": "Ir a usuarios"
+  },
+  "Permisos": {
+    "vue_route_name": "Permisos",
+    "label": "Ir a permisos"
+  },
+  "Grupos": {
+    "vue_route_name": "Grupos",
+    "label": "Ir a grupos"
+  },
+  "SubGrupos": {
+    "vue_route_name": "SubGrupos",
+    "label": "Ir a subgrupos"
+  },
+  "Vendedores": {
+    "vue_route_name": "Vendedores",
+    "label": "Ir a vendedores"
+  },
+  "FormasDePago": {
+    "vue_route_name": "FormasDePago",
+    "label": "Ir a formas de pago"
+  },
+  "Gastos": {
+    "vue_route_name": "Gastos",
+    "label": "Ir a gastos"
+  },
+  "CategoriasGasto": {
+    "vue_route_name": "CategoriasGasto",
+    "label": "Ir a categorías de gasto"
+  },
+  "UnidadMedida": {
+    "vue_route_name": "UnidadMedida",
+    "label": "Ir a unidades de medida"
+  },
+  "TiposDeTerceros": {
+    "vue_route_name": "TiposDeTerceros",
+    "label": "Ir a tipos de terceros"
+  },
+  "TiposIdentificacionTrinutaria": {
+    "vue_route_name": "TiposIdentificacionTrinutaria",
+    "label": "Ir a tipos de identificación"
+  },
+  "Regimenes": {
+    "vue_route_name": "Regimenes",
+    "label": "Ir a regímenes"
+  },
+  "ActividadesEconomicas": {
+    "vue_route_name": "ActividadesEconomicas",
+    "label": "Ir a actividades económicas"
+  },
+  "TarifasImpuestosIva": {
+    "vue_route_name": "TarifasImpuestosIva",
+    "label": "Ir a tarifas de IVA"
+  },
+  "TarifasImpuestosInc": {
+    "vue_route_name": "TarifasImpuestosInc",
+    "label": "Ir a tarifas de INC"
+  },
+  "TiposDeInventarios": {
+    "vue_route_name": "TiposDeInventarios",
+    "label": "Ir a tipos de inventario"
+  },
+  "TiposDocumentosInv": {
+    "vue_route_name": "TiposDocumentosInv",
+    "label": "Ir a tipos de documentos"
+  },
+  "Domiciliarios": {
+    "vue_route_name": "Domiciliarios",
+    "label": "Ir a domiciliarios"
+  },
+  "HabilitacionDian": {
+    "vue_route_name": "HabilitacionDian",
+    "label": "Ir a habilitación DIAN"
+  },
+  "FacturacionInformes": {
+    "vue_route_name": "FacturacionInformes",
+    "label": "Ir a informes de facturación"
+  },
+  "FacturacionUtilidades": {
+    "vue_route_name": "FacturacionUtilidades",
+    "label": "Utilidades de facturación"
+  },
+  "MovimientoGeneric": {
+    "vue_route_name": "MovimientoGeneric",
+    "label": "Ir a documentos"
+  },
+  "FacturaVenta": {
+    "vue_route_name": "MovimientoGenericDisenoB",
+    "label": "Crear factura de venta",
+    "menu_key": "shortcut-factura-venta"
+  },
+  "FacturaCompra": {
+    "vue_route_name": "MovimientoGenericDisenoB",
+    "label": "Crear factura de compra",
+    "menu_key": "shortcut-factura-compra"
+  },
+  "FacturaElectronica": {
+    "vue_route_name": "FacturaElectronica",
+    "label": "Factura electrónica"
+  },
+  "CxcInformes": {
+    "vue_route_name": "CxcInformes",
+    "label": "Informes de cartera"
+  },
+  "CxcTransacciones": {
+    "vue_route_name": "CxcTransacciones",
+    "label": "Transacciones de cartera"
+  },
+  "CxcNotas": {
+    "vue_route_name": "CxcTransacciones",
+    "label": "Ir a notas CxC"
+  },
+  "CxcRecibos": {
+    "vue_route_name": "CxcTransacciones",
+    "label": "Ir a recibos CxC"
+  },
+  "CxcBancos": {
+    "vue_route_name": "CxcBancos",
+    "label": "Banco / Cajas (CxC)"
+  },
+  "CxcUtilidades": {
+    "vue_route_name": "CxcUtilidades",
+    "label": "Utilidades CxC"
+  },
+  "CxpRegistrarPago": {
+    "vue_route_name": "CxpRegistrarPago",
+    "label": "Transacciones CxP"
+  },
+  "CxpNotas": {
+    "vue_route_name": "CxpRegistrarPago",
+    "label": "Ir a notas CxP"
+  },
+  "CxpRecibos": {
+    "vue_route_name": "CxpRegistrarPago",
+    "label": "Ir a recibos CxP"
+  },
+  "CxpBancos": {
+    "vue_route_name": "CxpBancos",
+    "label": "Banco / Cajas (CxP)"
+  },
+  "CxpInformes": {
+    "vue_route_name": "CxpInformes",
+    "label": "Informes CxP"
+  },
+  "CxpUtilidades": {
+    "vue_route_name": "CxpUtilidades",
+    "label": "Utilidades CxP"
+  },
+  "NotaCreditoVenta": {
+    "vue_route_name": "MovimientoGenericDisenoB",
+    "label": "Crear nota crédito de venta",
+    "menu_key": "txn-diseno-b-ncv"
+  },
+  "SeparadoVenta": {
+    "vue_route_name": "MovimientoGenericDisenoB",
+    "label": "Ir a separados",
+    "menu_key": "txn-diseno-b-tipos-documentos"
+  },
+  "PosCuadreCaja": {
+    "vue_route_name": "PosInformes",
+    "label": "Cuadre de caja",
+    "menu_key": "pos-cuadre-caja"
+  },
+  "ReciboCajaIngreso": {
+    "vue_route_name": "ReciboCajaIngreso",
+    "label": "Recibos de caja"
+  },
+  "ReciboCajaEgreso": {
+    "vue_route_name": "ReciboCajaEgreso",
+    "label": "Egresos de caja"
+  },
+  "PosTouchScreen": {
+    "vue_route_name": "PosTouchScreen",
+    "label": "Ir a POS Touch"
+  },
+  "PosServicioCliente": {
+    "vue_route_name": "PosServicioCliente",
+    "label": "POS servicio al cliente"
+  },
+  "PosAbrirDia": {
+    "vue_route_name": "PosAbrirDia",
+    "label": "Abrir día POS"
+  },
+  "PosCerrarDia": {
+    "vue_route_name": "PosCerrarDia",
+    "label": "Cerrar día POS"
+  },
+  "PosInformes": {
+    "vue_route_name": "PosInformes",
+    "label": "Informes POS"
+  },
+  "NominaEmpleados": {
+    "vue_route_name": "NominaEmpleados",
+    "label": "Empleados de nómina"
+  },
+  "NominaContratos": {
+    "vue_route_name": "NominaContratos",
+    "label": "Contratos de nómina"
+  },
+  "NominaConceptos": {
+    "vue_route_name": "NominaConceptos",
+    "label": "Conceptos de nómina"
+  },
+  "NominaCrear": {
+    "vue_route_name": "NominaCrear",
+    "label": "Liquidar nómina"
+  },
+  "NominaPila": {
+    "vue_route_name": "NominaPila",
+    "label": "PILA"
+  },
+  "ContabilidadPlanDeCuentas": {
+    "vue_route_name": "ContabilidadPlanDeCuentas",
+    "label": "Plan de cuentas"
+  },
+  "ContabilidadBancos": {
+    "vue_route_name": "ContabilidadBancos",
+    "label": "Bancos y cajas"
+  },
+  "ContabilidadCentroCostos": {
+    "vue_route_name": "ContabilidadCentroCostos",
+    "label": "Centros de costo"
+  },
+  "ContabilidadNotaContable": {
+    "vue_route_name": "ContabilidadNotaContable",
+    "label": "Notas contables"
+  },
+  "ContabilidadDashboard": {
+    "vue_route_name": "ContabilidadDashboard",
+    "label": "Dashboard contable"
+  },
+  "ContabilidadInformes": {
+    "vue_route_name": "ContabilidadInformes",
+    "label": "Informes contables"
+  },
+  "ContabilidadUvt": {
+    "vue_route_name": "ContabilidadUvt",
+    "label": "UVT"
+  },
+  "ContabilidadConceptoRetencion": {
+    "vue_route_name": "ContabilidadConceptoRetencion",
+    "label": "Conceptos de retención"
+  },
+  "ContabilidadCertificados": {
+    "vue_route_name": "ContabilidadCertificados",
+    "label": "Certificados tributarios"
+  },
+  "ContabilidadExogenaFormato": {
+    "vue_route_name": "ContabilidadExogenaFormato",
+    "label": "Información exógena"
+  },
+  "ContabilidadBorradorImpuestos": {
+    "vue_route_name": "ContabilidadBorradorImpuestos",
+    "label": "Borrador de impuestos"
+  },
+  "ContabilidadEventosCola": {
+    "vue_route_name": "ContabilidadEventosCola",
+    "label": "Contabilización automática"
+  },
+  "ContabilidadParametros": {
+    "vue_route_name": "ContabilidadParametros",
+    "label": "Parámetros de contabilidad"
+  },
+  "ContabilidadConsultasDian": {
+    "vue_route_name": "ContabilidadConsultasDian",
+    "label": "Consultas DIAN"
+  },
+  "ContabilidadActivosFijos": {
+    "vue_route_name": "ContabilidadActivosFijos",
+    "label": "Activos fijos"
+  },
+  "ContabilidadDepreciaciones": {
+    "vue_route_name": "ContabilidadDepreciaciones",
+    "label": "Depreciaciones"
+  },
+  "ContabilidadUtilidades": {
+    "vue_route_name": "ContabilidadUtilidades",
+    "label": "Utilidades contables"
+  }
+}

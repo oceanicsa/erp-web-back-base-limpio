@@ -1,0 +1,83 @@
+{# prettier-ignore #}
+{# @formatter:off #}
+{% extends "pdf_templates/base_informe.html" %}
+{% load number_format %}
+
+{% block title %}{{ titulo_informe|default:"Cierres contables" }}{% endblock %}
+
+{% block titulo_informe %}{{ titulo_informe|default:"Cierres contables" }}{% endblock %}
+
+{% block titulo_informe_estilo %}display: inline-block; background: #e8ecf0; color: #1e3a5f; border: 1px solid #d1d5db; padding: 8px 35px; border-radius: 6px; font-size: 11pt; font-weight: 700; letter-spacing: 1.5px;{% endblock %}
+
+{% block subtitulo_informe %}{% endblock %}
+
+{% block extra_css %}
+<style>
+    @page { size: letter; margin: 10mm 10mm 12mm 10mm; }
+    .cc-table { width: 100%; border-collapse: collapse; font-size: 7.5pt; }
+    .cc-table thead { display: table-header-group; }
+    .cc-table th {
+        background: #f1f5f9; color: #1e3a5f; padding: 6px 4px; text-align: left;
+        font-weight: 600; border: 1px solid #cbd5e1;
+    }
+    .cc-table th.cc-center { text-align: center; }
+    .cc-table td {
+        padding: 5px 4px; border: 1px solid #e2e8f0; vertical-align: top; color: #334155;
+    }
+    .cc-table tr:nth-child(even) td { background: #f8fafc; }
+    .cc-table tr { page-break-inside: avoid; }
+    .cc-center { text-align: center; }
+    .cc-empty {
+        text-align: center; padding: 20px; color: #64748b;
+        border: 1px dashed #cbd5e1; border-radius: 6px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+{% if mostrar_filtros %}
+<div style="border-radius: 6px; overflow: hidden; margin: 10px 0 8px 0; font-size: 7pt; border: 1px solid #e2e8f0;">
+    <table style="width: 100%; border-collapse: collapse; background: #fff;">
+        {% for fila_filtro in filtros_filas %}
+        <tr>
+            {% for item in fila_filtro %}
+            <td style="padding: 5px 10px; width: 22%; font-weight: 600; color: #1e3a5f; background: #f1f5f9;{% if not forloop.parentloop.last %} border-bottom: 1px solid #e2e8f0;{% endif %}">{{ item.etiqueta }}</td>
+            <td style="padding: 5px 10px; color: #334155;{% if not forloop.parentloop.last %} border-bottom: 1px solid #e2e8f0;{% endif %}"{% if forloop.parentloop.last and forloop.last and fila_filtro|length == 1 %} colspan="3"{% endif %}>{{ item.valor }}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endif %}
+
+{% if sin_datos %}
+<p class="cc-empty">{% include "pdf_templates/snippets/mensaje_informe_sin_datos.html" %}</p>
+{% else %}
+<div style="border: 1px solid #e2e8f0; border-radius: 4px; overflow: hidden; margin-top: 10px;">
+    <table class="cc-table">
+        <thead>
+            <tr>
+                <th style="width: 28%;">Descripción</th>
+                <th style="width: 14%;">Cuenta de cierre</th>
+                <th style="width: 14%;">Tipo comprobante</th>
+                <th class="cc-center" style="width: 10%;">Activo</th>
+                <th class="cc-center" style="width: 17%;">Fecha creación</th>
+                <th class="cc-center" style="width: 17%;">Fecha actualización</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fila in filas %}
+            <tr>
+                <td>{{ fila.descripcion }}</td>
+                <td>{{ fila.cuenta_cierre }}</td>
+                <td>{{ fila.tipo_comprobante }}</td>
+                <td class="cc-center">{{ fila.activo }}</td>
+                <td class="cc-center">{{ fila.created_at }}</td>
+                <td class="cc-center">{{ fila.updated_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

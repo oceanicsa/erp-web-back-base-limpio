@@ -1,0 +1,24 @@
+{# Cabecera corporativa para informes comparativos contables #}
+{% load number_format %}
+<div style="margin-bottom: 0; padding-bottom: 10px; border-bottom: 2px solid #1e3a5f;">
+    <table style="width: 100%; border-collapse: collapse;">
+        <tr>
+            <td style="width: 16%; vertical-align: middle;">
+                {% include "pdf_templates/snippets/logo_empresa_slot.html" with logo_h=62 logo_w=62 logo_radius=True %}
+            </td>
+            <td style="width: 68%; text-align: center; vertical-align: middle; padding: 0 10px;">
+                <div style="display: inline-block; background: #e8ecf0; color: #1e3a5f; border: 1px solid #d1d5db; padding: 8px 24px; border-radius: 6px; font-size: 10.5pt; font-weight: 700;">
+                    {{ titulo_informe }}
+                </div>
+                {% if subtitulo_informe %}
+                <div style="font-size: 8pt; color: #1e3a5f; margin-top: 6px; font-weight: 600;">
+                    {{ subtitulo_informe }}
+                </div>
+                {% endif %}
+            </td>
+            <td style="width: 16%; text-align: right; vertical-align: middle;">
+                {% include "pdf_templates/snippets/empresa_derecha_cabecera.html" %}
+            </td>
+        </tr>
+    </table>
+</div>

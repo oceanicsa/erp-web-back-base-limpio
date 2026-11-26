@@ -1,0 +1,113 @@
+{# prettier-ignore #}
+{# @formatter:off #}
+{% extends "pdf_templates/base_informe.html" %}
+{% load number_format %}
+
+{% block title %}{{ titulo_informe }}{% endblock %}
+
+{% block header_informe %}
+{% include "pdf_templates/snippets/comparativo_cabecera_informe.html" %}
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    @page { size: letter; margin: 10mm 9mm 12mm 9mm; }
+    .cmp-table thead { display: table-header-group; }
+    .cmp-table tr { page-break-inside: avoid; }
+    .cmp-bloque { margin-top: 10px; border-left: 4px solid #cbd5e1; padding-left: 8px; page-break-inside: avoid; }
+</style>
+{% endblock %}
+
+{% block content %}
+{% include "pdf_templates/snippets/comparativo_rejilla_filtros.html" %}
+
+{% if sin_datos %}
+<div style="padding: 16px; text-align: center; color: #64748b; font-size: 8pt; border: 1px dashed #cbd5e1; border-radius: 6px;">
+    {% include "pdf_templates/snippets/mensaje_informe_sin_datos.html" %}
+</div>
+{% else %}
+{% for bloque in bloques %}
+<div class="cmp-bloque">
+    {% if bloque.centro %}
+    <div style="background: #f8fafc; border: 1px solid #d4d4d4; border-radius: 6px 6px 0 0; padding: 6px 8px; font-weight: 700; color: #1e3a5f; font-size: 7.5pt;">
+        Centro de costo: {{ bloque.centro }}
+    </div>
+    {% elif bloque.tipo == "total_general" %}
+    <div style="font-weight: 700; color: #1e3a5f; font-size: 8pt; margin-bottom: 4px;">Total general</div>
+    {% endif %}
+
+    {% if bloque.filas_arbol %}
+    <div style="border: 1px solid #d4d4d4; border-radius: 6px; overflow: hidden; border-left: 3px solid #94a3b8;">
+        <table class="cmp-table" style="width: 100%; border-collapse: collapse; font-size: 6.5pt;">
+            <thead>
+                <tr style="background: #f1f5f9; color: #1e3a5f;">
+                    <th style="padding: 5px 4px; text-align: left;">Cuenta</th>
+                    <th style="padding: 5px 4px; text-align: left;">Nombre</th>
+                    {% for m in meses %}<th style="padding: 5px 4px; text-align: right;">{{ m }}</th>{% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% include "pdf_templates/snippets/comparativo_arbol_columnas.html" with nodos=bloque.filas_arbol only %}
+                {% if bloque.totales_meses %}
+                <tr style="background: #e2e8f0; font-weight: 700;">
+                    <td colspan="2" style="padding: 5px 4px;">Total</td>
+                    {% for v in bloque.totales_meses %}
+                    <td style="padding: 5px 4px; text-align: right; font-family: 'Courier New', monospace;">{{ v|formato_colombiano:2 }}</td>
+                    {% endfor %}
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+    {% elif bloque.filas %}
+    <div style="border: 1px solid #d4d4d4; border-radius: 6px; overflow: hidden;">
+        <table class="cmp-table" style="width: 100%; border-collapse: collapse; font-size: 6.5pt;">
+            <thead>
+                <tr style="background: #f1f5f9; color: #1e3a5f;">
+                    <th style="padding: 5px 4px; text-align: left;">Cuenta</th>
+                    <th style="padding: 5px 4px; text-align: left;">Nombre</th>
+                    {% for m in meses %}<th style="padding: 5px 4px; text-align: right;">{{ m }}</th>{% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for fila in bloque.filas %}
+                <tr style="border-bottom: 1px solid #e2e8f0;">
+                    <td style="padding: 5px 4px; font-family: monospace;">{{ fila.cuenta }}</td>
+                    <td style="padding: 5px 4px;">{{ fila.nombre_cuenta }}</td>
+                    {% for v in fila.valores %}
+                    <td style="padding: 5px 4px; text-align: right; font-family: 'Courier New', monospace;">{{ v|formato_colombiano:2 }}</td>
+                    {% endfor %}
+                </tr>
+                {% for hijo in fila.hijos %}
+                <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+                    <td style="padding: 5px 4px 5px 12px; color: #64748b; font-style: italic;">{{ hijo.cuenta }}</td>
+                    <td style="padding: 5px 4px; color: #64748b; font-style: italic;">{{ hijo.nombre_cuenta }}</td>
+                    {% for v in hijo.valores %}
+                    <td style="padding: 5px 4px; text-align: right; font-family: 'Courier New', monospace;">{{ v|formato_colombiano:2 }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+                {% endfor %}
+                <tr style="background: #e2e8f0; font-weight: 700;">
+                    <td colspan="2" style="padding: 5px 4px;">Total</td>
+                    {% for v in bloque.totales_meses %}
+                    <td style="padding: 5px 4px; text-align: right; font-family: 'Courier New', monospace;">{{ v|formato_colombiano:2 }}</td>
+                    {% endfor %}
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    {% elif bloque.totales_meses %}
+    <table class="cmp-table" style="width: 100%; border-collapse: collapse; font-size: 6.5pt;">
+        <tr style="background: #e2e8f0; font-weight: 700;">
+            <td style="padding: 5px 4px;">Total</td>
+            {% for v in bloque.totales_meses %}
+            <td style="padding: 5px 4px; text-align: right; font-family: 'Courier New', monospace;">{{ v|formato_colombiano:2 }}</td>
+            {% endfor %}
+        </tr>
+    </table>
+    {% endif %}
+</div>
+{% endfor %}
+{% endif %}
+{% endblock %}

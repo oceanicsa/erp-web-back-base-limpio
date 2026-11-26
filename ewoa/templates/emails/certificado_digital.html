@@ -1,0 +1,19 @@
+{% extends "emails/base_correo.html" %}
+
+{% block email_title %}{{ asunto }}{% endblock %}
+{% block header_title %}{{ titulo_cabecera }} 🔒{% endblock %}
+
+{% block content %}
+{% for parrafo in parrafos %}
+<p style="margin:0{% if not forloop.last %} 0 18px{% endif %};font-size:17px;line-height:1.75;color:#4b5563;">{{ parrafo|linebreaksbr }}</p>
+{% endfor %}
+{% if empresa %}
+<p style="margin:0 0 8px;font-size:16px;font-weight:600;color:#374151;">Empresa: {{ empresa }}</p>
+{% endif %}
+{% if dias_restantes is not None %}
+<p style="margin:0 0 8px;font-size:16px;color:#4b5563;">Días restantes: {{ dias_restantes }}</p>
+{% endif %}
+{% if vigencia_hasta %}
+<p style="margin:0;font-size:16px;color:#4b5563;">Vigencia hasta: {{ vigencia_hasta }}</p>
+{% endif %}
+{% endblock %}

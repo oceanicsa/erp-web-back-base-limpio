@@ -1,0 +1,62 @@
+{# Encabezado carta factura venta: tabla fija (WeasyPrint no soporta flex de forma fiable). #}
+<table
+  class="factura-venta-carta-header"
+  style="width: 100%; border-collapse: collapse; margin-bottom: 5px; table-layout: fixed;"
+>
+  <colgroup>
+    <col style="width: 20%;" />
+    <col style="width: 60%;" />
+    <col style="width: 20%;" />
+  </colgroup>
+  <tr>
+    <td style="vertical-align: top; text-align: left; width: 20%;">
+      {% include "pdf_templates/snippets/logo_empresa_slot.html" with logo_h=100 logo_w=100 %}
+    </td>
+    <td style="vertical-align: top; text-align: center; width: 60%; padding: 0 8px;">
+      <div
+        style="background-color: #e8ecf0; color: #374151; padding: 4px 6px; font-size: 9pt; font-weight: bold; margin-bottom: 3px; line-height: 1.3; max-width: 100%; text-align: center; overflow-wrap: break-word; word-wrap: break-word;"
+      >
+        {{ titulo_documento_impresion|default:"Factura de Venta" }}
+      </div>
+      <div style="font-size: 7pt; padding: 0 8px; line-height: 1.5;">
+        <div style="margin-bottom: 2px; text-align: center;">
+          <strong>Número:</strong> {{ numero_documento_impresion }}
+        </div>
+        <div style="margin-bottom: 2px; text-align: center;">
+          <strong>Fecha Emisión:</strong> {{ documento.fecha|date:"Y-m-d" }}
+        </div>
+        {% if es_documento_electronico and fecha_validacion_impresion %}
+        <div style="margin-bottom: 2px; text-align: center;">
+          <strong>Fecha validación:</strong> {{ fecha_validacion_impresion }}
+        </div>
+        {% endif %}
+        <div style="margin-bottom: 2px; text-align: center;">
+          <strong>Almacén:</strong> {{ almacen_descripcion|default:"-" }}
+        </div>
+        {% if documento.fecha_vencimiento %}
+        <div style="margin-bottom: 2px; text-align: center;">
+          <strong>Fec. Vcto.:</strong> {{ documento.fecha_vencimiento|date:"Y-m-d" }}
+        </div>
+        {% endif %}
+      </div>
+    </td>
+    <td style="vertical-align: top; text-align: right; width: 20%;">
+      {% if es_documento_electronico %}
+      <div style="width: 100px; height: 100px; margin-left: auto;">
+        {% if qr_base64 %}
+        <img
+          src="data:image/png;base64,{{ qr_base64 }}"
+          alt="QR Code DIAN"
+          style="height: 100px; width: 100px; image-rendering: crisp-edges; display: block;"
+        />
+        {% else %}
+        <div
+          style="height: 100px; width: 100px; display: block;"
+          aria-hidden="true"
+        ></div>
+        {% endif %}
+      </div>
+      {% endif %}
+    </td>
+  </tr>
+</table>

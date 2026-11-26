@@ -1,0 +1,127 @@
+<!-- ========== FILTROS ========== -->
+{% if filtros.bodegas_nombres or filtros.bodegas or filtros.producto_nombre or filtros.referencia or filtros.grupos_nombres or filtros.grupos or filtros.subgrupos_nombres or filtros.subgrupos or filtros.tipos_inventario_nombres or filtros.tipos_inventario or filtros.unidades_medida_nombres or filtros.unidades_medida or filtros.producto_grupo or filtros.producto_subgrupo or filtros.producto_tipo_inventario or filtros.producto_unidad_medida or filtros.producto_referencia or filtros.tipos_documento or filtros.metodo_valorizacion or filtros.maneja_existencias %}
+<div style="border-radius: 6px; overflow: hidden; margin: 10px 0 6px 0; font-size: 7pt; border: 1px solid #e2e8f0;">
+    <table style="width: 100%; border-collapse: collapse; background: #fff;">
+        {# Tipos de Documento #}
+        {% if filtros.tipos_documento %}
+        <tr>
+            <td style="padding: 5px 10px; width: {% if ancho_label %}{{ ancho_label }}{% else %}20%{% endif %}; font-weight: 600; color: #404040; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Tipos de Documento</td>
+            <td style="padding: 5px 10px; color: #404040; border-bottom: 1px solid #e2e8f0;">{{ filtros.tipos_documento }}</td>
+        </tr>
+        {% endif %}
+
+        {# Bodegas #}
+        {% if filtros.bodegas_nombres %}
+        <tr>
+            <td style="padding: 5px 10px; width: {% if ancho_label %}{{ ancho_label }}{% else %}20%{% endif %}; font-weight: 600; color: #404040; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Bodegas</td>
+            <td style="padding: 5px 10px; color: #404040; border-bottom: 1px solid #e2e8f0;">{{ filtros.bodegas_nombres|join:", " }}</td>
+        </tr>
+        {% elif filtros.bodegas %}
+        <tr>
+            <td style="padding: 5px 10px; width: {% if ancho_label %}{{ ancho_label }}{% else %}20%{% endif %}; font-weight: 600; color: #404040; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Bodegas</td>
+            <td style="padding: 5px 10px; color: #404040; border-bottom: 1px solid #e2e8f0;">{{ filtros.bodegas }}</td>
+        </tr>
+        {% endif %}
+
+        {# Método de Valorización #}
+        {% if filtros.metodo_valorizacion %}
+        <tr>
+            <td style="padding: 5px 10px; width: {% if ancho_label %}{{ ancho_label }}{% else %}20%{% endif %}; font-weight: 600; color: #404040; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Método de Valorización</td>
+            <td style="padding: 5px 10px; color: #404040; border-bottom: 1px solid #e2e8f0;">{{ filtros.metodo_valorizacion }}</td>
+        </tr>
+        {% endif %}
+
+        {# Si hay producto seleccionado, mostrar TODA la info en una sola fila #}
+        {% if filtros.producto_nombre %}
+        <tr>
+            <td style="padding: 5px 10px; width: {% if ancho_label %}{{ ancho_label }}{% else %}20%{% endif %}; font-weight: 600; color: #404040; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Producto</td>
+            <td style="padding: 5px 10px; color: #404040; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; margin-bottom: 3px;">{{ filtros.producto_nombre }}</div>
+                {% if filtros.producto_grupo or filtros.producto_subgrupo or filtros.producto_tipo_inventario or filtros.producto_unidad_medida or filtros.producto_referencia %}
+                <div style="color: #64748b; font-size: 6.5pt;">
+                    {% if filtros.producto_grupo %}
+                    <span>Grupo: </span><span style="color: #404040;">{{ filtros.producto_grupo }}</span>
+                    {% endif %}
+                    {% if filtros.producto_subgrupo %}
+                    <span> | Subgrupo: </span><span style="color: #404040;">{{ filtros.producto_subgrupo }}</span>
+                    {% endif %}
+                    {% if filtros.producto_tipo_inventario %}
+                    <span> | Tipo: </span><span style="color: #404040;">{{ filtros.producto_tipo_inventario }}</span>
+                    {% endif %}
+                    {% if filtros.producto_unidad_medida %}
+                    <span> | U.M.: </span><span style="color: #404040;">{{ filtros.producto_unidad_medida }}</span>
+                    {% endif %}
+                    {% if filtros.producto_referencia %}
+                    <span> | Ref.: </span><span style="color: #404040;">{{ filtros.producto_referencia }}</span>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+            {# Si NO hay producto, mostrar filtros manuales en filas separadas #}
+            {% if filtros.grupos_nombres %}
+            <tr>
+                <td style="padding: 5px 10px; width: {% if ancho_label %}{{ ancho_label }}{% else %}20%{% endif %}; font-weight: 600; color: #404040; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Grupos</td>
+                <td style="padding: 5px 10px; color: #404040; border-bottom: 1px solid #e2e8f0;">{{ filtros.grupos_nombres|join:", " }}</td>
+            </tr>
+            {% elif filtros.grupos %}
+            <tr>
+                <td style="padding: 5px 10px; width: {% if ancho_label %}{{ ancho_label }}{% else %}20%{% endif %}; font-weight: 600; color: #404040; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Grupo</td>
+                <td style="padding: 5px 10px; color: #404040; border-bottom: 1px solid #e2e8f0;">{{ filtros.grupos }}</td>
+            </tr>
+            {% endif %}
+
+            {% if filtros.subgrupos_nombres %}
+            <tr>
+                <td style="padding: 5px 10px; width: {% if ancho_label %}{{ ancho_label }}{% else %}20%{% endif %}; font-weight: 600; color: #404040; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Subgrupos</td>
+                <td style="padding: 5px 10px; color: #404040; border-bottom: 1px solid #e2e8f0;">{{ filtros.subgrupos_nombres|join:", " }}</td>
+            </tr>
+            {% elif filtros.subgrupos %}
+            <tr>
+                <td style="padding: 5px 10px; width: {% if ancho_label %}{{ ancho_label }}{% else %}20%{% endif %}; font-weight: 600; color: #404040; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Subgrupo</td>
+                <td style="padding: 5px 10px; color: #404040; border-bottom: 1px solid #e2e8f0;">{{ filtros.subgrupos }}</td>
+            </tr>
+            {% endif %}
+
+            {% if filtros.tipos_inventario_nombres %}
+            <tr>
+                <td style="padding: 5px 10px; width: {% if ancho_label %}{{ ancho_label }}{% else %}20%{% endif %}; font-weight: 600; color: #404040; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Tipos de Inventario</td>
+                <td style="padding: 5px 10px; color: #404040; border-bottom: 1px solid #e2e8f0;">{{ filtros.tipos_inventario_nombres|join:", " }}</td>
+            </tr>
+            {% elif filtros.tipos_inventario %}
+            <tr>
+                <td style="padding: 5px 10px; width: {% if ancho_label %}{{ ancho_label }}{% else %}20%{% endif %}; font-weight: 600; color: #404040; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Tipo de Inventario</td>
+                <td style="padding: 5px 10px; color: #404040; border-bottom: 1px solid #e2e8f0;">{{ filtros.tipos_inventario }}</td>
+            </tr>
+            {% endif %}
+
+            {% if filtros.unidades_medida_nombres %}
+            <tr>
+                <td style="padding: 5px 10px; width: {% if ancho_label %}{{ ancho_label }}{% else %}20%{% endif %}; font-weight: 600; color: #404040; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Unidades de Medida</td>
+                <td style="padding: 5px 10px; color: #404040; border-bottom: 1px solid #e2e8f0;">{{ filtros.unidades_medida_nombres|join:", " }}</td>
+            </tr>
+            {% elif filtros.unidades_medida %}
+            <tr>
+                <td style="padding: 5px 10px; width: {% if ancho_label %}{{ ancho_label }}{% else %}20%{% endif %}; font-weight: 600; color: #404040; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Unidad de Medida</td>
+                <td style="padding: 5px 10px; color: #404040; border-bottom: 1px solid #e2e8f0;">{{ filtros.unidades_medida }}</td>
+            </tr>
+            {% endif %}
+
+            {% if filtros.referencia %}
+            <tr>
+                <td style="padding: 5px 10px; width: {% if ancho_label %}{{ ancho_label }}{% else %}20%{% endif %}; font-weight: 600; color: #404040; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Referencia</td>
+                <td style="padding: 5px 10px; color: #404040; border-bottom: 1px solid #e2e8f0;">{{ filtros.referencia }}</td>
+            </tr>
+            {% endif %}
+        {% endif %}
+
+        {% if filtros.maneja_existencias %}
+        <tr>
+            <td style="padding: 5px 10px; width: {% if ancho_label %}{{ ancho_label }}{% else %}20%{% endif %}; font-weight: 600; color: #404040; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Maneja Existencias</td>
+            <td style="padding: 5px 10px; color: #404040; border-bottom: 1px solid #e2e8f0;">{{ filtros.maneja_existencias }}</td>
+        </tr>
+        {% endif %}
+    </table>
+</div>
+{% endif %}

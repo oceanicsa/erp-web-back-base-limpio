@@ -1,0 +1,286 @@
+{# prettier-ignore #}
+{% extends "pdf_templates/base_informe.html" %}
+{% load number_format %}
+
+{% block title %}{{ titulo_informe }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Mismos márgenes de página que informes CxP/CxC carta (p. ej. informe_movimiento_cxp) */
+    @page { size: letter; margin: 10mm 8mm 12mm 8mm; }
+    /*
+      El base_informe usa body max-width: 210mm + padding 5mm; con tablas anchas WeasyPrint
+      puede desbordar a la derecha. Forzamos caja al área útil entre márgenes @page.
+    */
+    body {
+        max-width: 100% !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        margin: 0 auto !important;
+        padding: 4mm 3mm !important;
+    }
+    .pos-table-wrap {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+    .pos-table {
+        width: 100%;
+        max-width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+    }
+    .pos-table thead { display: table-header-group; }
+    .pos-table tr { page-break-inside: avoid; }
+    .pos-table th,
+    .pos-table td {
+        word-wrap: break-word;
+        overflow-wrap: anywhere;
+    }
+    .pos-table th {
+        text-transform: none;
+        font-weight: 700;
+        letter-spacing: normal;
+    }
+    .titulo-informe-pos {
+        display: inline-block;
+        background: #e8ecf0;
+        color: #1e3a5f;
+        border: 1px solid #d1d5db;
+        padding: 8px 28px;
+        border-radius: 6px;
+        font-size: 10.5pt;
+        font-weight: 700;
+        letter-spacing: 0.35px;
+        text-transform: none;
+    }
+    .total-registros-bar {
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid #cbd5e1;
+        font-size: 8.5pt;
+        color: #64748b;
+        text-align: left;
+    }
+    .total-registros-bar strong {
+        font-weight: 700;
+        color: #1e3a5f;
+    }
+    .detalle-recibo-carta {
+        margin-top: 8px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 12px 14px;
+        background: #fafbfc;
+        box-sizing: border-box;
+        max-width: 100%;
+    }
+    .detalle-recibo-carta .kv-detalle {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8.5pt;
+    }
+    .detalle-recibo-carta .kv-detalle td {
+        padding: 5px 8px 5px 0;
+        vertical-align: top;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .detalle-recibo-carta .kv-detalle tr:last-child td {
+        border-bottom: none;
+    }
+    .detalle-recibo-carta .kv-detalle .kv-l {
+        width: 38%;
+        min-width: 38%;
+        font-weight: 700;
+        color: #1e3a5f;
+        white-space: nowrap;
+        padding-right: 10px;
+    }
+    .detalle-recibo-carta .kv-detalle .kv-v {
+        color: #334155;
+        word-wrap: break-word;
+    }
+    .detalle-recibo-carta .kv-detalle .kv-v-fecha {
+        white-space: nowrap;
+    }
+    .detalle-valor-total {
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid #d1d5db;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-size: 10pt;
+    }
+    .detalle-valor-total .lbl {
+        font-weight: 700;
+        color: #1e3a5f;
+    }
+    .detalle-valor-total .amt {
+        font-weight: 700;
+        color: #0f172a;
+        font-size: 11pt;
+    }
+    .pos-row-obs td {
+        padding: 4px 6px 6px 6px;
+        font-size: 6.8pt;
+        color: #475569;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .pos-row-obs .obs-lbl {
+        font-weight: 600;
+        color: #1e3a5f;
+        margin-right: 6px;
+    }
+    /* Evita que cabeceras y fechas d/m/Y se partan en PDF (WeasyPrint + table-layout: fixed). */
+    .pos-th-nowrap,
+    .pos-cell-fecha {
+        white-space: nowrap;
+    }
+</style>
+{% endblock %}
+
+{% block header_informe %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0; padding-bottom: 10px; border-bottom: 1px solid #d1d5db; max-width: 100%; box-sizing: border-box;">
+    <div style="flex: 1;">
+        <div style="display: flex; align-items: center;">
+            {% include "pdf_templates/snippets/logo_empresa_slot.html" with logo_h=70 logo_w=70 logo_radius=True %}
+        </div>
+    </div>
+    <div style="flex: 2; text-align: center;">
+        <div class="titulo-informe-pos">{{ titulo_informe }}</div>
+    </div>
+    <div style="flex: 1; text-align: right;">
+        <div style="font-size: 9pt; font-weight: 700; color: #1e3a5f; margin-bottom: 2px;">{{ empresa.razon_social }}</div>
+        <div style="font-size: 7.5pt; color: #64748b;">{{ empresa|etiqueta_nit_empresa }}: {{ empresa.nit|default:"N/A"|formato_nit }}</div>
+</div>
+</div>
+{% endblock %}
+
+{% block content %}
+{% if filtros_query %}
+<div style="border-radius: 6px; overflow: hidden; margin: 10px 0 8px 0; font-size: 7pt; border: 1px solid #e2e8f0;">
+    <table style="width: 100%; border-collapse: collapse; background: #fff;">
+        {% for label, valor in filtros_query %}
+        <tr>
+            <td style="padding: 5px 10px; width: 22%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">{{ label }}</td>
+            <td style="padding: 5px 10px; color: #334155; border-bottom: 1px solid #e2e8f0;">{{ valor }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endif %}
+
+{% if sin_datos %}
+<div style="padding: 16px; text-align: center; color: #64748b; font-size: 8pt; border: 1px dashed #cbd5e1; border-radius: 6px;">
+    {% include "pdf_templates/snippets/mensaje_informe_sin_datos.html" %}
+</div>
+{% elif modo_pdf == "detalle_uno" and row_detalle %}
+{# Un solo recibo (filtro por número): formato informe / ficha, no tabla ancha. #}
+<div class="detalle-recibo-carta">
+    <table class="kv-detalle">
+        <tr>
+            <td class="kv-l">N.º recibo</td>
+            <td class="kv-v">{% if row_detalle.prefijo %}{{ row_detalle.prefijo }}-{% endif %}{{ row_detalle.numero }}{% if row_detalle.anulado %} (Anulado){% endif %}</td>
+        </tr>
+        <tr>
+            <td class="kv-l">Bodega</td>
+            <td class="kv-v">{{ row_detalle.bodega }}</td>
+        </tr>
+        <tr>
+            <td class="kv-l">Fecha recibo</td>
+            <td class="kv-v kv-v-fecha">{{ row_detalle.fecha|date:"d/m/Y" }}</td>
+        </tr>
+        <tr>
+            <td class="kv-l">Tercero</td>
+            <td class="kv-v">{{ row_detalle.tercero_nombre }}</td>
+        </tr>
+        <tr>
+            <td class="kv-l">Identificación</td>
+            <td class="kv-v">{{ row_detalle.tercero_identificacion }}</td>
+        </tr>
+        <tr>
+            <td class="kv-l">Forma de pago</td>
+            <td class="kv-v">{{ row_detalle.forma_pago }}</td>
+        </tr>
+        <tr>
+            <td class="kv-l">Vendedor</td>
+            <td class="kv-v">{{ row_detalle.vendedor_nombre }}</td>
+        </tr>
+        <tr>
+            <td class="kv-l">Usuario registro</td>
+            <td class="kv-v">{{ row_detalle.usuario_registro_txt }}</td>
+        </tr>
+        <tr>
+            <td class="kv-l">Registro</td>
+            <td class="kv-v">{{ row_detalle.fecha_hora_registro_txt }}</td>
+        </tr>
+        {% if row_detalle.observaciones %}
+        <tr>
+            <td class="kv-l">Observaciones</td>
+            <td class="kv-v">{{ row_detalle.observaciones|observaciones_impresion }}</td>
+        </tr>
+        {% endif %}
+    </table>
+    <div class="detalle-valor-total">
+        <span class="lbl">Valor</span>
+        <span class="amt">{{ row_detalle.valor|formato_colombiano:2 }}</span>
+    </div>
+</div>
+{% else %}
+{# Listado por rango u otros filtros: sin columnas Usuario registro / Registro; observación en fila debajo. #}
+<div class="pos-table-wrap">
+<table class="pos-table" style="font-size: 7pt; border: 1px solid #dbeafe;">
+    <colgroup>
+        <col style="width: 8%;" />
+        <col style="width: 10%;" />
+        <col style="width: 12%;" />
+        <col style="width: 17%;" />
+        <col style="width: 14%;" />
+        <col style="width: 12%;" />
+        <col style="width: 10%;" />
+        <col style="width: 5%;" />
+        <col style="width: 12%;" />
+    </colgroup>
+    <thead>
+        <tr style="background: #e8ecf0; color: #374151;">
+            <th style="padding: 5px 4px; text-align: center;">N.º recibo</th>
+            <th style="padding: 5px 4px; text-align: left;">Bodega</th>
+            <th class="pos-th-nowrap" style="padding: 5px 4px; text-align: center;">Fecha recibo</th>
+            <th style="padding: 5px 4px; text-align: left;">Tercero</th>
+            <th class="pos-th-nowrap" style="padding: 5px 4px; text-align: left;">Identificación</th>
+            <th style="padding: 5px 4px; text-align: left;">Forma de pago</th>
+            <th style="padding: 5px 4px; text-align: left;">Vendedor</th>
+            <th style="padding: 5px 4px; text-align: center;">Anulado</th>
+            <th style="padding: 5px 4px; text-align: right;">Valor</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in rows %}
+        <tr style="border-bottom: none; background: {% if forloop.counter0|divisibleby:2 %}#ffffff{% else %}#f8fafc{% endif %};">
+            <td style="padding: 4px 3px; text-align: center;">{% if row.prefijo %}{{ row.prefijo }}-{% endif %}{{ row.numero }}</td>
+            <td style="padding: 4px 3px;">{{ row.bodega }}</td>
+            <td class="pos-cell-fecha" style="padding: 4px 3px; text-align: center;">{{ row.fecha|date:"d/m/Y" }}</td>
+            <td style="padding: 4px 3px;">{{ row.tercero_nombre }}</td>
+            <td style="padding: 4px 3px;">{{ row.tercero_identificacion }}</td>
+            <td style="padding: 4px 3px;">{{ row.forma_pago }}</td>
+            <td style="padding: 4px 3px;">{{ row.vendedor_nombre }}</td>
+            <td style="padding: 4px 3px; text-align: center;">{% if row.anulado %}Sí{% else %}No{% endif %}</td>
+            <td style="padding: 4px 3px; text-align: right;">{{ row.valor|formato_colombiano:2 }}</td>
+        </tr>
+        <tr class="pos-row-obs" style="background: {% if forloop.counter0|divisibleby:2 %}#f1f5f9{% else %}#e8edf3{% endif %};">
+            <td colspan="9" style="border-bottom: 1px solid #e2e8f0;">
+                <span class="obs-lbl">Observaciones</span>{{ row.observaciones|default:"—"|observaciones_impresion }}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+<div class="total-registros-bar">
+    Total registros: <strong>{{ total_registros }}</strong>
+</div>
+{% endif %}
+{% endblock %}

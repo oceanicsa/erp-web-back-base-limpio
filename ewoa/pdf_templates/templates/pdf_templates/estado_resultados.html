@@ -1,0 +1,134 @@
+{# prettier-ignore #}
+{# @formatter:off #}
+{% extends "pdf_templates/base_informe.html" %}
+{% load number_format %}
+
+{% block title %}Estado de resultados{% endblock %}
+
+{% block header_informe %}
+<div style="margin-bottom: 0; padding-bottom: 10px; border-bottom: 2px solid #1e3a5f;">
+    <table style="width: 100%; border-collapse: collapse;">
+        <tr>
+            <td style="width: 16%; vertical-align: middle;">
+                {% include "pdf_templates/snippets/logo_empresa_slot.html" with logo_h=62 logo_w=62 logo_radius=True %}
+            </td>
+            <td style="width: 68%; text-align: center; vertical-align: middle; padding: 0 10px;">
+                <div style="display: inline-block; background: #e8ecf0; color: #1e3a5f; border: 1px solid #d1d5db; padding: 8px 24px; border-radius: 6px; font-size: 10.5pt; font-weight: 700;">
+                    Estado de resultados
+                </div>
+                <div style="font-size: 8pt; color: #1e3a5f; margin-top: 6px; font-weight: 600;">
+                    Período {{ filtros.periodo_inicial }} — {{ filtros.periodo_final }}
+                </div>
+            </td>
+            <td style="width: 16%; text-align: right; vertical-align: middle;">
+                <div style="font-size: 8.8pt; font-weight: 700; color: #1e3a5f;">{{ empresa.razon_social }}</div>
+                <div style="font-size: 7.3pt; color: #64748b;">{{ empresa|etiqueta_nit_empresa }}: {{ empresa.nit|default:"N/A"|formato_nit }}</div>
+                <div style="font-size: 7pt; color: #64748b;">{{ fecha_generacion|formato_fecha_impresion }}</div>
+            </td>
+        </tr>
+    </table>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    @page { size: letter; margin: 10mm 9mm 12mm 9mm; }
+    .is-table { width: 100%; border-collapse: collapse; font-size: 7pt; table-layout: fixed; }
+    .is-table thead { display: table-header-group; }
+    .is-table th {
+        background: #f1f5f9; color: #1e3a5f; padding: 6px 4px; text-align: center;
+        border: 1px solid #cbd5e1;
+    }
+    .is-table th:last-child { text-align: right; }
+    .is-table td { padding: 4px; border: 1px solid #e2e8f0; vertical-align: top; }
+    .is-table tr:nth-child(even) td { background: #f8fafc; }
+    .is-table tr.is-mayor td { font-weight: 700; color: #334155; }
+    .is-table tr.is-tercero td { font-style: italic; color: #64748b; }
+    .is-table .is-cuenta { font-family: monospace; }
+    .is-table .is-num {
+        text-align: right; white-space: nowrap;
+        font-family: 'Courier New', monospace; font-weight: 600; color: #1e3a5f;
+    }
+    .is-table tr.is-mayor .is-num { font-weight: 700; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="border-radius: 6px; overflow: hidden; margin: 10px 0 8px 0; font-size: 7pt; border: 1px solid #e2e8f0;">
+    <table style="width: 100%; border-collapse: collapse; background: #fff;">
+        <tr>
+            <td style="padding: 5px 10px; width: 28%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Presentación</td>
+            <td style="padding: 5px 10px; color: #334155; border-bottom: 1px solid #e2e8f0;">{{ filtros.presentacion }}</td>
+            <td style="padding: 5px 10px; width: 22%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Saldos terceros</td>
+            <td style="padding: 5px 10px; color: #334155; border-bottom: 1px solid #e2e8f0;">{{ filtros.saldos_terceros }}</td>
+        </tr>
+        <tr>
+            <td style="padding: 5px 10px; font-weight: 600; color: #1e3a5f; background: #f1f5f9;">Mostrar saldos cero</td>
+            <td style="padding: 5px 10px; color: #334155;" colspan="3">{{ filtros.mostrar_saldos_cero }}</td>
+        </tr>
+    </table>
+</div>
+
+{% if sin_datos %}
+<div style="padding: 16px; text-align: center; color: #64748b; font-size: 8pt; border: 1px dashed #cbd5e1; border-radius: 6px;">
+    {% include "pdf_templates/snippets/mensaje_informe_sin_datos.html" %}
+</div>
+{% else %}
+{% include "pdf_templates/snippets/informe_saldos_tabla_plana.html" %}
+
+<div style="margin-top: 14px; border: 1px solid #d4d4d4; border-radius: 6px; overflow: hidden; page-break-inside: avoid;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 7.5pt;">
+        <tr style="background: #f1f5f9; color: #1e3a5f;">
+            <td style="padding: 8px 10px; font-weight: 700;">Utilidad</td>
+            <td style="padding: 8px 10px; text-align: right; font-family: 'Courier New', monospace; font-weight: 700;">{{ utilidad|formato_colombiano:2 }}</td>
+        </tr>
+    </table>
+</div>
+
+{% if grafico_svg %}
+<div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 15px; margin: 18px 0 10px 0; page-break-inside: avoid;">
+    <div style="font-size: 10pt; font-weight: 600; color: #1e3a5f; margin-bottom: 10px; text-align: center;">
+        Ingresos / Gastos / Costos
+    </div>
+    {{ grafico_svg|safe }}
+</div>
+{% endif %}
+{% endif %}
+
+{% if incluir_firmas %}
+<div style="margin-top: 28px; page-break-inside: avoid;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 7pt;">
+        <tr>
+            <td style="width: 50%; text-align: center; vertical-align: bottom; padding: 0 16px;">
+                <div style="min-height: 44px; text-align: center; margin-bottom: 2px;">
+                    {% if firmas.representante_legal.firma_base64 %}
+                    <img src="data:{{ firmas.representante_legal.firma_mime_type|default:'image/png' }};base64,{{ firmas.representante_legal.firma_base64 }}"
+                         style="max-height: 42px; max-width: 150px; display: inline-block; margin: 0 auto;" />
+                    {% endif %}
+                </div>
+                <div style="border-top: 1px solid #94a3b8; padding-top: 6px;">
+                    <strong style="color: #1e3a5f;">Representante legal</strong><br>
+                    {% if firmas.representante_legal.nombre %}<span style="color: #334155;">{{ firmas.representante_legal.nombre }}</span>{% endif %}
+                    {% if firmas.representante_legal.identificacion %}<br><span style="color: #64748b;">{{ firmas.representante_legal.identificacion }}</span>{% endif %}
+                    {% if firmas.representante_legal.tarjeta_profesional %}<br><span style="color: #64748b;">T.P. {{ firmas.representante_legal.tarjeta_profesional }}</span>{% endif %}
+                </div>
+            </td>
+            <td style="width: 50%; text-align: center; vertical-align: bottom; padding: 0 16px;">
+                <div style="min-height: 44px; text-align: center; margin-bottom: 2px;">
+                    {% if firmas.contador.firma_base64 %}
+                    <img src="data:{{ firmas.contador.firma_mime_type|default:'image/png' }};base64,{{ firmas.contador.firma_base64 }}"
+                         style="max-height: 42px; max-width: 150px; display: inline-block; margin: 0 auto;" />
+                    {% endif %}
+                </div>
+                <div style="border-top: 1px solid #94a3b8; padding-top: 6px;">
+                    <strong style="color: #1e3a5f;">Contador</strong><br>
+                    {% if firmas.contador.nombre %}<span style="color: #334155;">{{ firmas.contador.nombre }}</span>{% endif %}
+                    {% if firmas.contador.identificacion %}<br><span style="color: #64748b;">{{ firmas.contador.identificacion }}</span>{% endif %}
+                    {% if firmas.contador.tarjeta_profesional %}<br><span style="color: #64748b;">T.P. {{ firmas.contador.tarjeta_profesional }}</span>{% endif %}
+                </div>
+            </td>
+        </tr>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

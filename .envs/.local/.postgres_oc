@@ -1,0 +1,10 @@
+# PostgreSQL
+# ------------------------------------------------------------------------------
+POSTGRES_HOST = postgres_oc
+POSTGRES_DB = ewoa
+POSTGRES_PORT = 5433
+POSTGRES_USER = GVsURssSJbIllTxSSufAmRNVRpIxISGr
+POSTGRES_PASSWORD = pk28Goj7RgWhTGrlpiYF35F9YBbJhwJj79TjW0SqRtzmmsXdK1eD6QZ73sHtQB0T
+PASARELA_HOST=
+PASARELA_PORT=
+PASARELA_TOKEN=

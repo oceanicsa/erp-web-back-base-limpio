@@ -1,0 +1,625 @@
+{# prettier-ignore #}
+{# @formatter:off #}
+{% extends "pdf_templates/base_informe.html" %}
+{% load number_format %}
+
+{% block title %}{{ titulo_informe|default:cabecera.titulo }}{% endblock %}
+
+{% block titulo_informe_estilo %}display: inline-block; background: #e8ecf0; color: #404040; border: 1px solid #d1d5db; padding: 8px 28px; border-radius: 6px; font-size: 10.5pt; font-weight: 700; letter-spacing: 0.35px;{% endblock %}
+
+{% block titulo_informe %}{{ titulo_informe|default:cabecera.titulo }}{% endblock %}
+
+{% block subtitulo_informe %}
+<div style="font-size: 8pt; color: #404040; margin-top: 6px; font-weight: 600;">
+  {{ subtitulo_periodo|default:cabecera.periodo_txt }}
+</div>
+{% if cabecera.bodega %}
+<div style="font-size: 7.2pt; color: #64748b; margin-top: 3px;">Bodega: {{ cabecera.bodega }}</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  @page { size: letter; margin: 10mm 8mm 12mm 8mm; }
+  body {
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 auto !important;
+    padding: 4mm 3mm !important;
+    font-size: 8pt;
+    color: #404040;
+  }
+
+  .grupo {
+    font-weight: 700;
+    margin: 10px 0 4px;
+    color: #404040;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 8pt;
+  }
+  .grupo.nivel-bodega {
+    margin-left: 0;
+    margin-top: 12px;
+    background: #e8ecf0;
+    border-color: #d1d5db;
+    font-size: 8.5pt;
+  }
+  .grupo.nivel-tipo {
+    margin-left: 10px;
+    margin-top: 8px;
+    background: #f1f5f9;
+    font-size: 8pt;
+  }
+  .grupo.nivel-forma {
+    margin-left: 22px;
+    margin-top: 6px;
+    background: #f8fafc;
+    font-size: 7.8pt;
+    font-weight: 600;
+  }
+
+  .bloque-bft-tipo {
+    margin: 10px 0 12px 0;
+    padding: 8px 8px 10px 12px;
+    border-left: 4px solid #94a3b8;
+    background: #f8fafc;
+    border-radius: 0 6px 6px 0;
+    box-sizing: border-box;
+  }
+  .bloque-bft-forma {
+    margin: 8px 0 10px 0;
+    padding: 6px 6px 8px 12px;
+    border-left: 3px solid #cbd5e1;
+    background: #fff;
+    border-radius: 0 4px 4px 0;
+    box-sizing: border-box;
+  }
+  .bloque-bft-tipo .grupo.nivel-forma,
+  .bloque-bft-forma .grupo.nivel-tipo {
+    margin-left: 0;
+    margin-top: 0;
+  }
+  .bloque-bft-forma table.detalle.detalle-bft { margin-top: 4px; }
+  .bloque-bft-resumen-final {
+    margin-top: 14px;
+    padding: 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: #f8fafc;
+  }
+  .bloque-bft-subtotal-forma {
+    margin: 8px 0 0 0;
+    padding: 4px 6px 6px 12px;
+    border-left: 3px solid #94a3b8;
+    background: #f1f5f9;
+    border-radius: 0 4px 4px 0;
+    box-sizing: border-box;
+  }
+
+  table.detalle {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6px;
+    table-layout: fixed;
+    font-size: 7.4pt;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  table.detalle th,
+  table.detalle td {
+    padding: 4px 5px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    color: #404040;
+  }
+  table.detalle th {
+    text-align: left;
+    background: #404040;
+    color: #fff;
+    font-weight: 700;
+    border-bottom: 1px solid #334155;
+  }
+  table.detalle th.num,
+  table.detalle td.num {
+    text-align: right;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+    font-family: 'Courier New', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  table.detalle tbody tr:nth-child(even) td { background: #f8fafc; }
+  table.detalle tbody tr:nth-child(odd) td { background: #fff; }
+
+  table.detalle-bft { table-layout: fixed; }
+  table.detalle-bft col.col-fecha { width: 12%; }
+  table.detalle-bft col.col-num { width: 13%; }
+  table.detalle-bft col.col-ter { width: 19%; }
+  table.detalle-bft col.col-iva { width: 12%; }
+  table.detalle-bft col.col-inc { width: 12%; }
+  table.detalle-bft col.col-desc { width: 12%; }
+  table.detalle-bft col.col-total { width: 18%; }
+  table.detalle-bft th.num,
+  table.detalle-bft td.num {
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+    font-size: 6.4pt;
+    line-height: 1.15;
+  }
+  table.detalle-bft td:first-child,
+  table.detalle-bft th:first-child {
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+  table.detalle-bft td.subtotal-label {
+    text-align: left;
+    white-space: normal;
+    word-break: break-word;
+    font-size: 7.2pt;
+  }
+  table.detalle-bft tr.fila-subtotal td,
+  table.detalle-bft-jerarquia tbody tr.fila-subtotal td {
+    background: #f1f5f9 !important;
+    border-top: 1px solid #cbd5e1;
+    font-weight: 700;
+  }
+  table.detalle thead { display: table-header-group; }
+  table.detalle tr { page-break-inside: avoid; }
+
+  .subtotal {
+    margin-top: 4px;
+    font-weight: 700;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 4px;
+    color: #404040;
+    text-align: right;
+  }
+  .total-doc {
+    margin-top: 12px;
+    text-align: right;
+    font-weight: 700;
+    border-top: 2px solid #404040;
+    padding-top: 6px;
+    color: #404040;
+    font-size: 8.5pt;
+  }
+  .meta-usuario {
+    margin-top: 8px;
+    font-size: 7pt;
+    color: #64748b;
+    text-align: right;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+{% if cabecera.usuario_generacion %}
+<div class="meta-usuario">Generado por: {{ cabecera.usuario_generacion }}</div>
+{% endif %}
+
+{% if cuerpo.tipo == "forma_pago_tipo_doc" %}
+  {% for g in cuerpo.grupos %}
+    <div class="grupo">Forma de pago: {{ g.etiqueta }}</div>
+    <table class="detalle">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Tipo</th>
+          <th>Prefijo-Número</th>
+          <th>Tercero</th>
+          <th>Usuario</th>
+          <th class="num">Valor total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in g.filas %}
+        <tr>
+          <td>{{ f.fecha_fmt }}</td>
+          <td>{{ f.tipo }}</td>
+          <td>{{ f.prefijo_numero }}</td>
+          <td>{{ f.tercero }}</td>
+          <td>{{ f.usuario }}</td>
+          <td class="num">{{ f.valor_fmt }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="subtotal">Total {{ g.etiqueta }}: {{ g.subtotal_fmt }}</div>
+  {% endfor %}
+  <div class="total-doc">Total facturación: {{ cuerpo.total_fmt }}</div>
+
+{% elif cuerpo.tipo == "documento" %}
+  <table class="detalle">
+    <thead>
+      <tr>
+        <th>Tipo</th>
+        <th>Prefijo</th>
+        <th>Fecha</th>
+        <th>Tercero</th>
+        <th>Usuario</th>
+        <th class="num">Valor total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for f in cuerpo.filas %}
+      <tr>
+        <td>{{ f.tipo }}</td>
+        <td>{{ f.prefijo }}</td>
+        <td>{{ f.fecha_fmt }}</td>
+        <td>{{ f.tercero }}</td>
+        <td>{{ f.usuario }}</td>
+        <td class="num">{{ f.valor_fmt }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="total-doc">Total facturación: {{ cuerpo.total_fmt }}</div>
+
+{% elif cuerpo.tipo == "fecha_forma_pago" %}
+  {% for g in cuerpo.grupos %}
+    <div class="grupo">Fecha {{ g.fecha_fmt }}</div>
+    <table class="detalle">
+      <thead>
+        <tr>
+          <th>Forma de pago</th>
+          <th>Tipo</th>
+          <th>Prefijo-Número</th>
+          <th>Tercero</th>
+          <th>Usuario</th>
+          <th class="num">Valor total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in g.filas %}
+        <tr>
+          <td>{{ f.forma_pago }}</td>
+          <td>{{ f.tipo }}</td>
+          <td>{{ f.prefijo_numero }}</td>
+          <td>{{ f.tercero }}</td>
+          <td>{{ f.usuario }}</td>
+          <td class="num">{{ f.valor_fmt }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="subtotal">Total {{ g.fecha_fmt }}: {{ g.subtotal_fmt }}</div>
+  {% endfor %}
+  <div class="total-doc">Total facturación: {{ cuerpo.total_fmt }}</div>
+
+{% elif cuerpo.tipo == "forma_pago_resumido" %}
+  {% for g in cuerpo.grupos %}
+    <div class="grupo">{{ g.etiqueta }}</div>
+    <table class="detalle">
+      <thead><tr><th>Tipo documento</th><th class="num">Total pago</th></tr></thead>
+      <tbody>
+        {% for r in g.filas %}
+        <tr><td>{{ r.tipo }}</td><td class="num">{{ r.valor_fmt }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="subtotal">Subtotal: {{ g.subtotal_fmt }}</div>
+  {% endfor %}
+  <div class="grupo">Total por forma de pago</div>
+  <table class="detalle">
+    <thead><tr><th>Forma de pago</th><th class="num">Total</th></tr></thead>
+    <tbody>
+      {% for t in cuerpo.totales_por_forma %}
+      <tr><td>{{ t.forma_pago }}</td><td class="num">{{ t.total_fmt }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="total-doc">Total facturación: {{ cuerpo.total_fmt }}</div>
+
+{% elif cuerpo.tipo == "tercero" %}
+  <table class="detalle">
+    <thead>
+      <tr>
+        <th>Tercero</th>
+        <th class="num">{{ cuerpo.titulo_pos }}</th>
+        <th class="num">{{ cuerpo.titulo_neg }}</th>
+        <th class="num">Neto</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for f in cuerpo.filas %}
+      <tr>
+        <td>{{ f.tercero }}</td>
+        <td class="num">{{ f.positivos_fmt }}</td>
+        <td class="num">{{ f.negativos_fmt }}</td>
+        <td class="num">{{ f.neto_fmt }}</td>
+      </tr>
+      {% endfor %}
+      <tr class="fila-subtotal" style="page-break-inside: avoid;">
+        <th>Total</th>
+        <th class="num">{{ cuerpo.total_pos_fmt }}</th>
+        <th class="num">{{ cuerpo.total_neg_fmt }}</th>
+        <th class="num">{{ cuerpo.total_neto_fmt }}</th>
+      </tr>
+    </tbody>
+  </table>
+
+{% elif cuerpo.tipo == "bodega_forma_pago_tipo_doc" %}
+  {% if cuerpo.multi_bodega %}
+  <div class="grupo nivel-bodega">Bodegas: {{ cuerpo.bodegas_txt }}</div>
+  {% for sec in cuerpo.secciones %}
+  <div class="grupo nivel-bodega" style="margin-top: 12px;">Bodega: {{ sec.nombre_bodega }}</div>
+  {% for fg in sec.formas %}
+  <div class="bloque-bft-tipo">
+    <div class="grupo nivel-forma">Forma de pago: {{ fg.forma_etiqueta }}</div>
+    {% for b in fg.bloques_tipo %}
+    <div class="bloque-bft-forma">
+      <div class="grupo nivel-tipo">Tipo de documento: {{ b.tipo_codigo }}</div>
+      <table class="detalle detalle-bft detalle-bft-jerarquia">
+        <colgroup>
+          <col class="col-fecha" />
+          <col class="col-num" />
+          <col class="col-ter" />
+          <col class="col-iva" />
+          <col class="col-inc" />
+          <col class="col-desc" />
+          <col class="col-total" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Número</th>
+            <th>Tercero</th>
+            <th class="num">IVA</th>
+            <th class="num">INC</th>
+            <th class="num">Descuento</th>
+            <th class="num">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for f in b.filas %}
+          <tr>
+            <td>{{ f.fecha_fmt }}</td>
+            <td>{{ f.prefijo_numero }}</td>
+            <td>{{ f.tercero }}</td>
+            <td class="num">{{ f.iva_fmt }}</td>
+            <td class="num">{{ f.inc_fmt }}</td>
+            <td class="num">{{ f.desc_fmt }}</td>
+            <td class="num">{{ f.total_fmt }}</td>
+          </tr>
+          {% endfor %}
+          <tr class="fila-subtotal">
+            <td colspan="3" class="subtotal-label"><strong>Subtotal</strong> · {{ b.forma_etiqueta }} · {{ b.tipo_codigo }}</td>
+            <td class="num"><strong>{{ b.sub_iva_fmt }}</strong></td>
+            <td class="num"><strong>{{ b.sub_inc_fmt }}</strong></td>
+            <td class="num"><strong>{{ b.sub_desc_fmt }}</strong></td>
+            <td class="num"><strong>{{ b.sub_total_fmt }}</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    {% endfor %}
+    <div class="bloque-bft-subtotal-forma">
+    <table class="detalle detalle-bft detalle-bft-jerarquia">
+      <colgroup>
+        <col class="col-fecha" />
+        <col class="col-num" />
+        <col class="col-ter" />
+        <col class="col-iva" />
+        <col class="col-inc" />
+        <col class="col-desc" />
+        <col class="col-total" />
+      </colgroup>
+      <tbody>
+        <tr class="fila-subtotal">
+          <td colspan="3" class="subtotal-label"><strong>Subtotal forma {{ fg.forma_etiqueta }}</strong></td>
+          <td class="num"><strong>{{ fg.sub_iva_fmt }}</strong></td>
+          <td class="num"><strong>{{ fg.sub_inc_fmt }}</strong></td>
+          <td class="num"><strong>{{ fg.sub_desc_fmt }}</strong></td>
+          <td class="num"><strong>{{ fg.sub_total_fmt }}</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+  {% endfor %}
+  <div class="bloque-bft-resumen-final">
+  <div class="grupo nivel-tipo" style="margin-left: 0;">Total por forma de pago — {{ sec.nombre_bodega }}</div>
+  <table class="detalle detalle-bft detalle-bft-jerarquia">
+    <colgroup>
+      <col style="width: 46%" />
+      <col class="col-iva" />
+      <col class="col-inc" />
+      <col class="col-desc" />
+      <col class="col-total" />
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Forma de pago</th>
+        <th class="num">IVA</th>
+        <th class="num">INC</th>
+        <th class="num">Descuento</th>
+        <th class="num">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in sec.totales_por_forma %}
+      <tr>
+        <td>{{ t.forma_etiqueta }}</td>
+        <td class="num">{{ t.iva_fmt }}</td>
+        <td class="num">{{ t.inc_fmt }}</td>
+        <td class="num">{{ t.desc_fmt }}</td>
+        <td class="num">{{ t.total_fmt }}</td>
+      </tr>
+      {% endfor %}
+      <tr class="fila-subtotal" style="page-break-inside: avoid;">
+        <th class="subtotal-label">Total bodega</th>
+        <th class="num">{{ sec.total_iva_fmt }}</th>
+        <th class="num">{{ sec.total_inc_fmt }}</th>
+        <th class="num">{{ sec.total_desc_fmt }}</th>
+        <th class="num">{{ sec.total_total_fmt }}</th>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  {% endfor %}
+  <div class="bloque-bft-resumen-final">
+  <div class="grupo nivel-tipo" style="margin-left: 0;">Total por forma de pago (todas las bodegas)</div>
+  <table class="detalle detalle-bft detalle-bft-jerarquia">
+    <colgroup>
+      <col style="width: 46%" />
+      <col class="col-iva" />
+      <col class="col-inc" />
+      <col class="col-desc" />
+      <col class="col-total" />
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Forma de pago</th>
+        <th class="num">IVA</th>
+        <th class="num">INC</th>
+        <th class="num">Descuento</th>
+        <th class="num">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in cuerpo.totales_por_forma %}
+      <tr>
+        <td>{{ t.forma_etiqueta }}</td>
+        <td class="num">{{ t.iva_fmt }}</td>
+        <td class="num">{{ t.inc_fmt }}</td>
+        <td class="num">{{ t.desc_fmt }}</td>
+        <td class="num">{{ t.total_fmt }}</td>
+      </tr>
+      {% endfor %}
+      <tr class="fila-subtotal" style="page-break-inside: avoid;">
+        <th class="subtotal-label">Total general</th>
+        <th class="num">{{ cuerpo.total_iva_fmt }}</th>
+        <th class="num">{{ cuerpo.total_inc_fmt }}</th>
+        <th class="num">{{ cuerpo.total_desc_fmt }}</th>
+        <th class="num">{{ cuerpo.total_total_fmt }}</th>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <div class="grupo nivel-bodega">Bodega: {{ cuerpo.nombre_bodega }}</div>
+  {% for fg in cuerpo.formas %}
+  <div class="bloque-bft-tipo">
+    <div class="grupo nivel-forma">Forma de pago: {{ fg.forma_etiqueta }}</div>
+    {% for b in fg.bloques_tipo %}
+    <div class="bloque-bft-forma">
+      <div class="grupo nivel-tipo">Tipo de documento: {{ b.tipo_codigo }}</div>
+      <table class="detalle detalle-bft detalle-bft-jerarquia">
+        <colgroup>
+          <col class="col-fecha" />
+          <col class="col-num" />
+          <col class="col-ter" />
+          <col class="col-iva" />
+          <col class="col-inc" />
+          <col class="col-desc" />
+          <col class="col-total" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Número</th>
+            <th>Tercero</th>
+            <th class="num">IVA</th>
+            <th class="num">INC</th>
+            <th class="num">Descuento</th>
+            <th class="num">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for f in b.filas %}
+          <tr>
+            <td>{{ f.fecha_fmt }}</td>
+            <td>{{ f.prefijo_numero }}</td>
+            <td>{{ f.tercero }}</td>
+            <td class="num">{{ f.iva_fmt }}</td>
+            <td class="num">{{ f.inc_fmt }}</td>
+            <td class="num">{{ f.desc_fmt }}</td>
+            <td class="num">{{ f.total_fmt }}</td>
+          </tr>
+          {% endfor %}
+          <tr class="fila-subtotal">
+            <td colspan="3" class="subtotal-label"><strong>Subtotal</strong> · {{ b.forma_etiqueta }} · {{ b.tipo_codigo }}</td>
+            <td class="num"><strong>{{ b.sub_iva_fmt }}</strong></td>
+            <td class="num"><strong>{{ b.sub_inc_fmt }}</strong></td>
+            <td class="num"><strong>{{ b.sub_desc_fmt }}</strong></td>
+            <td class="num"><strong>{{ b.sub_total_fmt }}</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    {% endfor %}
+    <div class="bloque-bft-subtotal-forma">
+    <table class="detalle detalle-bft detalle-bft-jerarquia">
+      <colgroup>
+        <col class="col-fecha" />
+        <col class="col-num" />
+        <col class="col-ter" />
+        <col class="col-iva" />
+        <col class="col-inc" />
+        <col class="col-desc" />
+        <col class="col-total" />
+      </colgroup>
+      <tbody>
+        <tr class="fila-subtotal">
+          <td colspan="3" class="subtotal-label"><strong>Subtotal forma {{ fg.forma_etiqueta }}</strong></td>
+          <td class="num"><strong>{{ fg.sub_iva_fmt }}</strong></td>
+          <td class="num"><strong>{{ fg.sub_inc_fmt }}</strong></td>
+          <td class="num"><strong>{{ fg.sub_desc_fmt }}</strong></td>
+          <td class="num"><strong>{{ fg.sub_total_fmt }}</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+  {% endfor %}
+  <div class="bloque-bft-resumen-final">
+  <div class="grupo nivel-tipo" style="margin-left: 0;">Total por forma de pago</div>
+  <table class="detalle detalle-bft detalle-bft-jerarquia">
+    <colgroup>
+      <col style="width: 46%" />
+      <col class="col-iva" />
+      <col class="col-inc" />
+      <col class="col-desc" />
+      <col class="col-total" />
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Forma de pago</th>
+        <th class="num">IVA</th>
+        <th class="num">INC</th>
+        <th class="num">Descuento</th>
+        <th class="num">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in cuerpo.totales_por_forma %}
+      <tr>
+        <td>{{ t.forma_etiqueta }}</td>
+        <td class="num">{{ t.iva_fmt }}</td>
+        <td class="num">{{ t.inc_fmt }}</td>
+        <td class="num">{{ t.desc_fmt }}</td>
+        <td class="num">{{ t.total_fmt }}</td>
+      </tr>
+      {% endfor %}
+      <tr class="fila-subtotal" style="page-break-inside: avoid;">
+        <th class="subtotal-label">Total general</th>
+        <th class="num">{{ cuerpo.total_iva_fmt }}</th>
+        <th class="num">{{ cuerpo.total_inc_fmt }}</th>
+        <th class="num">{{ cuerpo.total_desc_fmt }}</th>
+        <th class="num">{{ cuerpo.total_total_fmt }}</th>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  {% endif %}
+{% endif %}
+{% endblock %}

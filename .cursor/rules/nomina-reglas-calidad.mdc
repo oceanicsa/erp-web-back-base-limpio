@@ -1,0 +1,14 @@
+---
+description: Before any nómina plan or code change, read the quality checklist
+alwaysApply: true
+---
+
+# Nómina — leer las reglas de calidad
+
+If the task plans, designs, or changes nómina (payroll, PILA, empleados, contratos, conceptos, novedades, liquidación, catálogos `nop_*`), read this file before the plan and again before editing code:
+
+`/home/steven/Projects/oceanic/erp-docs/nomina-entregas/reglas-calidad-tablas-nomina.md`
+
+- Apply every section the change touches, including the October 2026 screen rules (menu, buttons, headers, liquidation errors, PILA, days and overtime).
+- Do not implement anything under «Lo que no es regla».
+- If the task is not nómina, ignore this rule.

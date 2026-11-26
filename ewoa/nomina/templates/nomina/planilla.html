@@ -1,0 +1,39 @@
+{% extends "pdf_templates/base_informe.html" %}
+
+{% block title %}Reporte de planilla{% endblock %}
+{% block titulo_informe %}Reporte de planilla{% endblock %}
+{% block subtitulo_informe %}
+<div style="font-size: 8pt; color: #1e3a5f; margin-top: 6px; font-weight: 600;">
+  Periodo {{ fecha_inicio }} — {{ fecha_fin }}
+</div>
+{% endblock %}
+
+{% block content %}
+{% for empleado in empleados %}
+<h2 style="font-size: 11pt; margin: 16px 0 6px; color: #1e3a5f;">
+  {{ empleado.nombre }} — {{ empleado.identificacion }}
+</h2>
+<table style="width: 100%; border-collapse: collapse;">
+  <thead>
+    <tr style="background: #e8eef5;">
+      <th style="padding: 4px 6px;">Concepto</th>
+      <th style="padding: 4px 6px;">Tipo</th>
+      <th style="padding: 4px 6px;">Valor</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for linea in empleado.lineas %}
+    <tr>
+      <td style="padding: 3px 6px; border-bottom: 1px solid #e5e7eb;">{{ linea.nombre }}</td>
+      <td style="padding: 3px 6px; border-bottom: 1px solid #e5e7eb;">{{ linea.tipo }}</td>
+      <td style="padding: 3px 6px; border-bottom: 1px solid #e5e7eb;">{{ linea.valor }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p style="margin-top: 6px;">Neto: {{ empleado.neto }}</p>
+{% endfor %}
+<p style="margin-top: 16px; font-size: 11pt;">
+  <strong>Total neto: {{ total_neto }}</strong>
+</p>
+{% endblock %}

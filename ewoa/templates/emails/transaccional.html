@@ -1,0 +1,10 @@
+{% extends "emails/base_correo.html" %}
+
+{% block email_title %}{{ asunto }}{% endblock %}
+{% block header_title %}{{ titulo_cabecera|default:asunto }} 📬{% endblock %}
+
+{% block content %}
+{% for parrafo in parrafos %}
+<p style="margin:0{% if not forloop.last %} 0 18px{% endif %};font-size:17px;line-height:1.75;color:#4b5563;">{{ parrafo|linebreaksbr }}</p>
+{% endfor %}
+{% endblock %}

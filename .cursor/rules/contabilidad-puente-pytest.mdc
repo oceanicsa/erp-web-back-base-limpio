@@ -1,0 +1,44 @@
+---
+description: Tests obligatorios al tocar puente contabilidad (HU-CTB-002) en erp-web-back
+alwaysApply: true
+---
+
+# Puente contabilidad — pytest obligatorio
+
+Al cambiar **interfaz contable**, **eventos cola**, **revertir/recontabilizar**,
+**manual síncrono** o **payload de historial** en `erp-web-back`:
+
+## Ejecutar (solo `testing.local.yml`)
+
+```bash
+docker compose -f testing.local.yml exec -T django pytest \
+  ewoa/contabilidad/tests/test_puente_contabilidad_revertir_recontabilizar.py \
+  ewoa/contabilidad/tests/test_revertir_contabilidad_documento_manual_service.py \
+  ewoa/contabilidad/tests/test_contabilizar_documento_service.py::TestContabilizarDocumentoManualApi \
+  ewoa/contabilidad/tests/test_revertir_contabilidad_service.py \
+  ewoa/contabilidad/tests/test_contabilizar_recibo_cxc_service.py::TestMotorReglasCxcV1 \
+  ewoa/pos/tests/test_historial_documentos_gastos_service.py::test_historial_expone_estado_contabilizacion \
+  ewoa/pos/tests/test_historial_documentos_gastos_service.py::test_historial_ct_anulado_muestra_pendiente_contabilizar \
+  -q --tb=short
+```
+
+Añadir rutas puntuales si tocas CxP/POS (`test_egreso_interfaz_*`, etc.).
+
+## Casos que deben tener test (añadir si falta)
+
+| Caso | Qué validar |
+|------|-------------|
+| CT **anulado** tras revertir | `payload` / historial = **pendiente**, no «Contabilizado» |
+| Recontabilizar tras revertir | Nuevo `DocumentoCt` **no anulado**; el viejo sigue anulado |
+| Idempotencia cola/manual | Solo CT con `anulado=False`; no marcar interfazado por CT anulado |
+| Evento cola **Completado** + doc sin interfazar | Manual crea asiento (no reutilizar evento viejo) |
+| CxC ajuste falta/sobra | `TestMotorReglasCxcV1` cuadra débitos/créditos |
+| Recibo con **saldo inicial** (SICXC) | No encola ni menú motor; serializer flags; asiento en CT manual |
+| Período cerrado | Revertir/contabilizar manual → error claro |
+
+## Regla de código
+
+Cualquier `DocumentoCt.objects.filter(..._origen_id=...)` para idempotencia o
+«tiene asiento» debe incluir **`anulado=False`** (inventario, CxC, CxP, POS).
+
+Marcar tests nuevos con `@pytest.mark.contabilidad_puente` cuando aplique.

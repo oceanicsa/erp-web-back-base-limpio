@@ -1,0 +1,96 @@
+<div style="margin-top: 22px; background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%); border-radius: 12px; padding: 20px 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; page-break-inside: avoid;">
+    <!-- Header -->
+    <div style="margin-bottom: 18px;">
+        <div style="font-size: 10pt; font-weight: 700; color: #404040; letter-spacing: 0.3px;">{{ titulo }}</div>
+        <div style="font-size: 7pt; color: #64748b; margin-top: 3px;">{{ subtitulo }}</div>
+    </div>
+
+    <!-- Contenido principal con tabla -->
+    <table style="width: 100%; border-collapse: collapse;">
+        <tr>
+            <!-- Gráfico Donut SVG -->
+            <td class="informe-grafico-dona" style="width: 40%; vertical-align: middle; padding: 15px;">
+                <svg viewBox="0 0 100 100" width="140" height="140" style="display: inline-block; transform: rotate(-90deg);">
+                    <!-- Fondo del círculo -->
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="#f1f5f9" stroke-width="12"></circle>
+
+                    {% for item in items %}
+                    <!-- Segmento {{ item.titulo }} -->
+                    {% if item.arc_path %}
+                    <path d="{{ item.arc_path }}" fill="none" stroke="{{ item.color }}" stroke-width="12"></path>
+                    {% else %}
+                    <!-- Segmento simplificado para 2 items -->
+                    {% if forloop.first %}
+                    <circle cx="50" cy="50" r="40" fill="none"
+                            stroke="{{ item.color }}" stroke-width="12"
+                            stroke-dasharray="251.33 0"
+                            stroke-linecap="butt"></circle>
+                    {% else %}
+                    <circle cx="50" cy="50" r="40" fill="none"
+                            stroke="{{ item.color }}" stroke-width="12"
+                            stroke-dasharray="{% widthratio item.porcentaje 100 251.33 %} 251.33"
+                            stroke-linecap="butt"></circle>
+                    {% endif %}
+                    {% endif %}
+                    {% endfor %}
+
+                    <!-- Centro blanco -->
+                    <circle cx="50" cy="50" r="30" fill="white"></circle>
+                </svg>
+                <!-- Texto central superpuesto -->
+                <div class="informe-grafico-dona__centro" style="margin-top: -95px; position: relative;">
+                    <div style="font-size: 7pt; color: #94a3b8; font-weight: 500;">Total</div>
+                    <div style="font-size: 14pt; font-weight: 800; color: #404040; margin-top: 2px;">{{ total_valor }}</div>
+                    <div style="font-size: 6pt; color: #94a3b8; margin-top: 1px;">{{ total_label }}</div>
+                </div>
+                <div style="height: 50px;"></div>
+            </td>
+
+            <!-- Leyenda y estadísticas -->
+            <td style="width: 60%; vertical-align: middle; padding: 10px 15px;">
+                {% for item in items %}
+                <!-- Card {{ item.titulo }} -->
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: {% if forloop.last %}0{% else %}10{% endif %}px;">
+                    <tr>
+                        <td style="background: linear-gradient(135deg, {{ item.bg_light }} 0%, {{ item.bg_dark }} 100%); border-radius: {% if items|length == 2 %}10{% else %}8{% endif %}px; padding: {% if items|length == 2 %}12px 16px{% else %}10px 14px{% endif %}; border-left: 4px solid {{ item.color }};">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 60%; vertical-align: middle;">
+                                        <div style="font-size: 6pt; color: {{ item.color_claro }}; font-weight: 600; letter-spacing: 0.8px;">{{ item.titulo }}</div>
+                                        <div style="font-size: {% if items|length == 2 %}13pt{% else %}11pt{% endif %}; font-weight: 800; color: {{ item.color_oscuro }}; margin-top: {% if items|length == 2 %}3{% else %}2{% endif %}px;">{{ item.valor }}</div>
+                                        {% if item.subtexto %}
+                                        <div style="font-size: {% if items|length == 2 %}6{% else %}5.5{% endif %}pt; color: {{ item.color_claro }}; margin-top: {% if items|length == 2 %}2{% else %}1{% endif %}px;">{{ item.subtexto }}</div>
+                                        {% endif %}
+                                    </td>
+                                    <td style="width: 40%; text-align: right; vertical-align: middle;">
+                                        <div style="display: inline-block; background: {{ item.color }}; color: white; padding: {% if items|length == 2 %}6px 12px{% else %}5px 10px{% endif %}; border-radius: {% if items|length == 2 %}20{% else %}15{% endif %}px; font-size: {% if items|length == 2 %}10pt{% else %}9pt{% endif %}; font-weight: 700;">
+                                            {{ item.porcentaje }}%
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+                {% endfor %}
+
+                <!-- Barra de proporción visual -->
+                <table style="width: 100%; border-collapse: collapse; margin-top: {% if items|length == 2 %}8{% else %}10{% endif %}px;">
+                    <tr>
+                        <td style="padding: 0;">
+                            <div style="background: #f1f5f9; border-radius: 6px; height: 10px; overflow: hidden;">
+                                <table style="width: 100%; border-collapse: collapse; height: 10px;">
+                                    <tr>
+                                        {% for item in items %}
+                                        <td style="width: {{ item.porcentaje }}%; background: linear-gradient(90deg, {{ item.color }}, {{ item.color_gradiente }}); height: 10px; padding: 0;"></td>
+                                        {% endfor %}
+                                    </tr>
+                                </table>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</div>

@@ -1,0 +1,26 @@
+{% if login_url %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 8px;">
+  <tr>
+    <td align="center">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td align="center" style="border-radius:12px;background-color:{{ color_primario|default:'#FF6F28' }};box-shadow:0 4px 14px rgba(255,111,40,0.35);">
+            <!--[if mso]>
+            <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" href="{{ login_url }}" style="height:52px;v-text-anchor:middle;width:260px;" arcsize="23%" strokecolor="{{ color_primario|default:'#FF6F28' }}" fillcolor="{{ color_primario|default:'#FF6F28' }}">
+              <w:anchorlock/>
+              <center style="color:#ffffff;font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;font-weight:700;">Usar mi cupón →</center>
+            </v:roundrect>
+            <![endif]-->
+            <!--[if !mso]><!-->
+            <a href="{{ login_url }}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:16px 40px;font-size:16px;font-weight:700;line-height:1.2;color:#ffffff;text-decoration:none;border-radius:12px;background-color:{{ color_primario|default:'#FF6F28' }};mso-hide:all;">Usar mi cupón →</a>
+            <!--<![endif]-->
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+<p style="margin:0 0 24px;font-size:12px;line-height:1.5;color:#94a3b8;text-align:center;">
+  Ingresa a la plataforma y aplica el código al momento de tu compra.
+</p>
+{% endif %}

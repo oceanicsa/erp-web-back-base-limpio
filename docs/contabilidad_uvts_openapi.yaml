@@ -1,0 +1,99 @@
+openapi: 3.0.3
+info:
+  title: ERP — UVTs (Contabilidad)
+  version: 1.0.0
+  description: >
+    Consulta de UVTs en tenant ERP (réplica desde erp-web-admin-back).
+    El CRUD maestro vive en admin `/api/uvts/`.
+servers:
+  - url: /api/contabilidad/uvts
+tags:
+  - name: UVTs
+paths:
+  /:
+    get:
+      tags: [UVTs]
+      summary: Listar UVTs
+      responses:
+        "200":
+          description: Listado completo
+  /{id}/:
+    get:
+      tags: [UVTs]
+      summary: Ver UVT
+      parameters:
+        - $ref: "#/components/parameters/UvtId"
+      responses:
+        "200":
+          description: Detalle UVT
+        "404":
+          $ref: "#/components/responses/UvtNotFound"
+  /export/:
+    get:
+      tags: [UVTs]
+      summary: Exportar Excel
+      responses:
+        "200":
+          description: Archivo Excel
+  /print/:
+    get:
+      tags: [UVTs]
+      summary: Imprimir PDF
+      responses:
+        "200":
+          description: Archivo PDF
+components:
+  parameters:
+    UvtId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+  schemas:
+    UvtWrite:
+      type: object
+      required: [fecha, valor]
+      properties:
+        fecha:
+          type: string
+          format: date
+          example: "2026-01-01"
+        valor:
+          type: number
+          example: 52000
+    UvtRead:
+      type: object
+      properties:
+        id:
+          type: integer
+        fecha:
+          type: string
+          format: date
+        valor:
+          type: string
+          example: "52000.000000"
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    UvtError:
+      type: object
+      properties:
+        code:
+          type: string
+          enum: [UVT_001, UVT_002, UVT_003, UVT_004, UVT_005, UVT_006]
+        message:
+          type: string
+  responses:
+    UvtNotFound:
+      description: UVT no existe
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/UvtError"
+          example:
+            code: UVT_003
+            message: UVT no existe

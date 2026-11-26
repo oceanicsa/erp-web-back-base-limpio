@@ -1,0 +1,427 @@
+# CloudFormation: ALB + ASG de réplicas (opción 1).
+# Instancia primaria (oceanicunno): FUERA del ASG; no la termina el ASG ni scale-in.
+# Alarmas CPU/RAM en la primaria (PrimaryInstanceId) → ASG +1 (MinSize 0: solo réplicas nuevas).
+# Scale in: solo instancias del ASG cuando CPU del ASG < 40%.
+# RAM primaria: CloudWatch Agent una vez en oceanicunno (ver cloudwatch-agent-primary-instance.json).
+# UserData réplicas: Docker + compose erp-web-back y erp-web-admin-back.
+
+AWSTemplateFormatVersion: "2010-09-09"
+Description: "ALB + ASG réplicas. Alarmas en EC2 primaria; scale out/in sin tocar la primaria."
+
+Parameters:
+  AMIId:
+    Type: AWS::EC2::Image::Id
+    Default: ami-0e8a03f6cfde9d0c4
+    Description: "AMI réplicas (oceanicunno-erp-admin-20261112). Recrear AMI desde primaria tras cambios mayores."
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+    Description: VPC donde desplegar ALB y EC2
+  SubnetIds:
+    Type: CommaDelimitedList
+    Description: Subredes para el ALB y las EC2 (2 o más, distintas AZ recomendado)
+  SecurityGroupIds:
+    Type: CommaDelimitedList
+    Description: "SG de las instancias: permitir TCP 8085 y 8000 desde el SG del ALB"
+  AlbSecurityGroupId:
+    Type: AWS::EC2::SecurityGroup::Id
+    Description: Security group del ALB (entrada HTTP 80 desde internet)
+  Environment:
+    Type: String
+    Default: production
+    Description: Nombre del entorno (etiqueta en instancias)
+  InstanceType:
+    Type: String
+    Default: t3a.large
+    Description: Tipo de instancia EC2 para nuevas instancias del ASG
+  PrimaryInstanceId:
+    Type: String
+    Default: i-0cac28ce8eed43082
+    Description: "EC2 primaria (oceanicunno). No va en el ASG. Alarmas CPU/RAM aquí disparan +1 réplica."
+  PrimaryInstanceHost:
+    Type: String
+    Default: ip-172-31-45-95
+    Description: "Host CWAgent (mem_used_percent usa dimensión host, no InstanceId)"
+  MinSize:
+    Type: Number
+    Default: 0
+    Description: "Mínimo instancias ASG (réplicas). 0 = solo escala bajo demanda; primaria aparte."
+  MaxSize:
+    Type: Number
+    Default: 5
+    Description: Máximo de instancias en el ASG
+  TargetGroupPort:
+    Type: Number
+    Default: 8085
+    Description: Puerto Back 1 - erp-web-back (ej. 8085)
+  TargetGroup2Port:
+    Type: Number
+    Default: 8000
+    Description: Puerto Back 2 - erp-web-admin-back
+  AdminHostHeader:
+    Type: String
+    Default: admin.oceanicunno.com
+    Description: "Host que enruta al Back 2 (puerto 8000). Ej. admin.oceanicunno.com. apiV2.oceanicunno.com va por defecto a Back 1 (8085)."
+  HealthCheckPath:
+    Type: String
+    Default: /api/version/get_version/
+    Description: Health check Back 1 (puerto TargetGroupPort)
+  HealthCheckPath2:
+    Type: String
+    Default: /api/version/get_version/
+    Description: Health check Back 2 (puerto TargetGroup2Port). Admin puede usar /api/version/get_version/ o su endpoint de health.
+  HealthCheckTimeoutSeconds:
+    Type: Number
+    Default: 10
+    Description: Timeout del health check (2-120 s)
+  HealthCheckGracePeriod:
+    Type: Number
+    Default: 1200
+    Description: >-
+      Segundos tras registrar en ALB sin reemplazar por unhealthy (Docker+compose).
+      1200 = 20 min; get_version no es instantáneo.
+  ScaleOutCpuThreshold:
+    Type: Number
+    Default: 85
+    Description: CPU primaria >= (%) durante 5 min → +1 réplica ASG
+  ScaleOutMemoryThreshold:
+    Type: Number
+    Default: 85
+    Description: RAM primaria (mem_used_percent) >= (%) durante 5 min → +1 réplica ASG
+  ScaleInCpuThreshold:
+    Type: Number
+    Default: 65
+    Description: "Réplicas ASG: CPU promedio < (%) → candidato scale-in (con RAM)"
+  ScaleInMemoryThreshold:
+    Type: Number
+    Default: 65
+    Description: "Réplicas ASG: RAM promedio < (%) → scale-in solo si CPU también baja"
+  KeyName:
+    Type: String
+    Default: ""
+    Description: "(Opcional) Par de claves EC2 para SSH. Dejar vacío si no necesitas SSH."
+  AppProjectPath:
+    Type: String
+    Default: ""
+    Description: "(Opcional) erp-web-back (ej. /home/ubuntu/apps/erp-web-back). docker compose -f testing.yml up -d"
+  AppProjectPath2:
+    Type: String
+    Default: ""
+    Description: "(Opcional) Ruta proyecto 2 - erp-web-admin-back (ej. /home/ubuntu/apps/erp-web-admin-back). Ejecuta git pull && docker compose -f testing.yml up --build --remove-orphans -d"
+
+Conditions:
+  HasKeyName: !Not [!Equals [!Ref KeyName, ""]]
+
+Resources:
+  InstanceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/CloudWatchAgentServerPolicy
+
+  InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles:
+        - !Ref InstanceRole
+
+  ALB:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      Type: application
+      Scheme: internet-facing
+      Subnets: !Ref SubnetIds
+      SecurityGroups:
+        - !Ref AlbSecurityGroupId
+
+  TargetGroup:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      Port: !Ref TargetGroupPort
+      Protocol: HTTP
+      VpcId: !Ref VpcId
+      HealthCheckEnabled: true
+      HealthCheckPath: !Ref HealthCheckPath
+      HealthCheckProtocol: HTTP
+      Matcher:
+        HttpCode: 200-399
+      HealthCheckIntervalSeconds: 30
+      HealthCheckTimeoutSeconds: !Ref HealthCheckTimeoutSeconds
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 3
+      TargetGroupAttributes:
+        - Key: deregistration_delay.timeout_seconds
+          Value: "30"
+        - Key: stickiness.enabled
+          Value: "false"
+
+  TargetGroup2:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      Port: !Ref TargetGroup2Port
+      Protocol: HTTP
+      VpcId: !Ref VpcId
+      HealthCheckEnabled: true
+      HealthCheckPath: !Ref HealthCheckPath2
+      HealthCheckProtocol: HTTP
+      Matcher:
+        HttpCode: 200-399
+      HealthCheckIntervalSeconds: 30
+      HealthCheckTimeoutSeconds: !Ref HealthCheckTimeoutSeconds
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 3
+      TargetGroupAttributes:
+        - Key: deregistration_delay.timeout_seconds
+          Value: "30"
+        - Key: stickiness.enabled
+          Value: "false"
+
+  Listener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: !Ref ALB
+      Port: 80
+      Protocol: HTTP
+      DefaultActions:
+        - Type: forward
+          TargetGroupArn: !Ref TargetGroup
+
+  ListenerRuleAdmin:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Properties:
+      ListenerArn: !Ref Listener
+      Priority: 1
+      Conditions:
+        - Field: host-header
+          HostHeaderConfig:
+            Values:
+              - !Ref AdminHostHeader
+      Actions:
+        - Type: forward
+          TargetGroupArn: !Ref TargetGroup2
+
+  LaunchTemplate:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateData:
+        ImageId: !Ref AMIId
+        InstanceType: !Ref InstanceType
+        KeyName: !If [HasKeyName, !Ref KeyName, !Ref "AWS::NoValue"]
+        IamInstanceProfile:
+          Arn: !GetAtt InstanceProfile.Arn
+        SecurityGroupIds: !Ref SecurityGroupIds
+        TagSpecifications:
+          - ResourceType: instance
+            Tags:
+              - Key: Name
+                Value: !Sub "app-balanceador-${Environment}"
+        # UserData: inicia Docker; AppProjectPath = erp-web-back, AppProjectPath2 = erp-web-admin-back (~90 s tras el boot)
+        UserData:
+          Fn::Base64: !Sub |
+            #!/bin/bash
+            set -e
+            P="${AppProjectPath}"
+            P2="${AppProjectPath2}"
+            {
+              echo '#!/bin/bash'
+              echo "PROJECT_PATH=\"$P\""
+              echo "PROJECT_PATH_2=\"$P2\""
+              echo 'systemctl start docker 2>/dev/null || true'
+              echo 'for i in $(seq 1 24); do docker info >/dev/null 2>&1 && break; sleep 6; done'
+              echo 'docker network create apinet 2>/dev/null || true'
+              echo 'if [ -n "$PROJECT_PATH" ] && [ -d "$PROJECT_PATH" ] && [ -f "$PROJECT_PATH/testing.yml" ]; then'
+              echo '  (cd "$PROJECT_PATH" && git pull 2>/dev/null || true)'
+              echo '  for attempt in 1 2 3 4 5 6 7 8; do'
+              echo '    (cd "$PROJECT_PATH" && /usr/bin/docker compose -f testing.yml up -d) && break'
+              echo '    sleep 25'
+              echo '  done'
+              echo 'fi'
+              echo 'if [ -n "$PROJECT_PATH_2" ] && [ -d "$PROJECT_PATH_2" ] && [ -f "$PROJECT_PATH_2/testing.yml" ]; then'
+              echo '  (cd "$PROJECT_PATH_2" && git pull 2>/dev/null || true)'
+              echo '  (cd "$PROJECT_PATH_2" && /usr/bin/docker compose -f testing.yml up -d --remove-orphans)'
+              echo 'fi'
+            } > /usr/local/bin/app-start.sh
+            chmod +x /usr/local/bin/app-start.sh
+            {
+              echo '[Unit]'
+              echo 'Description=App containers (ALB target)'
+              echo 'After=docker.service network-online.target'
+              echo 'Requires=docker.service'
+              echo '[Service]'
+              echo 'Type=oneshot'
+              echo 'RemainAfterExit=yes'
+              echo 'ExecStartPre=/bin/sleep 90'
+              echo 'ExecStart=/usr/local/bin/app-start.sh'
+              echo 'TimeoutStartSec=600'
+              echo '[Install]'
+              echo 'WantedBy=multi-user.target'
+            } > /etc/systemd/system/app-docker.service
+            systemctl daemon-reload
+            systemctl enable app-docker.service
+            (sleep 90; /usr/local/bin/app-start.sh) &
+            apt-get update -qq
+            DEBIAN_FRONTEND=noninteractive apt-get install -y -qq amazon-cloudwatch-agent 2>/dev/null || true
+            cat > /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json <<'CWEOF'
+            {
+              "agent": { "metrics_collection_interval": 60 },
+              "metrics": {
+                "append_dimensions": {
+                  "AutoScalingGroupName": "${!aws:AutoScalingGroupName}",
+                  "ImageId": "${!aws:ImageId}",
+                  "InstanceId": "${!aws:InstanceId}",
+                  "InstanceType": "${!aws:InstanceType}"
+                },
+                "metrics_collected": {
+                  "mem": {
+                    "measurement": ["mem_used_percent"],
+                    "metrics_collection_interval": 60
+                  }
+                }
+              }
+            }
+            CWEOF
+            /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl \
+              -a fetch-config -m ec2 \
+              -c file:/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json -s
+
+  ASG:
+    Type: AWS::AutoScaling::AutoScalingGroup
+    Properties:
+      LaunchTemplate:
+        LaunchTemplateId: !Ref LaunchTemplate
+        Version: !GetAtt LaunchTemplate.LatestVersionNumber
+      MinSize: !Ref MinSize
+      MaxSize: !Ref MaxSize
+      DesiredCapacity: !Ref MinSize
+      VPCZoneIdentifier: !Ref SubnetIds
+      TargetGroupARNs:
+        - !Ref TargetGroup
+        - !Ref TargetGroup2
+      HealthCheckType: ELB
+      HealthCheckGracePeriod: !Ref HealthCheckGracePeriod
+
+  # +1 réplica ASG (nunca termina la instancia primaria: no está en este ASG)
+  ScalingPolicyScaleOut:
+    Type: AWS::AutoScaling::ScalingPolicy
+    Properties:
+      AutoScalingGroupName: !Ref ASG
+      PolicyType: StepScaling
+      AdjustmentType: ChangeInCapacity
+      MetricAggregationType: Average
+      StepAdjustments:
+        - MetricIntervalLowerBound: 0
+          ScalingAdjustment: 1
+
+  AlarmScaleOutPrimaryCpu:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Primaria oceanicunno CPU alta → +1 réplica ASG
+      MetricName: CPUUtilization
+      Namespace: AWS/EC2
+      Statistic: Average
+      Period: 60
+      EvaluationPeriods: 5
+      Threshold: !Ref ScaleOutCpuThreshold
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      Dimensions:
+        - Name: InstanceId
+          Value: !Ref PrimaryInstanceId
+      AlarmActions:
+        - !Ref ScalingPolicyScaleOut
+
+  AlarmScaleOutPrimaryMemory:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Primaria oceanicunno RAM >= umbral → +1 réplica ASG
+      MetricName: mem_used_percent
+      Namespace: CWAgent
+      Statistic: Average
+      Period: 60
+      EvaluationPeriods: 5
+      Threshold: !Ref ScaleOutMemoryThreshold
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      Dimensions:
+        - Name: host
+          Value: !Ref PrimaryInstanceHost
+      AlarmActions:
+        - !Ref ScalingPolicyScaleOut
+      TreatMissingData: notBreaching
+
+  # Scale in: solo réplicas ASG (CPU y RAM del ASG; no mide oceanicunno)
+  ScalingPolicyScaleIn:
+    Type: AWS::AutoScaling::ScalingPolicy
+    Properties:
+      AutoScalingGroupName: !Ref ASG
+      PolicyType: StepScaling
+      AdjustmentType: ChangeInCapacity
+      MetricAggregationType: Average
+      StepAdjustments:
+        - MetricIntervalUpperBound: 0
+          ScalingAdjustment: -1
+
+  AlarmScaleInAsg:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Scale in si CPU y RAM del ASG < umbral (réplicas)
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      Threshold: 1
+      EvaluationPeriods: 3
+      DatapointsToAlarm: 3
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref ScalingPolicyScaleIn
+      Metrics:
+        - Id: cpu
+          ReturnData: false
+          MetricStat:
+            Metric:
+              Namespace: AWS/EC2
+              MetricName: CPUUtilization
+              Dimensions:
+                - Name: AutoScalingGroupName
+                  Value: !Ref ASG
+            Period: 120
+            Stat: Average
+        - Id: mem
+          ReturnData: false
+          MetricStat:
+            Metric:
+              Namespace: CWAgent
+              MetricName: mem_used_percent
+              Dimensions:
+                - Name: AutoScalingGroupName
+                  Value: !Ref ASG
+            Period: 120
+            Stat: Average
+        - Id: scale_in_signal
+          Label: ScaleInBothLow
+          ReturnData: true
+          Expression: !Sub "IF(cpu < ${ScaleInCpuThreshold} AND mem < ${ScaleInMemoryThreshold}, 1, 0)"
+
+Outputs:
+  AlbDnsName:
+    Description: DNS del Application Load Balancer
+    Value: !GetAtt ALB.DNSName
+    Export:
+      Name: !Sub "${AWS::StackName}-AlbDnsName"
+  AlbUrl:
+    Description: URL base para acceder a la aplicación
+    Value: !Sub ["http://${DnsName}", { DnsName: !GetAtt ALB.DNSName }]
+    Export:
+      Name: !Sub "${AWS::StackName}-AlbUrl"
+  TargetGroupArn:
+    Description: ARN Target Group Back 1 (puerto 8085)
+    Value: !Ref TargetGroup
+    Export:
+      Name: !Sub "${AWS::StackName}-TargetGroupArn"
+  TargetGroup2Arn:
+    Description: ARN Target Group Back 2 (puerto 8000)
+    Value: !Ref TargetGroup2
+    Export:
+      Name: !Sub "${AWS::StackName}-TargetGroup2Arn"

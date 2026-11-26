@@ -1,0 +1,24 @@
+{% if logo_base64 %}
+{% if class_name %}
+<img
+  class="{{ class_name }}"
+  src="data:{{ logo_mime_type|default:'image/png' }};base64,{{ logo_base64 }}"
+  alt="Logo"
+/>
+{% else %}
+<img
+  src="data:{{ logo_mime_type|default:'image/png' }};base64,{{ logo_base64 }}"
+  alt="Logo"
+  style="height: {{ logo_h }}px; width: {{ logo_w }}px; display: block; object-fit: contain;{% if logo_radius %} border-radius: 6px;{% endif %}"
+/>
+{% endif %}
+{% else %}
+{% if class_name %}
+<div class="{{ class_name }}" aria-hidden="true" style="visibility: hidden;"></div>
+{% else %}
+<div
+  aria-hidden="true"
+  style="height: {{ logo_h }}px; width: {{ logo_w }}px; min-height: {{ logo_h }}px; min-width: {{ logo_w }}px; display: block; flex-shrink: 0;"
+></div>
+{% endif %}
+{% endif %}

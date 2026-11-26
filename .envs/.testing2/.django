@@ -1,0 +1,73 @@
+# Django Testing 2 (stack testing_2.yml — espejo operaciones + admin clon ewoa-test)
+# ------------------------------------------------------------------------------
+# Misma clave que admin-back / operaciones — passwords BD tenant cifradas con Fernet.
+FERNET_KEY=TFAHZy4B6PgSVTCff-8ca0pZPdjiAWfe5ughtJmWvP0=
+USE_DOCKER=yes
+# api.pymesoftware.co (Traefik :8444) u operaciones Oceanic según proxy público.
+USE_PRODUCTION_DOMAIN=true
+WOOCOMMERCE_ERP_PUBLIC_URL=https://operaciones.oceanicunno.com/api
+DJANGO_SETTINGS_MODULE=config.settings.test2
+SCANNER_SHIELD_ENABLED=True
+USE_LOCAL_DB_FOR_TESTS=0
+IPYTHONDIR=/app/.ipython
+PORT_IN_USE=8086
+PORT_SECOND=8086
+REDIS_URL=redis://redis:6379/1
+REDIS_EVENTS_URL=redis://redis:6379/2
+DJANGO_ADMIN_URL=admin/
+DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,18.191.50.11,18.221.235.122,api.pymesoftware.co,pymesoftware.co,*.pymesoftware.co,operaciones.oceanicunno.com,operaciones.pymesoftware.co,oceanicunno.com,*.oceanicunno.com
+DATABASE_URL=postgres://GVsURssSJbIllTxSSufAmRNVRpIxISGr:pk28Goj7RgWhTGrlpiYF35F9YBbJhwJj79TjW0SqRtzmmsXdK1eD6QZ73sHtQB0T@postgres:5432/ewoa_testing
+PASARELA_HOST=
+PASARELA_PORT=
+PASARELA_TOKEN=
+# Admin-back testing_2.yml (ewoa-test) Traefik en host :8001 — no Vite :4173
+ADMIN_API_BASE_URL=http://host.docker.internal:8001/api
+ADMIN_SERVICE_TOKEN=8Au_bUI-R7GceeBoes9oxlzZZVinyNlLgawdHPJaUcIyHjQ0aGU33IBLbUevPpqY-hx5c2ivn3CPTVEvft8C9Q
+# Front staging Oceanic (CDN) — OAuth MCP + post-login
+ERP_LOGIN_URL=https://testing.oceanicunno.com
+MCP_OAUTH_LOGIN_URL=https://testing.oceanicunno.com
+# API Oceanic (mismo eTLD+1 .oceanicunno.com que operaciones.yml)
+MCP_RESOURCE_URL=https://operaciones.oceanicunno.com/mcp
+MCP_ISSUER_URL=https://operaciones.oceanicunno.com
+MCP_PERMITIR_ANONIMO=False
+MCP_ORIGENES_PERMITIDOS=https://chatgpt.com,https://claude.ai
+MCP_JWT_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----
+MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCO1OXhm/4ezlW5
+aD4fpTiFKSnNuHirl4faC0TZuheuobZpesMPIvvRWo5U26wcfX99YOzkho+vC/Aa
+8zGyq31J4bf8z/I/7p/sXGthU6p5sEiP5GlUhTbRxlCSrr5JBQ97OFXhDn1tO6W0
+DJXzi8gTEQmdz4IrfkhFWcyhwTjqEF3ZqznSqP9y+yDzA4fvUKD/Z9wxQHk5onfU
+Uq/31rbZf8hiDU6uqGwuU3u3tll5ea+3N2WLc71XiAmQz8ABgbvl35k7Sq1PyErr
+sRTyVfSTgROT0caR0/6x++DgyXkHCXjYTJ56zX7dF+yIiRp7qCIFj7NyGCkyLR0O
+q8n21kFrAgMBAAECggEAAQg4kQmjSqR8BvIcMkRnvT4cXDENTi023jhAFNBExfcg
+lNz4S6DrBvtJoRphZCFfqlldMjLETZR8gQTdtzEMl9BS1dqpX0uvG26AgVpy/xiK
+SNglFtPAF1t8t95EXCq4OY5EHTVPajuBFD5MQE9gdFFcxpvi1n3c79TPYUEvN/r6
+j7Yc3nhzH05qCNH/bGYlTg+576kovrJZchyWD/4AvlJseIXmh5b+HV9Aq4AC9uKb
+Q23jdI920NoBrtYXAkd2GhC3PK1iXLwpLi8FGd38Z9VoEYK+IT2+KLq2bDv/x6XL
+btturuG4t9Mo9YepuIMjAumQCdF+Uv4a1bFzjk7HQQKBgQDF5439fiHtSOpSkGva
+t81Wr6XiGnj4fntaK6n8Jnp+aJDudtleMgRCHQ+iZGcTAF7Nt2ttJ7WsQepURhnH
+nzYuQTGf16SDbbJoBFlabsZWgFOPtyLTAVpDPj0AN6ZMbTB5a2cVNgt3utO/Tn6k
+tx5F79QNkr2o7JNe0mBAaUU9+QKBgQC4wqNxBfkSju1rZmAcr+IIi4weMjLOt2Ik
+F81d7nuaBsbQVPx+lnyEwFNBye6Kfjfteq+L3pfgS58XDko8MqJ+VlzwP8yvtz7J
+MjF013dCV2QVYpnI+5wQJeQo+mM/mN2OooS2NjCFJrjopNXbTMG/ITeHvRvIm+zS
+ZRewNgKjgwKBgH7vRShpJXOfiAQK89Kmf4LxSFGcryibX5z3UqETQRAhG4yIGGWN
+aSPKpgN/qIkMfMIvuiyaArGI2bbR+6kJGmRSlnSyiKdvzbVfzLvvPzGuP2p3iVOT
+k4R7v/6KsxRkGGpYlBaLwpE5+KTEwP//H+C1seo+y300uFViVDAcFThpAoGAW6VQ
+ZTPNRINZCTkS26fyusJdkmzb/uW/7J9R4xH0hYZu/8/oHvKOeVrc8Xk0tcW+ADIm
++X5EX6GjHFCeShXjvD8igpli8pY2sp4PIiHuqh2nK2RpW+RSmT/yWNE6gcVVwPak
+Va2zi5iVh/Cbk9gTErdrUA1hxrRxWDuE8IcZ7/kCgYEAocpAmvdwM/P3MWvoFtvI
+MqhcSvNx+5Ra8sck0C5eMfGTy2pDzDYdAKTWAWACvrO3zMYNtLsTjoERzkoKeSRB
+qFWLk//0dEjvNUMQ3U/0geUytNB/FuKhpZn6j9iFbc7i4IRnhJjxoh3LDwhBGGct
+lhdRjhXMkkVoz5X0diamHRI=
+-----END PRIVATE KEY-----"
+MCP_JWT_PUBLIC_KEY="-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjtTl4Zv+Hs5VuWg+H6U4
+hSkpzbh4q5eH2gtE2boXrqG2aXrDDyL70VqOVNusHH1/fWDs5IaPrwvwGvMxsqt9
+SeG3/M/yP+6f7FxrYVOqebBIj+RpVIU20cZQkq6+SQUPezhV4Q59bTultAyV84vI
+ExEJnc+CK35IRVnMocE46hBd2as50qj/cvsg8wOH71Cg/2fcMUB5OaJ31FKv99a2
+2X/IYg1OrqhsLlN7t7ZZeXmvtzdli3O9V4gJkM/AAYG75d+ZO0qtT8hK67EU8lX0
+k4ETk9HGkdP+sfvg4Ml5Bwl42Eyees1+3RfsiIkae6giBY+zchgpMi0dDqvJ9tZB
+awIDAQAB
+-----END PUBLIC KEY-----"
+
+
+# OPENAI_* → ver ~/apps/erp-web-back/.env

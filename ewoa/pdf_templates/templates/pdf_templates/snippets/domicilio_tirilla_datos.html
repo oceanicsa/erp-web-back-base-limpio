@@ -1,0 +1,22 @@
+{# Bloque de datos de entrega — solo si domicilio_tirilla.activo y tiene_datos #}
+{# Cada campo incompleto/vacío no se imprime #}
+{% if domicilio_tirilla and domicilio_tirilla.activo and domicilio_tirilla.tiene_datos %}
+<div class="section-box">
+  <div class="section-title">Domicilio</div>
+  {% if domicilio_tirilla.nombre %}
+  <div class="info-line"><span class="bold">Nombre:</span> {{ domicilio_tirilla.nombre }}</div>
+  {% endif %}
+  {% if domicilio_tirilla.telefono %}
+  <div class="info-line"><span class="bold">Tel:</span> {{ domicilio_tirilla.telefono }}</div>
+  {% endif %}
+  {% if domicilio_tirilla.direccion %}
+  <div class="info-line"><span class="bold">Dirección:</span> {{ domicilio_tirilla.direccion }}</div>
+  {% endif %}
+  {% if domicilio_tirilla.domiciliario %}
+  <div class="info-line"><span class="bold">Domiciliario:</span> {{ domicilio_tirilla.domiciliario }}</div>
+  {% endif %}
+  {% if domicilio_tirilla.observacion %}
+  <div class="info-line"><span class="bold">Obs:</span> {{ domicilio_tirilla.observacion }}</div>
+  {% endif %}
+</div>
+{% endif %}

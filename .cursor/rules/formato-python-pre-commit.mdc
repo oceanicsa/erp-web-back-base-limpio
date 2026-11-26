@@ -1,0 +1,78 @@
+---
+description: Formato Python 88 cols, flake8, pylint y pre-commit (erp-web-back) — obligatorio al codificar
+alwaysApply: true
+---
+
+# Formato Python — erp-web-back
+
+Sincronizar con `Oceanic/.cursor/rules/erp-web-back-formato-python-pre-commit.mdc`.
+
+## CHECKLIST obligatorio (agente) antes de terminar un cambio Python
+
+1. **Cada línea nueva o editada ≤ 88 caracteres** (contar: flake8 **E501** si pasa de 88). No 100, no 120.
+2. Imports ordenados (isort) y **sin unused** (**F401** / **W0611**).
+3. Si tocaste solo `facturacion_qr/` (u otro módulo), **no** recomendar `git add .` de `documentos.py`, `base.py`, `item_documento_services.py` enteros — flake8 reporta E501 en líneas que no son tuyas.
+4. Commits: `git commit -m 'mensaje sin backticks'` — nunca `` `Clase` `` dentro de `-m "..."` (bash: `command not found`).
+5. Tras hooks: si black/isort/docformatter dicen *Failed* pero *modified*, es normal → `git add` + commit otra vez.
+
+## 88 columnas — cómo cumplir (CRÍTICO)
+
+Herramientas del repo: Black, isort, flake8, docformatter → **todas en 88**.
+
+| Situación | Qué hacer |
+|-----------|-----------|
+| `raise X(detail={...})` largo | Varios dicts/variables en líneas previas o paréntesis multilínea |
+| `verbose_name=_("...")` largo | Partir string o acortar texto |
+| Tests con URL o payload largo | Variables intermedias, `()` implícito |
+| Docstring una frase > 88 | Dos líneas dentro del `"""` |
+| Serializer / `help_text` | Igual que strings normales |
+
+**Prohibido** entregar código nuevo con líneas 90–120 chars “porque cabe en el editor”. El commit **fallará** en flake8.
+
+**E501 en archivo staged:** flake8 revisa **todo el archivo** que está en el commit, no solo tu diff. Por eso `documentos.py` staged muestra decenas de E501 aunque solo añadiste un campo.
+
+## Pre-commit (tenant)
+
+- `scripts/docker-precommit.sh` → `docker compose -f testing.local.yml -p erp-web-back-dev`, `--user` host, `--entrypoint ""`.
+- Orden: **black → isort → docformatter → flake8 → pylint**.
+- `docformatter: executable not found` → imagen vieja: `docker compose -f testing.local.yml -p erp-web-back-dev build django` (está en `requirements/local.txt`).
+- Probar: `pre-commit run --files <tus.py>`.
+
+## Pylint — desactivado en el hook (global)
+
+`C0114,C0115,C0116,C0301,C0302,C0415,R0903,W0201,W0613`.
+
+## Pylint — sigue activo (puede bloquear commit)
+
+| Código | Acción |
+|--------|--------|
+| **W0212** protected-access | `# pylint: disable=protected-access` en la línea del `_…` o API pública |
+| **W0621** en tests | `# pylint: disable=redefined-outer-name` al inicio del módulo de tests |
+| **R1705** no-else-return | Quitar `else` después de `return` |
+| **W0223** abstract-method | Serializers solo lectura: patrón del repo o `Meta`/mixin; no ignorar a lo loco |
+| **R0904** too-many-public-methods | Clase serializer grande ya existente: disable en la clase si toca el archivo |
+| **R0913/R0914** | Ver tabla disable abajo |
+
+Siempre corregir: **E1120**, **E1101** (tipar `SuscriptorEmpresa`, no `object`), **F401**.
+
+## `# pylint: disable=…` — uso consciente
+
+1. Corregir → 2. helper/API pública → 3. disable **solo en ese `def`/línea/clase**.
+
+- `too-many-locals`, `too-many-branches`, `too-many-arguments`: encima del `def` de flujo denso (POS/FQR/pagos).
+- `protected-access`: línea del acceso a `_metodo`.
+- `redefined-outer-name`: solo tests/conftest al inicio del archivo.
+
+**Nunca** disable para **E501** ni imports sin usar en código que escribes.
+
+## Pylint por lotes
+
+Un lote 10/10 y otro falla; leer **todo** el log.
+
+## Admin
+
+`erp-web-admin-back/.cursor/rules/formato-python-pre-commit.mdc` — misma regla **88**; hooks sin Docker.
+
+## Errores API e idioma (es/en)
+
+Ver regla **`api-errores-i18n.mdc`** en este mismo directorio (`gettext`, `django.po`, `Accept-Language`).

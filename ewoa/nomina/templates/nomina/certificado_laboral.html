@@ -1,0 +1,11 @@
+{% extends "pdf_templates/base_informe.html" %}
+
+{% block title %}Certificado laboral{% endblock %}
+{% block titulo_informe %}Certificado laboral{% endblock %}
+{% block subtitulo_informe %}{% endblock %}
+
+{% block content %}
+<p style="margin-top: 28px; text-align: justify; line-height: 1.6; font-size: 12pt;">
+  {{ cuerpo|safe }}
+</p>
+{% endblock %}

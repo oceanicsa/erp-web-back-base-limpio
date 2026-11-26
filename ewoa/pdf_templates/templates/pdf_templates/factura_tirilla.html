@@ -1,0 +1,723 @@
+{% extends "pdf_templates/base.html" %}
+{% load number_format %}
+
+{% block title %}Factura Tirilla - {{ numero_documento_impresion }}{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* Anular reglas globales de base.html para tirilla PDF */
+  table { page-break-inside: auto !important; }
+  tr { page-break-inside: auto !important; page-break-after: auto !important; }
+
+  @page {
+    size: {{ ancho_impresora_pos_mm }}mm {{ alto_tirilla_pos_mm }}mm;
+    margin: 3mm 4mm;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    font-size: {{ precuenta_tipografia.body }};
+    line-height: 1.25;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #000;
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: {{ ancho_impresion_util_mm }}mm !important;
+  }
+
+  {% include "pdf_templates/snippets/tirilla_pos_legibilidad_termica.html" %}
+
+  .center { text-align: center; }
+  .row { margin: 1.5px 0; }
+  .sep { border-top: 1px solid #000; margin: 4px 0; opacity: 0.9; }
+  .bold { font-weight: 700; }
+
+  .logo {
+    height: {{ precuenta_tipografia.logo_h }};
+    width: auto;
+    margin: 0 auto 2px auto;
+    display: block;
+  }
+  .title {
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .titulo-documento-tirilla {
+    line-height: 1.25;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+
+  .section-box {
+    background: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 2px;
+    padding: {{ precuenta_tipografia.pad_block }};
+    margin-top: 3px;
+  }
+  .section-title {
+    font-weight: 800;
+    margin-bottom: 1px;
+  }
+  .info-line {
+    margin: 1px 0;
+    overflow-wrap: anywhere;
+  }
+  .resolucion-parrafo {
+    margin: 2px 0;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    text-align: left;
+  }
+
+  .items-section {
+    width: {{ ancho_impresion_util_mm }}mm;
+    max-width: {{ ancho_impresion_util_mm }}mm;
+    margin-top: 2px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .items-table {
+    width: {{ ancho_impresion_util_mm }}mm;
+    max-width: {{ ancho_impresion_util_mm }}mm;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .items-table thead th {
+    font-weight: 700;
+    padding: 2px 3px 2px 0;
+    border-top: 1px solid #d0d0d0;
+    border-bottom: 1px solid #d0d0d0;
+    vertical-align: bottom;
+    overflow: hidden;
+  }
+  .items-table td {
+    padding: 2px 2px 2px 0;
+    vertical-align: top;
+    border-bottom: none;
+    border-left: none;
+    border-right: none;
+  }
+  .items-table .col-codprod,
+  .items-table .col-cantuni {
+    overflow: hidden;
+  }
+  .items-table .col-codprod {
+    text-align: left;
+    font-weight: 400;
+    line-height: 1.25;
+    padding-right: 4px;
+    vertical-align: top;
+  }
+  .item-prod-nombre {
+    display: block;
+    font-weight: 400;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    line-height: 1.25;
+  }
+  .items-table tr.item-fila-detalle td {
+    padding-top: 0;
+    padding-bottom: 2px;
+    border-bottom: none;
+    vertical-align: top;
+    font-size: 0.88em;
+    line-height: 1.15;
+    color: #333;
+  }
+  .items-table tr.item-fila-principal td {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .items-table thead th.col-codprod,
+  .items-table thead th.col-cantuni {
+    text-align: left;
+    font-size: 0.88em;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .items-table thead th.col-unit,
+  .items-table thead th.col-iva,
+  .items-table thead th.col-total {
+    text-align: right;
+    white-space: nowrap;
+    font-size: 0.88em;
+    font-weight: 700;
+  }
+  .items-table thead th.col-cantuni,
+  .items-table td.col-cantuni {
+    padding-right: 8px;
+  }
+  .items-table thead th.col-unit,
+  .items-table td.col-unit {
+    padding-left: 3px;
+  }
+  .items-table thead th.col-unit {
+    padding-right: 3px;
+  }
+  .items-table thead th.col-iva,
+  .items-table td.col-iva {
+    padding-left: 4px;
+    padding-right: 8px;
+    box-sizing: border-box;
+  }
+  .items-table thead th.col-total,
+  .items-table td.col-total {
+    padding-left: 10px;
+    padding-right: 2px;
+    box-sizing: border-box;
+  }
+  .items-table td.col-iva {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-align: right;
+    overflow: hidden;
+    font-size: 0.9em;
+  }
+  .items-table td.col-unit,
+  .items-table td.col-total {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    overflow: visible;
+    font-size: 0.88em;
+    vertical-align: top;
+    line-height: 1.15;
+  }
+  .items-section .items-table td.col-total,
+  .items-section .items-table th.col-total,
+  .items-section .items-table td.col-unit,
+  .items-section .items-table th.col-unit {
+    text-align: right;
+  }
+  .item-monto-celda {
+    display: block;
+    text-align: right;
+    line-height: 1.2;
+  }
+  .item-monto-unit {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: keep-all;
+    font-size: 0.86em;
+  }
+  .item-monto-total {
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+    font-size: 0.86em;
+    padding-right: 0;
+    padding-left: 0;
+  }
+  .items-table td.col-unit {
+    padding-right: 6px;
+    padding-left: 3px;
+  }
+  .items-table td.col-cantuni {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    vertical-align: top;
+    padding-right: 8px;
+    padding-left: 1px;
+    font-weight: 400;
+    font-size: 0.92em;
+    white-space: nowrap;
+  }
+  .items-table td.col-total {
+    font-weight: 400;
+    overflow: hidden;
+  }
+  .items-table tr.item-fila-detalle td.item-fila-detalle-vacia {
+    border-bottom: none;
+    padding: 0;
+    line-height: 0;
+    font-size: 0;
+  }
+  .items-table tr.item-fila-sep td.item-fila-sep-line {
+    border: none;
+    padding: 0 0 4px 0;
+    height: 0;
+    line-height: 0;
+    font-size: 0;
+    vertical-align: bottom;
+  }
+  .item-fila-sep-rule {
+    display: block;
+    width: 100%;
+    height: 0;
+    margin: 0;
+    border: none;
+    border-top: 1px solid #d0d0d0;
+  }
+  .items-table col.col-codprod { width: 20%; }
+  .items-table col.col-cantuni { width: 13%; }
+  .items-table col.col-unit { width: 27%; }
+  .items-table col.col-iva { width: 12%; }
+  .items-table col.col-total { width: 28%; }
+
+  .tax-title {
+    margin-top: 4px;
+    margin-bottom: 2px;
+    font-weight: 700;
+    page-break-after: avoid;
+  }
+  .tax-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-top: 2px;
+    margin-bottom: 4px;
+    color: #000;
+  }
+  .tax-table thead th {
+    font-weight: 700;
+    padding: {{ precuenta_tipografia.pad_sm }};
+    background: #ffffff;
+    border-top: 1px solid #cfcfcf;
+    border-bottom: 1px solid #cfcfcf;
+    text-align: left;
+  }
+  .tax-table thead th.tax-col-base,
+  .tax-table thead th.tax-col-rate,
+  .tax-table thead th.tax-col-total {
+    text-align: right;
+  }
+  .tax-table td {
+    padding: {{ precuenta_tipografia.pad_sm }};
+    border-bottom: 1px solid #d9d9d9;
+    vertical-align: top;
+  }
+  .tax-table tbody tr:last-child td { border-bottom: none; }
+  .tax-col-name { width: 34%; text-align: left; overflow-wrap: anywhere; }
+  .tax-col-base { width: 26%; text-align: right; white-space: nowrap; }
+  .tax-col-rate { width: 16%; text-align: right; white-space: nowrap; }
+  .tax-col-total { width: 24%; text-align: right; white-space: nowrap; }
+  .tax-table td.tax-col-base,
+  .tax-table td.tax-col-rate,
+  .tax-table td.tax-col-total {
+    font-variant-numeric: tabular-nums;
+  }
+  .tax-divider {
+    border-top: 1px solid #000;
+    margin: 4px 0;
+  }
+
+  .totals-box {
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #000;
+    padding: 4px 2px;
+    margin-top: 4px;
+    background: #ffffff;
+    page-break-inside: avoid;
+    text-align: left;
+  }
+  .totals-box .tax-title {
+    text-align: left;
+  }
+  /* Etiqueta a la izquierda, importe a la derecha (tirilla) */
+  .totals-line-kv {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 1px 0;
+  }
+  .totals-line-kv > .total-lbl,
+  .totals-line-kv > .total-val {
+    display: table-cell;
+    vertical-align: baseline;
+  }
+  .totals-line-kv > .total-lbl {
+    text-align: left;
+    width: 58%;
+    overflow-wrap: anywhere;
+    padding-right: 6px;
+  }
+  .totals-line-kv > .total-val {
+    text-align: right;
+    white-space: nowrap;
+    width: 42%;
+    font-variant-numeric: tabular-nums;
+  }
+  .totals-line-kv--muted {
+    font-weight: 400;
+  }
+  .total-line {
+    font-weight: 700;
+    margin: 1px 0;
+  }
+  .total-pay {
+    font-weight: 800;
+  }
+
+  .pagos-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-top: 2px;
+  }
+  .pagos-table td {
+    padding: 2px 0;
+    vertical-align: top;
+    border-bottom: 1px dotted #c0c0c0;
+  }
+  .pagos-table tr:last-child td { border-bottom: none; }
+  .pagos-desc {
+    text-align: left;
+    overflow-wrap: anywhere;
+    width: 62%;
+    padding-right: 4px;
+  }
+  .pagos-valor {
+    text-align: right;
+    white-space: nowrap;
+    width: 38%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .qr-wrap {
+    text-align: center;
+    margin-top: 4px;
+    page-break-inside: avoid;
+    min-height: 64px;
+  }
+  .qr-img { height: 64px; width: 64px; }
+  .qr-placeholder {
+    display: inline-block;
+    height: 64px;
+    width: 64px;
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 2px;
+    padding-top: 2px;
+    border-top: 1px solid #000;
+    page-break-inside: avoid;
+  }
+
+  /* Tipografía única: Arial + tamaño body en toda la tirilla factura */
+  body,
+  body *:not(img):not(svg) {
+    font-family: Arial, sans-serif !important;
+    font-size: {{ precuenta_tipografia.body }} !important;
+  }
+
+  /* Pisar snippet térmico solo en tabla ítems factura */
+  .items-section .items-table col.col-codprod { width: 20%; }
+  .items-section .items-table col.col-cantuni { width: 13%; }
+  .items-section .items-table col.col-unit { width: 27%; }
+  .items-section .items-table col.col-iva { width: 12%; }
+  .items-section .items-table col.col-total { width: 28%; }
+  .items-section .items-table td.col-iva,
+  .items-section .items-table th.col-iva {
+    padding-left: 4px;
+    padding-right: 8px;
+  }
+  .items-section .items-table td.col-total,
+  .items-section .items-table th.col-total {
+    padding-left: 10px;
+    padding-right: 2px;
+  }
+  .items-section .items-table td.col-unit {
+    overflow: hidden;
+  }
+  .items-section .items-table td.col-unit,
+  .items-section .items-table th.col-unit,
+  .items-section .items-table td.col-iva,
+  .items-section .items-table th.col-iva {
+    overflow-wrap: normal !important;
+    word-wrap: normal !important;
+  }
+  .items-section .items-table td.col-unit,
+  .items-section .items-table td.col-total,
+  .items-section .items-table .item-monto-celda {
+    overflow-wrap: normal !important;
+    word-wrap: normal !important;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+{% include "pdf_templates/snippets/logo_empresa_slot.html" with class_name="logo" %}
+<div class="center title">{{ empresa.razon_social|default:"Oceanic" }}</div>
+<div class="row center bold">{{ empresa|etiqueta_nit_empresa }}: {{ empresa.nit|default:"N/A"|formato_nit }}</div>
+{% if es_factura_venta_impresion %}
+{% if empresa.telefono %}
+<div class="row center"><span class="bold">Teléfono:</span> {{ empresa.telefono }}</div>
+{% endif %}
+{% if empresa.email %}
+<div class="row center"><span class="bold">Email:</span> {{ empresa.email }}</div>
+{% endif %}
+{% if empresa.direccion %}
+<div class="row center"><span class="bold">Dirección:</span> {{ empresa.direccion }}</div>
+{% endif %}
+{% endif %}
+{% if es_documento_electronico and empresa.responsabilidad %}
+<div class="row center"><span class="bold">Responsabilidad:</span> {{ empresa.responsabilidad }}</div>
+{% endif %}
+<div class="row center bold titulo-documento-tirilla">{{ titulo_documento_impresion|default:"Factura de Venta" }}</div>
+<div class="sep"></div>
+
+<div class="section-box">
+  <div class="info-line"><span class="bold">Documento:</span> {{ numero_documento_impresion }}</div>
+  <div class="info-line"><span class="bold">Fecha emisión:</span> {{ documento.fecha|date:"d/m/Y" }}</div>
+  {% if es_documento_electronico and fecha_validacion_impresion %}
+    <div class="info-line"><span class="bold">Fecha validación:</span> {{ fecha_validacion_impresion }}</div>
+  {% endif %}
+  <div class="info-line"><span class="bold">Almacén:</span> {{ almacen_descripcion|default:"-" }}</div>
+</div>
+
+{% if es_documento_electronico and mostrar_resolucion_dian and resolucion_dian_texto %}
+<div class="section-box">
+  <div class="resolucion-parrafo">{{ resolucion_dian_texto }}</div>
+</div>
+{% endif %}
+
+{% if nota_usuario_encabezado %}
+<div class="section-box">
+  <div class="info-line">{{ nota_usuario_encabezado }}</div>
+</div>
+{% endif %}
+
+{% if es_documento_soporte or es_nota_ajuste_doc_soporte %}
+<div class="section-box">
+  <div class="section-title">Vendedor</div>
+  <div class="info-line"><span class="bold">Razón social/nombre:</span> {{ adquiriente.razon_social|default:"N/A" }}</div>
+  <div class="info-line"><span class="bold">NIT/CC:</span> {{ adquiriente.identificacion|default:"N/A" }}</div>
+  <div class="info-line"><span class="bold">Dirección:</span> {{ adquiriente.direccion|default:"" }}</div>
+  <div class="info-line"><span class="bold">Tel:</span> {{ adquiriente.telefono|default:"" }}</div>
+  <div class="info-line"><span class="bold">Email:</span> {{ adquiriente.email|default:"" }}</div>
+</div>
+{% else %}
+<div class="section-box">
+  <div class="section-title">Adquiriente</div>
+  <div class="info-line info-line-wrap"><span class="bold">Razón social/nombre:</span> {{ adquiriente.razon_social|default:"N/A" }}</div>
+  <div class="info-line"><span class="bold">NIT/CC:</span> {{ adquiriente.identificacion|default:"N/A" }}</div>
+  <div class="info-line"><span class="bold">Dirección:</span> {{ adquiriente.direccion|default:"" }}</div>
+  <div class="info-line"><span class="bold">Tel:</span> {{ adquiriente.telefono|default:"" }}</div>
+  <div class="info-line"><span class="bold">Email:</span> {{ adquiriente.email|default:"" }}</div>
+</div>
+{% endif %}
+
+<div class="sep"></div>
+
+<div class="items-section">
+  <table class="items-table">
+    <colgroup>
+      <col class="col-codprod">
+      <col class="col-cantuni">
+      <col class="col-unit">
+      <col class="col-iva">
+      <col class="col-total">
+    </colgroup>
+    <thead>
+      <tr>
+        <th class="col-codprod">{% if es_detalle_gasto %}Gasto·Cód{% else %}Prod·Cód{% endif %}</th>
+        <th class="col-cantuni">Ct·Uni</th>
+        <th class="col-unit">V. Unit</th>
+        <th class="col-iva">IVA</th>
+        <th class="col-total">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr class="item-fila-principal">
+        <td class="col-codprod">
+          <span class="item-prod-nombre">{{ item.producto.descripcion|default:"-" }}</span>
+        </td>
+        <td class="col-cantuni">{{ item.cantidad_fmt|default:"0" }}</td>
+        <td class="col-unit">
+          <span class="item-monto-celda item-monto-unit">{{ item.precio_unitario_fmt|default:"0" }}</span>
+        </td>
+        <td class="col-iva">{% if item.impuesto_iva_porcentaje and item.impuesto_iva_porcentaje > 0 %}{{ item.impuesto_iva_porcentaje|floatformat:0 }}%{% elif item.impuesto_inc_porcentaje and item.impuesto_inc_porcentaje > 0 %}{{ item.impuesto_inc_porcentaje|floatformat:0 }}%{% else %}0%{% endif %}</td>
+        <td class="col-total">
+          <span class="item-monto-celda item-monto-total">{{ item.tot_gran_total_fmt|default:"0" }}</span>
+        </td>
+      </tr>
+      <tr class="item-fila-detalle">
+        <td class="col-codprod">{{ item.producto.codigo|default:"—" }}</td>
+        <td class="col-cantuni">{% if item.unidad_medida_dian_descripcion %}{{ item.unidad_medida_dian_descripcion|truncatechars:10 }}{% elif item.unidad_medida_dian_codigo %}{{ item.unidad_medida_dian_codigo }}{% else %}—{% endif %}</td>
+        <td colspan="3" class="item-fila-detalle-vacia" aria-hidden="true"></td>
+      </tr>
+      <tr class="item-fila-sep" aria-hidden="true">
+        <td colspan="5" class="item-fila-sep-line">
+          <div class="item-fila-sep-rule"></div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="sep"></div>
+<div class="row bold">Líneas: {{ total_lineas_items }} — Cantidad total: {{ total_cantidad_items_fmt }}</div>
+
+<div class="totals-box">
+  {% if impuestos %}
+    <div class="tax-title">Impuestos: total por tarifa</div>
+    <table class="tax-table">
+      <thead>
+        <tr>
+          <th class="tax-col-name">Impuesto</th>
+          <th class="tax-col-base">Base</th>
+          <th class="tax-col-rate">%</th>
+          <th class="tax-col-total">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for impuesto in impuestos %}
+        <tr>
+          <td class="tax-col-name">{{ impuesto.nombre|default:"—"|upper }}</td>
+          <td class="tax-col-base">{{ impuesto.base_fmt|default:"0" }}</td>
+          <td class="tax-col-rate">{{ impuesto.porcentaje_fmt|default:"0" }}</td>
+          <td class="tax-col-total">{{ impuesto.total_fmt|default:"0" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="tax-divider"></div>
+  {% elif es_detalle_gasto %}
+    <div class="tax-title">Impuestos</div>
+    <div class="info-line totals-line-kv totals-line-kv--muted">
+      <span class="total-lbl">IVA:</span>
+      <span class="total-val">${{ documento_totales_fmt.tot_valor_iva|default:"0" }}</span>
+    </div>
+    <div class="info-line totals-line-kv totals-line-kv--muted">
+      <span class="total-lbl">INC (impuesto al consumo):</span>
+      <span class="total-val">${{ documento_totales_fmt.tot_valor_inc|default:"0" }}</span>
+    </div>
+    <div class="tax-divider"></div>
+  {% endif %}
+  {% include "pdf_templates/snippets/tirilla_totales_post_impuestos.html" %}
+  {% if retenciones and not mostrar_retenciones_en_filas_totales %}
+    <div class="tax-title">Retenciones</div>
+    <table class="tax-table">
+      <thead>
+        <tr>
+          <th class="tax-col-name">Retención</th>
+          <th class="tax-col-base">Base</th>
+          <th class="tax-col-rate">%</th>
+          <th class="tax-col-total">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for retencion in retenciones %}
+        <tr>
+          <td class="tax-col-name">{{ retencion.nombre|default:"—" }}</td>
+          <td class="tax-col-base">{{ retencion.base_fmt|default:"0" }}</td>
+          <td class="tax-col-rate">{{ retencion.porcentaje_fmt|default:"0" }}</td>
+          <td class="tax-col-total">{{ retencion.total_fmt|default:"0" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+  {% if propina_tirilla and propina_tirilla.activo %}
+    <div class="info-line totals-line-kv totals-line-kv--muted">
+      <span class="total-lbl">Total documento:</span>
+      <span class="total-val">${{ propina_tirilla.subtotal_documento_fmt|default:documento_totales_fmt.tot_gran_total }}</span>
+    </div>
+    <div class="info-line totals-line-kv totals-line-kv--muted">
+      <span class="total-lbl">Propina:</span>
+      <span class="total-val">${{ propina_tirilla.valor_fmt }}</span>
+    </div>
+  {% endif %}
+  {% if bolsas_tirilla and bolsas_tirilla.activo %}
+    <div class="info-line totals-line-kv totals-line-kv--muted">
+      <span class="total-lbl">{{ bolsas_tirilla.etiqueta }}</span>
+      <span class="total-val">${{ bolsas_tirilla.valor_fmt }}</span>
+    </div>
+  {% endif %}
+  {% if domicilio_tirilla and domicilio_tirilla.activo and domicilio_tirilla.monto_fmt %}
+    <div class="info-line totals-line-kv totals-line-kv--muted">
+      <span class="total-lbl">{{ domicilio_tirilla.etiqueta }}</span>
+      <span class="total-val">${{ domicilio_tirilla.monto_fmt }}</span>
+    </div>
+  {% endif %}
+  {% if flete_tirilla and flete_tirilla.activo %}
+    <div class="info-line totals-line-kv totals-line-kv--muted">
+      <span class="total-lbl">{{ flete_tirilla.etiqueta }}</span>
+      <span class="total-val">${{ flete_tirilla.valor_fmt }}</span>
+    </div>
+  {% endif %}
+  {% if propina_tirilla and propina_tirilla.activo %}
+    <div class="total-line total-pay totals-line-kv">
+      <span class="total-lbl">Total:</span>
+      <span class="total-val">${{ propina_tirilla.total_con_propina_fmt }}</span>
+    </div>
+  {% else %}
+    <div class="total-line total-pay totals-line-kv">
+      <span class="total-lbl">Total:</span>
+      <span class="total-val">${{ documento_totales_fmt.tot_gran_total|default:"0" }}</span>
+    </div>
+  {% endif %}
+</div>
+
+<div class="sep"></div>
+{% include "pdf_templates/snippets/domicilio_tirilla_datos.html" %}
+{% for forma_linea in formas_de_pago_impresion %}
+<div class="info-line"><span class="bold">Forma de pago:</span> {{ forma_linea }}</div>
+{% empty %}
+<div class="info-line"><span class="bold">Forma de pago:</span> {{ forma_de_pago_texto|default:"Contado" }}</div>
+{% endfor %}
+{% if medios_pago %}
+  {% for mp in medios_pago %}
+  <div class="info-line"><span class="bold">Medio de pago:</span> {{ mp.medio_pago_impresion|default:mp.etiqueta_resumen|default:mp.medio|default:mp.metodo|default:"—" }}</div>
+  {% endfor %}
+{% else %}
+  <div class="info-line"><span class="bold">Medio de pago:</span> —</div>
+{% endif %}
+
+{% if nota_usuario_pie %}
+<div class="section-box">
+  <div class="info-line">{{ nota_usuario_pie }}</div>
+</div>
+{% endif %}
+
+{% if documento_referenciado and documento_referenciado.activo %}
+<div class="sep"></div>
+<div class="section-box">
+  <div class="section-title">Documento referenciado</div>
+  {% if documento_referenciado.sin_referencia %}
+  <div class="info-line">Sin Documento Referenciado</div>
+  {% else %}
+  <div class="info-line"><span class="bold">Número:</span> {{ documento_referenciado.numero }}</div>
+  {% if documento_referenciado.codigo %}
+  <div class="info-line" style="word-break: break-all;"><span class="bold">{{ documento_referenciado.codigo_etiqueta }}:</span> {{ documento_referenciado.codigo }}</div>
+  {% endif %}
+  {% if documento_referenciado.fecha %}
+  <div class="info-line"><span class="bold">Fecha:</span> {{ documento_referenciado.fecha }}</div>
+  {% endif %}
+  {% endif %}
+</div>
+{% endif %}
+
+{% if es_documento_electronico %}
+<div class="sep"></div>
+<div class="info-line" style="word-break: break-all;"><span class="bold">{{ etiqueta_codigo_unico|default:"CUFE" }}:</span> {{ cufe|default:"-" }}</div>
+
+<div class="qr-wrap" aria-hidden="{% if not qr_base64 %}true{% else %}false{% endif %}">
+  {% if qr_base64 %}
+  <img class="qr-img" src="data:image/png;base64,{{ qr_base64 }}" alt="QR Code DIAN" />
+  {% else %}
+  <span class="qr-placeholder"></span>
+  {% endif %}
+</div>
+{% endif %}
+
+<div class="footer">
+  {% if es_documento_electronico %}
+  <div>{{ pie_representacion_impresa }}</div>
+  <div>{{ pie_software_oceanic|default:"Software Empresarial Oceanic" }}</div>
+  {% else %}
+  <div>Software desarrollado por: OCEANICSA</div>
+  <div>Nit: 901.057.473</div>
+  <div>https://oceanicsa.com/</div>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,15 @@
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:32px 0 0;">
+  <tr>
+    <td style="background-color:#f8fafc;border-radius:12px;padding:18px 20px;border:1px solid #e2e8f0;">
+      {% if texto_legal_baja %}
+      <p style="margin:0 0 10px;font-size:11px;line-height:1.65;color:#94a3b8;">{{ texto_legal_baja }}</p>
+      {% endif %}
+      <p style="margin:0;font-size:11px;line-height:1.65;color:#94a3b8;">
+        Recibes este mensaje porque autorizaste comunicaciones comerciales de <strong style="color:#64748b;">{{ empresa_nombre|default:marca }}</strong>.
+        {% if url_baja %}
+        <br/>Si no deseas recibirlos, <a href="{{ url_baja }}" style="color:{{ color_primario|default:'#FF6F28' }};text-decoration:underline;font-weight:600;">cancela tu suscripción aquí</a>.
+        {% endif %}
+      </p>
+    </td>
+  </tr>
+</table>

@@ -1,0 +1,94 @@
+name: Django CI
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [dev]
+
+env:
+  COMPOSE_FILE: testing.local.yml
+  COMPOSE_PROJECT: erp-web-back-dev
+  PYTEST_ADDOPTS: "--ds=config.settings.test --reuse-db --tb=short --disable-warnings -p no:sugar -q"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Add swap (evitar OOM en suite grande)
+        run: |
+          sudo swapoff -a || true
+          sudo fallocate -l 8G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=8192
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
+
+      - name: Create test environment file
+        run: |
+          printf '%s\n' \
+            'DJANGO_SETTINGS_MODULE=config.settings.test' \
+            'USE_DOCKER=yes' \
+            'USE_LOCAL_DB_FOR_TESTS=1' \
+            'RUN_DEFAULT_MIGRATE=1' \
+            'DJANGO_SECRET_KEY=test-secret-key-github-actions' \
+            'POSTGRES_HOST=host.docker.internal' \
+            'POSTGRES_PORT=5437' \
+            'POSTGRES_DB=ewoa_test' \
+            'POSTGRES_USER=postgres' \
+            'POSTGRES_PASSWORD=ocsxxi2026' \
+            'ADMIN_POSTGRES_HOST=host.docker.internal' \
+            'ADMIN_POSTGRES_PORT=5437' \
+            'ADMIN_POSTGRES_DB=ewoa_test' \
+            'ADMIN_POSTGRES_USER=postgres' \
+            'ADMIN_POSTGRES_PASSWORD=ocsxxi2026' \
+            'REDIS_URL=redis://redis:6379/0' \
+            'FERNET_KEY=MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=' \
+            > .env
+
+      - name: Start services and run tests
+        run: |
+          set -euo pipefail
+          if docker compose version >/dev/null 2>&1; then
+            DC="docker compose"
+          else
+            DC="docker-compose"
+          fi
+
+          $DC -f "$COMPOSE_FILE" -p "$COMPOSE_PROJECT" up -d postgres redis --wait
+          $DC -f "$COMPOSE_FILE" -p "$COMPOSE_PROJECT" build --pull django
+          $DC -f "$COMPOSE_FILE" -p "$COMPOSE_PROJECT" run --rm --no-deps django \
+            python manage.py migrate --noinput
+          $DC -f "$COMPOSE_FILE" -p "$COMPOSE_PROJECT" run --rm --no-deps django \
+            pytest ewoa/ -o "addopts=${PYTEST_ADDOPTS}"
+
+      - name: Cleanup
+        if: always()
+        run: |
+          if docker compose version >/dev/null 2>&1; then
+            DC="docker compose"
+          else
+            DC="docker-compose"
+          fi
+          $DC -f "$COMPOSE_FILE" -p "$COMPOSE_PROJECT" down -v || true
+
+  code-quality:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build django image
+        run: docker build --pull -f compose/testing/django/Dockerfile -t ewoa-code-quality .
+
+      - name: Run code quality checks
+        run: |
+          docker run --rm --entrypoint bash \
+            -v "${{ github.workspace }}:/app" -w /app \
+            ewoa-code-quality -c "
+              set -e
+              python -m compileall -q ewoa config
+            "

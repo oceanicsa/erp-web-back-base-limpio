@@ -1,0 +1,105 @@
+{
+    "name": "Existing Docker Compose (Extend)",
+    "dockerComposeFile": ["../local.yml", "./docker-compose.override.yml"],
+    "runServices": [
+        "django",
+        "postgres",
+        "frontend",
+    ],
+
+    // The name of the service VS Code should connect to once running.
+    "service": "django",
+    "workspaceFolder": "/app",
+
+    "settings": {
+        "terminal.integrated.profiles.linux": {
+            "bash": {
+                "path": "/bin/bash",
+            }
+        },
+        "[python]": {
+            "editor.rulers": [120]
+        },
+        "editor.formatOnSave": true,
+        "python.pythonPath": "/usr/local/bin/python",
+        "python.linting.pylintEnabled": true,
+        "python.formatting.provider": "black",
+        "python.linting.flake8Enabled": true,
+        "python.linting.mypyEnabled": true,
+        "python.linting.pylintArgs": [
+            "--django-settings-module=conf.settings.local",
+            "--load-plugins",
+            "pylint_django"
+        ],
+
+    },
+	"postCreateCommand": "echo 'source /entrypoint' >> ~/.bashrc",
+    "extensions": [
+        // ---------------------------------------
+		// PYTHON
+		// ---------------------------------------
+		// Python extension for Visual Studio Code
+		// https://marketplace.visualstudio.com/items?itemName=ms-python.python
+		"ms-python.python",
+		// Pylance - A performant, feature-rich language server for Python in VS Code
+		// https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-pylance
+		"ms-python.vscode-pylance",
+		// Python docstring generator
+		// https://marketplace.visualstudio.com/items?itemName=njpwerner.autodocstring
+		"njpwerner.autodocstring",
+		// Proper indentation for Python
+		// https://marketplace.visualstudio.com/items?itemName=KevinRose.vsc-python-indent
+		"KevinRose.vsc-python-indent",
+		// Visually highlight indentation depth
+		// https://marketplace.visualstudio.com/items?itemName=oderwat.indent-rainbow
+		"oderwat.indent-rainbow",
+		// Code comment highlights
+		// https://marketplace.visualstudio.com/items?itemName=aaron-bond.better-comments
+		"aaron-bond.better-comments",
+		// ---------------------------------------
+		// SQL
+		// ---------------------------------------
+		// SQLTools - database explorer
+		// https://marketplace.visualstudio.com/items?itemName=mtxr.sqltools
+		// "mtxr.sqltools",
+		// PostgreSQL driver for SQLTools
+		// https://marketplace.visualstudio.com/items?itemName=mtxr.sqltools-driver-pg
+		"mtxr.sqltools-driver-pg",
+		// Visual Studio IntelliCode - AI-assisted development
+		// https://marketplace.visualstudio.com/items?itemName=VisualStudioExptTeam.vscodeintellicode
+		"visualstudioexptteam.vscodeintellicode",
+		// ---------------------------------------
+		// GIT
+		// ---------------------------------------
+		// View git log, file history, compare branches or commits
+		// https://marketplace.visualstudio.com/items?itemName=donjayamanne.githistory
+		"donjayamanne.githistory",
+		// Supercharge the Git capabilities built into Visual Studio Code
+		// https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens
+		"eamodio.gitlens",
+		// GitLab Workflow
+		// https://marketplace.visualstudio.com/items?itemName=GitLab.gitlab-workflow
+		"GitLab.gitlab-workflow",
+		// ---------------------------------------
+		// FILE TYPE SUPPORT
+		// ---------------------------------------
+		// Support for dotenv file syntax
+		// https://marketplace.visualstudio.com/items?itemName=mikestead.dotenv
+		"mikestead.dotenv",
+		// Syntax highlighting for .po files
+		// https://marketplace.visualstudio.com/items?itemName=mrorz.language-gettext
+		"mrorz.language-gettext",
+		// Duplicate translation error marking for .po files
+		// https://marketplace.visualstudio.com/items?itemName=ovcharik.gettext-duplicate-error
+		"ovcharik.gettext-duplicate-error",
+		// Beautify code in place for VS Code
+		// https://marketplace.visualstudio.com/items?itemName=HookyQR.beautify
+		"HookyQR.beautify",
+		// ---------------------------------------
+		// DJANGO
+		// ---------------------------------------
+		// Django template support
+		// https://marketplace.visualstudio.com/items?itemName=batisteo.vscode-django
+		"batisteo.vscode-django",
+    ]
+}

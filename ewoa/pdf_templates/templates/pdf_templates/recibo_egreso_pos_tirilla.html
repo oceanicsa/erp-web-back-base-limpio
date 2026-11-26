@@ -1,0 +1,237 @@
+{% extends "pdf_templates/base.html" %}
+{% load number_format %}
+
+{% block title %}Recibo de egreso — {{ payload.numero }} / Bodega {{ payload.bodega_id }}{% endblock %}
+
+{% block extra_css %}
+<style>
+  table { page-break-inside: auto !important; }
+  tr { page-break-inside: auto !important; page-break-after: auto !important; }
+
+  @page {
+    size: {{ ancho_impresora_pos_mm }}mm {{ alto_tirilla_pos_mm }}mm;
+    margin: 3mm 4mm;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    font-size: {{ precuenta_tipografia.body }};
+    line-height: 1.25;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .center { text-align: center; }
+  .row { margin: 1.5px 0; }
+  .sep { border-top: 1px solid #000; margin: 5px 0; opacity: 0.9; }
+  .mono { font-family: "Courier New", monospace; white-space: pre-wrap; word-break: break-word; }
+  .bold { font-weight: bold; }
+  .small { font-size: {{ precuenta_tipografia.small }}; color: #000; }
+  .right { text-align: right; }
+  .muted { color: #000; }
+
+  .logo {
+    height: {{ precuenta_tipografia.logo_h }};
+    width: auto;
+    margin-bottom: 2px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .title {
+    font-size: {{ precuenta_tipografia.title }};
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  .meta-block {
+    margin: 3px 0 4px 0;
+    padding: {{ precuenta_tipografia.pad_block }};
+    background: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 2px;
+  }
+
+  .kv-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin: 0;
+  }
+  .kv-table td {
+    padding: 1px 0;
+    font-size: {{ precuenta_tipografia.kv }};
+    vertical-align: top;
+  }
+  .kv-label {
+    text-align: left;
+    padding-left: 0;
+    white-space: nowrap;
+    width: 45%;
+  }
+  .kv-value {
+    text-align: right;
+    padding-right: 0;
+    overflow-wrap: anywhere;
+    width: 55%;
+  }
+
+  .box-title {
+    border: 1px solid #000;
+    padding: 2px 0;
+    margin: 2px 0 4px 0;
+    font-size: {{ precuenta_tipografia.box_title }};
+    font-weight: 800;
+    letter-spacing: 0.6px;
+  }
+
+  .total-box {
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #000;
+    padding: 4px 2px;
+    margin-top: 4px;
+    background: #ffffff;
+    page-break-inside: avoid;
+  }
+
+  .total-box-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin: 2px 0;
+    line-height: 1.25;
+  }
+  .total-box-label {
+    flex: 1 1 auto;
+    text-align: left;
+    min-width: 0;
+  }
+  .total-box-value {
+    flex: 0 0 auto;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .total-pay { font-size: {{ precuenta_tipografia.total_pay }}; font-weight: 800; }
+
+  .anulado-banner {
+    margin: 4px 0;
+    padding: 3px 4px;
+    border: 1px dashed #a00;
+    background: #fff0f0;
+    color: #800;
+    font-weight: 800;
+    text-align: center;
+    font-size: {{ precuenta_tipografia.section_heading }};
+  }
+
+  .obs-block {
+    margin-top: 4px;
+    padding: 2px 3px;
+    border: 1px solid #dcdcdc;
+    border-radius: 2px;
+    background: #fafafa;
+  }
+  .obs-heading {
+    font-size: {{ precuenta_tipografia.section_heading }};
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+
+  .footer-box {
+    margin-top: 6px;
+    text-align: center;
+    font-size: {{ precuenta_tipografia.footer }};
+    line-height: 1.2;
+    page-break-inside: avoid;
+  }
+
+  {% include "pdf_templates/snippets/tirilla_pos_legibilidad_termica.html" %}
+</style>
+{% endblock %}
+
+{% block content %}
+{% include "pdf_templates/snippets/logo_empresa_slot.html" with class_name="logo" %}
+
+<div class="center title">{{ empresa.razon_social|default:"N/A" }}</div>
+<div class="row center bold">{{ empresa|etiqueta_nit_empresa }}: {{ empresa.nit|default:"N/A"|formato_nit }}</div>
+
+<div class="box-title center">Recibo de egreso</div>
+
+{% if payload.anulado %}
+<div class="anulado-banner">Anulado</div>
+{% endif %}
+
+<div class="meta-block">
+  <table class="kv-table">
+    <tbody>
+      <tr>
+        <td class="kv-label">Nº recibo:</td>
+        <td class="kv-value">{{ payload.bodega_prefijo }} - {{ payload.numero }}</td>
+      </tr>
+      <tr>
+        <td class="kv-label">Bodega:</td>
+        <td class="kv-value">{{ payload.bodega_descripcion }}</td>
+      </tr>
+      <tr>
+        <td class="kv-label">Fecha recibo:</td>
+        <td class="kv-value">{{ payload.fecha_recibo_txt }}</td>
+      </tr>
+      <tr>
+        <td class="kv-label">Tercero:</td>
+        <td class="kv-value">{{ payload.tercero_nombre }}</td>
+      </tr>
+      <tr>
+        <td class="kv-label">Identificación:</td>
+        <td class="kv-value">{{ payload.tercero_identificacion|formato_nit }}</td>
+      </tr>
+      <tr>
+        <td class="kv-label">Forma de pago:</td>
+        <td class="kv-value">{{ payload.forma_pago_descripcion }}</td>
+      </tr>
+      <tr>
+        <td class="kv-label">Vendedor:</td>
+        <td class="kv-value">{{ payload.vendedor_nombre }}</td>
+      </tr>
+      <tr>
+        <td class="kv-label">Usuario registro:</td>
+        <td class="kv-value">{{ payload.usuario_registro_txt }}</td>
+      </tr>
+      <tr>
+        <td class="kv-label">Registro:</td>
+        <td class="kv-value">{{ payload.fecha_hora_registro_txt }}</td>
+      </tr>
+      <tr>
+        <td class="kv-label">Impresión:</td>
+        <td class="kv-value">{{ fecha_impresion_txt }} {{ hora_impresion_txt }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sep"></div>
+
+<div class="total-box">
+  <div class="total-box-row total-pay">
+    <span class="total-box-label">Valor</span>
+    <span class="total-box-value">{{ payload.valor_fmt }}</span>
+  </div>
+</div>
+
+{% if payload.observaciones %}
+<div class="obs-block">
+  <div class="obs-heading">Observaciones</div>
+  <div class="mono small">{{ payload.observaciones|observaciones_impresion }}</div>
+</div>
+{% endif %}
+
+<div class="footer-box">
+  <div>Software desarrollado por: OCEANICSA</div>
+  <div>Nit: 901.057.473</div>
+  <div>https://oceanicsa.com/</div>
+</div>
+{% endblock %}

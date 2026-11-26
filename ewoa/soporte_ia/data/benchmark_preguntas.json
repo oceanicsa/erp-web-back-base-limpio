@@ -1,0 +1,1179 @@
+[
+  {
+    "id": "terceros_crear_01",
+    "pregunta": "¿Cómo creo un tercero?",
+    "expected_slugs": [
+      "terceros"
+    ],
+    "expected_route_key": "Terceros",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "productos_donde_01",
+    "pregunta": "¿Dónde configuro productos?",
+    "expected_slugs": [
+      "productos"
+    ],
+    "expected_route_key": "Productos",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "config_empresa_01",
+    "pregunta": "¿Dónde está la configuración de empresa?",
+    "expected_slugs": [],
+    "expected_route_key": "ConfiguracionEmpresa",
+    "modulo": "configuracion"
+  },
+  {
+    "id": "plan_de_cuentas_0",
+    "pregunta": "¿Dónde configuro plan de cuentas?",
+    "expected_slugs": [
+      "plan-de-cuentas"
+    ],
+    "expected_route_key": "ContabilidadPlanDeCuentas",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "plan_de_cuentas_1",
+    "pregunta": "¿Cómo creo o registro plan de cuentas?",
+    "expected_slugs": [
+      "plan-de-cuentas"
+    ],
+    "expected_route_key": "ContabilidadPlanDeCuentas",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "plan_de_cuentas_2",
+    "pregunta": "¿Cómo uso plan de cuentas en el ERP?",
+    "expected_slugs": [
+      "plan-de-cuentas"
+    ],
+    "expected_route_key": "ContabilidadPlanDeCuentas",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "plan_de_cuentas_3",
+    "pregunta": "Necesito ayuda con plan de cuentas",
+    "expected_slugs": [
+      "plan-de-cuentas"
+    ],
+    "expected_route_key": "ContabilidadPlanDeCuentas",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "productos_0",
+    "pregunta": "¿Dónde configuro productos?",
+    "expected_slugs": [
+      "productos"
+    ],
+    "expected_route_key": "Productos",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "productos_1",
+    "pregunta": "¿Cómo creo o registro productos?",
+    "expected_slugs": [
+      "productos"
+    ],
+    "expected_route_key": "Productos",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "productos_2",
+    "pregunta": "¿Cómo uso productos en el ERP?",
+    "expected_slugs": [
+      "productos"
+    ],
+    "expected_route_key": "Productos",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "productos_3",
+    "pregunta": "Necesito ayuda con productos",
+    "expected_slugs": [
+      "productos"
+    ],
+    "expected_route_key": "Productos",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "banco_cajas_0",
+    "pregunta": "¿Dónde configuro banco / cajas?",
+    "expected_slugs": [
+      "banco-cajas"
+    ],
+    "expected_route_key": "CxcBancos",
+    "modulo": "cxc"
+  },
+  {
+    "id": "banco_cajas_1",
+    "pregunta": "¿Cómo creo o registro banco / cajas?",
+    "expected_slugs": [
+      "banco-cajas"
+    ],
+    "expected_route_key": "CxcBancos",
+    "modulo": "cxc"
+  },
+  {
+    "id": "banco_cajas_2",
+    "pregunta": "¿Cómo uso banco / cajas en el ERP?",
+    "expected_slugs": [
+      "banco-cajas"
+    ],
+    "expected_route_key": "CxcBancos",
+    "modulo": "cxc"
+  },
+  {
+    "id": "banco_cajas_3",
+    "pregunta": "Necesito ayuda con banco / cajas",
+    "expected_slugs": [
+      "banco-cajas"
+    ],
+    "expected_route_key": "CxcBancos",
+    "modulo": "cxc"
+  },
+  {
+    "id": "abrir_dia_0",
+    "pregunta": "¿Dónde configuro abrir día?",
+    "expected_slugs": [
+      "abrir-dia"
+    ],
+    "expected_route_key": "PosAbrirDia",
+    "modulo": "pos"
+  },
+  {
+    "id": "abrir_dia_1",
+    "pregunta": "¿Cómo creo o registro abrir día?",
+    "expected_slugs": [
+      "abrir-dia"
+    ],
+    "expected_route_key": "PosAbrirDia",
+    "modulo": "pos"
+  },
+  {
+    "id": "abrir_dia_2",
+    "pregunta": "¿Cómo uso abrir día en el ERP?",
+    "expected_slugs": [
+      "abrir-dia"
+    ],
+    "expected_route_key": "PosAbrirDia",
+    "modulo": "pos"
+  },
+  {
+    "id": "abrir_dia_3",
+    "pregunta": "Necesito ayuda con abrir día",
+    "expected_slugs": [
+      "abrir-dia"
+    ],
+    "expected_route_key": "PosAbrirDia",
+    "modulo": "pos"
+  },
+  {
+    "id": "cuadre_caja_0",
+    "pregunta": "¿Dónde configuro cuadre de caja?",
+    "expected_slugs": [
+      "cuadre-caja"
+    ],
+    "expected_route_key": "PosCuadreCaja",
+    "modulo": "pos"
+  },
+  {
+    "id": "cuadre_caja_1",
+    "pregunta": "¿Cómo creo o registro cuadre de caja?",
+    "expected_slugs": [
+      "cuadre-caja"
+    ],
+    "expected_route_key": "PosCuadreCaja",
+    "modulo": "pos"
+  },
+  {
+    "id": "cuadre_caja_2",
+    "pregunta": "¿Cómo uso cuadre de caja en el ERP?",
+    "expected_slugs": [
+      "cuadre-caja"
+    ],
+    "expected_route_key": "PosCuadreCaja",
+    "modulo": "pos"
+  },
+  {
+    "id": "cuadre_caja_3",
+    "pregunta": "Necesito ayuda con cuadre de caja",
+    "expected_slugs": [
+      "cuadre-caja"
+    ],
+    "expected_route_key": "PosCuadreCaja",
+    "modulo": "pos"
+  },
+  {
+    "id": "notas_contables_0",
+    "pregunta": "¿Dónde configuro notas contables?",
+    "expected_slugs": [
+      "notas-contables"
+    ],
+    "expected_route_key": "ContabilidadNotaContable",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "notas_contables_1",
+    "pregunta": "¿Cómo creo o registro notas contables?",
+    "expected_slugs": [
+      "notas-contables"
+    ],
+    "expected_route_key": "ContabilidadNotaContable",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "notas_contables_2",
+    "pregunta": "¿Cómo uso notas contables en el ERP?",
+    "expected_slugs": [
+      "notas-contables"
+    ],
+    "expected_route_key": "ContabilidadNotaContable",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "notas_contables_3",
+    "pregunta": "Necesito ayuda con notas contables",
+    "expected_slugs": [
+      "notas-contables"
+    ],
+    "expected_route_key": "ContabilidadNotaContable",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "recibos_0",
+    "pregunta": "¿Dónde configuro recibos?",
+    "expected_slugs": [
+      "recibos"
+    ],
+    "expected_route_key": "CxcRecibos",
+    "modulo": "cxc"
+  },
+  {
+    "id": "recibos_1",
+    "pregunta": "¿Cómo creo o registro recibos?",
+    "expected_slugs": [
+      "recibos"
+    ],
+    "expected_route_key": "CxcRecibos",
+    "modulo": "cxc"
+  },
+  {
+    "id": "recibos_2",
+    "pregunta": "¿Cómo uso recibos en el ERP?",
+    "expected_slugs": [
+      "recibos"
+    ],
+    "expected_route_key": "CxcRecibos",
+    "modulo": "cxc"
+  },
+  {
+    "id": "recibos_3",
+    "pregunta": "Necesito ayuda con recibos",
+    "expected_slugs": [
+      "recibos"
+    ],
+    "expected_route_key": "CxcRecibos",
+    "modulo": "cxc"
+  },
+  {
+    "id": "terceros_0",
+    "pregunta": "¿Dónde configuro terceros?",
+    "expected_slugs": [
+      "terceros"
+    ],
+    "expected_route_key": "Terceros",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "terceros_1",
+    "pregunta": "¿Cómo creo o registro terceros?",
+    "expected_slugs": [
+      "terceros"
+    ],
+    "expected_route_key": "Terceros",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "terceros_2",
+    "pregunta": "¿Cómo uso terceros en el ERP?",
+    "expected_slugs": [
+      "terceros"
+    ],
+    "expected_route_key": "Terceros",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "terceros_3",
+    "pregunta": "Necesito ayuda con terceros",
+    "expected_slugs": [
+      "terceros"
+    ],
+    "expected_route_key": "Terceros",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "touch_0",
+    "pregunta": "¿Dónde configuro touch?",
+    "expected_slugs": [
+      "touch"
+    ],
+    "expected_route_key": "PosTouchScreen",
+    "modulo": "pos"
+  },
+  {
+    "id": "touch_1",
+    "pregunta": "¿Cómo creo o registro touch?",
+    "expected_slugs": [
+      "touch"
+    ],
+    "expected_route_key": "PosTouchScreen",
+    "modulo": "pos"
+  },
+  {
+    "id": "touch_2",
+    "pregunta": "¿Cómo uso touch en el ERP?",
+    "expected_slugs": [
+      "touch"
+    ],
+    "expected_route_key": "PosTouchScreen",
+    "modulo": "pos"
+  },
+  {
+    "id": "touch_3",
+    "pregunta": "Necesito ayuda con touch",
+    "expected_slugs": [
+      "touch"
+    ],
+    "expected_route_key": "PosTouchScreen",
+    "modulo": "pos"
+  },
+  {
+    "id": "nota_0",
+    "pregunta": "¿Dónde configuro nota?",
+    "expected_slugs": [
+      "nota"
+    ],
+    "expected_route_key": "CxcNotas",
+    "modulo": "cxc"
+  },
+  {
+    "id": "nota_1",
+    "pregunta": "¿Cómo creo o registro nota?",
+    "expected_slugs": [
+      "nota"
+    ],
+    "expected_route_key": "CxcNotas",
+    "modulo": "cxc"
+  },
+  {
+    "id": "nota_2",
+    "pregunta": "¿Cómo uso nota en el ERP?",
+    "expected_slugs": [
+      "nota"
+    ],
+    "expected_route_key": "CxcNotas",
+    "modulo": "cxc"
+  },
+  {
+    "id": "nota_3",
+    "pregunta": "Necesito ayuda con nota",
+    "expected_slugs": [
+      "nota"
+    ],
+    "expected_route_key": "CxcNotas",
+    "modulo": "cxc"
+  },
+  {
+    "id": "informes_contables_0",
+    "pregunta": "¿Dónde configuro informes contables?",
+    "expected_slugs": [
+      "informes-contables"
+    ],
+    "expected_route_key": "ContabilidadInformes",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "informes_contables_1",
+    "pregunta": "¿Cómo creo o registro informes contables?",
+    "expected_slugs": [
+      "informes-contables"
+    ],
+    "expected_route_key": "ContabilidadInformes",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "informes_contables_2",
+    "pregunta": "¿Cómo uso informes contables en el ERP?",
+    "expected_slugs": [
+      "informes-contables"
+    ],
+    "expected_route_key": "ContabilidadInformes",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "informes_contables_3",
+    "pregunta": "Necesito ayuda con informes contables",
+    "expected_slugs": [
+      "informes-contables"
+    ],
+    "expected_route_key": "ContabilidadInformes",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "factura_venta_0",
+    "pregunta": "¿Dónde configuro factura de venta?",
+    "expected_slugs": [
+      "factura-venta"
+    ],
+    "expected_route_key": "FacturaVenta",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "factura_venta_1",
+    "pregunta": "¿Cómo creo o registro factura de venta?",
+    "expected_slugs": [
+      "factura-venta"
+    ],
+    "expected_route_key": "FacturaVenta",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "factura_venta_2",
+    "pregunta": "¿Cómo uso factura de venta en el ERP?",
+    "expected_slugs": [
+      "factura-venta"
+    ],
+    "expected_route_key": "FacturaVenta",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "factura_venta_3",
+    "pregunta": "Necesito ayuda con factura de venta",
+    "expected_slugs": [
+      "factura-venta"
+    ],
+    "expected_route_key": "FacturaVenta",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "cartera_edades_0",
+    "pregunta": "¿Dónde configuro informe de cartera por edades?",
+    "expected_slugs": [
+      "cartera-edades"
+    ],
+    "expected_route_key": "CxcInformes",
+    "modulo": "cxc"
+  },
+  {
+    "id": "cartera_edades_1",
+    "pregunta": "¿Cómo creo o registro informe de cartera por edades?",
+    "expected_slugs": [
+      "cartera-edades"
+    ],
+    "expected_route_key": "CxcInformes",
+    "modulo": "cxc"
+  },
+  {
+    "id": "cartera_edades_2",
+    "pregunta": "¿Cómo uso informe de cartera por edades en el ERP?",
+    "expected_slugs": [
+      "cartera-edades"
+    ],
+    "expected_route_key": "CxcInformes",
+    "modulo": "cxc"
+  },
+  {
+    "id": "cartera_edades_3",
+    "pregunta": "Necesito ayuda con informe de cartera por edades",
+    "expected_slugs": [
+      "cartera-edades"
+    ],
+    "expected_route_key": "CxcInformes",
+    "modulo": "cxc"
+  },
+  {
+    "id": "factura_compra_0",
+    "pregunta": "¿Dónde configuro factura de compra?",
+    "expected_slugs": [
+      "factura-compra"
+    ],
+    "expected_route_key": "FacturaCompra",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "factura_compra_1",
+    "pregunta": "¿Cómo creo o registro factura de compra?",
+    "expected_slugs": [
+      "factura-compra"
+    ],
+    "expected_route_key": "FacturaCompra",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "factura_compra_2",
+    "pregunta": "¿Cómo uso factura de compra en el ERP?",
+    "expected_slugs": [
+      "factura-compra"
+    ],
+    "expected_route_key": "FacturaCompra",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "factura_compra_3",
+    "pregunta": "Necesito ayuda con factura de compra",
+    "expected_slugs": [
+      "factura-compra"
+    ],
+    "expected_route_key": "FacturaCompra",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "resumen_ventas_0",
+    "pregunta": "¿Dónde configuro resumen de ventas?",
+    "expected_slugs": [
+      "resumen-ventas"
+    ],
+    "expected_route_key": "PosInformes",
+    "modulo": "pos"
+  },
+  {
+    "id": "resumen_ventas_1",
+    "pregunta": "¿Cómo creo o registro resumen de ventas?",
+    "expected_slugs": [
+      "resumen-ventas"
+    ],
+    "expected_route_key": "PosInformes",
+    "modulo": "pos"
+  },
+  {
+    "id": "resumen_ventas_2",
+    "pregunta": "¿Cómo uso resumen de ventas en el ERP?",
+    "expected_slugs": [
+      "resumen-ventas"
+    ],
+    "expected_route_key": "PosInformes",
+    "modulo": "pos"
+  },
+  {
+    "id": "resumen_ventas_3",
+    "pregunta": "Necesito ayuda con resumen de ventas",
+    "expected_slugs": [
+      "resumen-ventas"
+    ],
+    "expected_route_key": "PosInformes",
+    "modulo": "pos"
+  },
+  {
+    "id": "dashboard_contable_0",
+    "pregunta": "¿Dónde configuro dashboard contable?",
+    "expected_slugs": [
+      "dashboard-contable"
+    ],
+    "expected_route_key": "ContabilidadDashboard",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "dashboard_contable_1",
+    "pregunta": "¿Cómo creo o registro dashboard contable?",
+    "expected_slugs": [
+      "dashboard-contable"
+    ],
+    "expected_route_key": "ContabilidadDashboard",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "dashboard_contable_2",
+    "pregunta": "¿Cómo uso dashboard contable en el ERP?",
+    "expected_slugs": [
+      "dashboard-contable"
+    ],
+    "expected_route_key": "ContabilidadDashboard",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "dashboard_contable_3",
+    "pregunta": "Necesito ayuda con dashboard contable",
+    "expected_slugs": [
+      "dashboard-contable"
+    ],
+    "expected_route_key": "ContabilidadDashboard",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "informe_ventas_0",
+    "pregunta": "¿Dónde configuro informe de ventas?",
+    "expected_slugs": [
+      "informe-ventas"
+    ],
+    "expected_route_key": "FacturacionInformes",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "informe_ventas_1",
+    "pregunta": "¿Cómo creo o registro informe de ventas?",
+    "expected_slugs": [
+      "informe-ventas"
+    ],
+    "expected_route_key": "FacturacionInformes",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "informe_ventas_2",
+    "pregunta": "¿Cómo uso informe de ventas en el ERP?",
+    "expected_slugs": [
+      "informe-ventas"
+    ],
+    "expected_route_key": "FacturacionInformes",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "informe_ventas_3",
+    "pregunta": "Necesito ayuda con informe de ventas",
+    "expected_slugs": [
+      "informe-ventas"
+    ],
+    "expected_route_key": "FacturacionInformes",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "cerrar_dia_0",
+    "pregunta": "¿Dónde configuro cerrar día?",
+    "expected_slugs": [
+      "cerrar-dia"
+    ],
+    "expected_route_key": "PosCerrarDia",
+    "modulo": "pos"
+  },
+  {
+    "id": "cerrar_dia_1",
+    "pregunta": "¿Cómo creo o registro cerrar día?",
+    "expected_slugs": [
+      "cerrar-dia"
+    ],
+    "expected_route_key": "PosCerrarDia",
+    "modulo": "pos"
+  },
+  {
+    "id": "cerrar_dia_2",
+    "pregunta": "¿Cómo uso cerrar día en el ERP?",
+    "expected_slugs": [
+      "cerrar-dia"
+    ],
+    "expected_route_key": "PosCerrarDia",
+    "modulo": "pos"
+  },
+  {
+    "id": "cerrar_dia_3",
+    "pregunta": "Necesito ayuda con cerrar día",
+    "expected_slugs": [
+      "cerrar-dia"
+    ],
+    "expected_route_key": "PosCerrarDia",
+    "modulo": "pos"
+  },
+  {
+    "id": "centros_costo_0",
+    "pregunta": "¿Dónde configuro centros de costo?",
+    "expected_slugs": [
+      "centros-costo"
+    ],
+    "expected_route_key": "ContabilidadCentroCostos",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "centros_costo_1",
+    "pregunta": "¿Cómo creo o registro centros de costo?",
+    "expected_slugs": [
+      "centros-costo"
+    ],
+    "expected_route_key": "ContabilidadCentroCostos",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "centros_costo_2",
+    "pregunta": "¿Cómo uso centros de costo en el ERP?",
+    "expected_slugs": [
+      "centros-costo"
+    ],
+    "expected_route_key": "ContabilidadCentroCostos",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "centros_costo_3",
+    "pregunta": "Necesito ayuda con centros de costo",
+    "expected_slugs": [
+      "centros-costo"
+    ],
+    "expected_route_key": "ContabilidadCentroCostos",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "uvts_0",
+    "pregunta": "¿Dónde configuro uvts?",
+    "expected_slugs": [
+      "uvts"
+    ],
+    "expected_route_key": "ContabilidadUvt",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "uvts_1",
+    "pregunta": "¿Cómo creo o registro uvts?",
+    "expected_slugs": [
+      "uvts"
+    ],
+    "expected_route_key": "ContabilidadUvt",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "uvts_2",
+    "pregunta": "¿Cómo uso uvts en el ERP?",
+    "expected_slugs": [
+      "uvts"
+    ],
+    "expected_route_key": "ContabilidadUvt",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "uvts_3",
+    "pregunta": "Necesito ayuda con uvts",
+    "expected_slugs": [
+      "uvts"
+    ],
+    "expected_route_key": "ContabilidadUvt",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "conceptos_retencion_0",
+    "pregunta": "¿Dónde configuro conceptos de retención?",
+    "expected_slugs": [
+      "conceptos-retencion"
+    ],
+    "expected_route_key": "ContabilidadConceptoRetencion",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "conceptos_retencion_1",
+    "pregunta": "¿Cómo creo o registro conceptos de retención?",
+    "expected_slugs": [
+      "conceptos-retencion"
+    ],
+    "expected_route_key": "ContabilidadConceptoRetencion",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "conceptos_retencion_2",
+    "pregunta": "¿Cómo uso conceptos de retención en el ERP?",
+    "expected_slugs": [
+      "conceptos-retencion"
+    ],
+    "expected_route_key": "ContabilidadConceptoRetencion",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "conceptos_retencion_3",
+    "pregunta": "Necesito ayuda con conceptos de retención",
+    "expected_slugs": [
+      "conceptos-retencion"
+    ],
+    "expected_route_key": "ContabilidadConceptoRetencion",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "certificados_tributarios_0",
+    "pregunta": "¿Dónde configuro certificados tributarios?",
+    "expected_slugs": [
+      "certificados-tributarios"
+    ],
+    "expected_route_key": "ContabilidadCertificados",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "certificados_tributarios_1",
+    "pregunta": "¿Cómo creo o registro certificados tributarios?",
+    "expected_slugs": [
+      "certificados-tributarios"
+    ],
+    "expected_route_key": "ContabilidadCertificados",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "certificados_tributarios_2",
+    "pregunta": "¿Cómo uso certificados tributarios en el ERP?",
+    "expected_slugs": [
+      "certificados-tributarios"
+    ],
+    "expected_route_key": "ContabilidadCertificados",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "certificados_tributarios_3",
+    "pregunta": "Necesito ayuda con certificados tributarios",
+    "expected_slugs": [
+      "certificados-tributarios"
+    ],
+    "expected_route_key": "ContabilidadCertificados",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "informacion_exogena_0",
+    "pregunta": "¿Dónde configuro información exógena?",
+    "expected_slugs": [
+      "informacion-exogena"
+    ],
+    "expected_route_key": "ContabilidadExogenaFormato",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "informacion_exogena_1",
+    "pregunta": "¿Cómo creo o registro información exógena?",
+    "expected_slugs": [
+      "informacion-exogena"
+    ],
+    "expected_route_key": "ContabilidadExogenaFormato",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "informacion_exogena_2",
+    "pregunta": "¿Cómo uso información exógena en el ERP?",
+    "expected_slugs": [
+      "informacion-exogena"
+    ],
+    "expected_route_key": "ContabilidadExogenaFormato",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "informacion_exogena_3",
+    "pregunta": "Necesito ayuda con información exógena",
+    "expected_slugs": [
+      "informacion-exogena"
+    ],
+    "expected_route_key": "ContabilidadExogenaFormato",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "borrador_impuestos_0",
+    "pregunta": "¿Dónde configuro borrador de impuestos?",
+    "expected_slugs": [
+      "borrador-impuestos"
+    ],
+    "expected_route_key": "ContabilidadBorradorImpuestos",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "borrador_impuestos_1",
+    "pregunta": "¿Cómo creo o registro borrador de impuestos?",
+    "expected_slugs": [
+      "borrador-impuestos"
+    ],
+    "expected_route_key": "ContabilidadBorradorImpuestos",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "borrador_impuestos_2",
+    "pregunta": "¿Cómo uso borrador de impuestos en el ERP?",
+    "expected_slugs": [
+      "borrador-impuestos"
+    ],
+    "expected_route_key": "ContabilidadBorradorImpuestos",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "borrador_impuestos_3",
+    "pregunta": "Necesito ayuda con borrador de impuestos",
+    "expected_slugs": [
+      "borrador-impuestos"
+    ],
+    "expected_route_key": "ContabilidadBorradorImpuestos",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "contabilizacion_automatica_0",
+    "pregunta": "¿Dónde configuro contabilización automática?",
+    "expected_slugs": [
+      "contabilizacion-automatica"
+    ],
+    "expected_route_key": "ContabilidadEventosCola",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "contabilizacion_automatica_1",
+    "pregunta": "¿Cómo creo o registro contabilización automática?",
+    "expected_slugs": [
+      "contabilizacion-automatica"
+    ],
+    "expected_route_key": "ContabilidadEventosCola",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "contabilizacion_automatica_2",
+    "pregunta": "¿Cómo uso contabilización automática en el ERP?",
+    "expected_slugs": [
+      "contabilizacion-automatica"
+    ],
+    "expected_route_key": "ContabilidadEventosCola",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "contabilizacion_automatica_3",
+    "pregunta": "Necesito ayuda con contabilización automática",
+    "expected_slugs": [
+      "contabilizacion-automatica"
+    ],
+    "expected_route_key": "ContabilidadEventosCola",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "parametros_contabilidad_0",
+    "pregunta": "¿Dónde configuro parámetros de contabilidad?",
+    "expected_slugs": [
+      "parametros-contabilidad"
+    ],
+    "expected_route_key": "ContabilidadParametros",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "parametros_contabilidad_1",
+    "pregunta": "¿Cómo creo o registro parámetros de contabilidad?",
+    "expected_slugs": [
+      "parametros-contabilidad"
+    ],
+    "expected_route_key": "ContabilidadParametros",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "parametros_contabilidad_2",
+    "pregunta": "¿Cómo uso parámetros de contabilidad en el ERP?",
+    "expected_slugs": [
+      "parametros-contabilidad"
+    ],
+    "expected_route_key": "ContabilidadParametros",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "parametros_contabilidad_3",
+    "pregunta": "Necesito ayuda con parámetros de contabilidad",
+    "expected_slugs": [
+      "parametros-contabilidad"
+    ],
+    "expected_route_key": "ContabilidadParametros",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "consultas_dian_0",
+    "pregunta": "¿Dónde configuro consultas dian?",
+    "expected_slugs": [
+      "consultas-dian"
+    ],
+    "expected_route_key": "ContabilidadConsultasDian",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "consultas_dian_1",
+    "pregunta": "¿Cómo creo o registro consultas dian?",
+    "expected_slugs": [
+      "consultas-dian"
+    ],
+    "expected_route_key": "ContabilidadConsultasDian",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "consultas_dian_2",
+    "pregunta": "¿Cómo uso consultas dian en el ERP?",
+    "expected_slugs": [
+      "consultas-dian"
+    ],
+    "expected_route_key": "ContabilidadConsultasDian",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "consultas_dian_3",
+    "pregunta": "Necesito ayuda con consultas dian",
+    "expected_slugs": [
+      "consultas-dian"
+    ],
+    "expected_route_key": "ContabilidadConsultasDian",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "activos_fijos_0",
+    "pregunta": "¿Dónde configuro activos fijos?",
+    "expected_slugs": [
+      "activos-fijos"
+    ],
+    "expected_route_key": "ContabilidadActivosFijos",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "activos_fijos_1",
+    "pregunta": "¿Cómo creo o registro activos fijos?",
+    "expected_slugs": [
+      "activos-fijos"
+    ],
+    "expected_route_key": "ContabilidadActivosFijos",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "activos_fijos_2",
+    "pregunta": "¿Cómo uso activos fijos en el ERP?",
+    "expected_slugs": [
+      "activos-fijos"
+    ],
+    "expected_route_key": "ContabilidadActivosFijos",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "activos_fijos_3",
+    "pregunta": "Necesito ayuda con activos fijos",
+    "expected_slugs": [
+      "activos-fijos"
+    ],
+    "expected_route_key": "ContabilidadActivosFijos",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "depreciaciones_0",
+    "pregunta": "¿Dónde configuro depreciaciones?",
+    "expected_slugs": [
+      "depreciaciones"
+    ],
+    "expected_route_key": "ContabilidadDepreciaciones",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "depreciaciones_1",
+    "pregunta": "¿Cómo creo o registro depreciaciones?",
+    "expected_slugs": [
+      "depreciaciones"
+    ],
+    "expected_route_key": "ContabilidadDepreciaciones",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "depreciaciones_2",
+    "pregunta": "¿Cómo uso depreciaciones en el ERP?",
+    "expected_slugs": [
+      "depreciaciones"
+    ],
+    "expected_route_key": "ContabilidadDepreciaciones",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "depreciaciones_3",
+    "pregunta": "Necesito ayuda con depreciaciones",
+    "expected_slugs": [
+      "depreciaciones"
+    ],
+    "expected_route_key": "ContabilidadDepreciaciones",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "utilidades_contabilidad_0",
+    "pregunta": "¿Dónde configuro utilidades contables?",
+    "expected_slugs": [
+      "utilidades-contabilidad"
+    ],
+    "expected_route_key": "ContabilidadUtilidades",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "utilidades_contabilidad_1",
+    "pregunta": "¿Cómo creo o registro utilidades contables?",
+    "expected_slugs": [
+      "utilidades-contabilidad"
+    ],
+    "expected_route_key": "ContabilidadUtilidades",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "utilidades_contabilidad_2",
+    "pregunta": "¿Cómo uso utilidades contables en el ERP?",
+    "expected_slugs": [
+      "utilidades-contabilidad"
+    ],
+    "expected_route_key": "ContabilidadUtilidades",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "utilidades_contabilidad_3",
+    "pregunta": "Necesito ayuda con utilidades contables",
+    "expected_slugs": [
+      "utilidades-contabilidad"
+    ],
+    "expected_route_key": "ContabilidadUtilidades",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "tercero_cliente_01",
+    "pregunta": "como creo un tercero?",
+    "expected_slugs": [
+      "terceros"
+    ],
+    "expected_route_key": "Terceros",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "cliente_nuevo_01",
+    "pregunta": "¿Cómo registro un cliente nuevo?",
+    "expected_slugs": [
+      "terceros"
+    ],
+    "expected_route_key": "Terceros",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "proveedor_01",
+    "pregunta": "¿Dónde creo proveedores?",
+    "expected_slugs": [
+      "terceros"
+    ],
+    "expected_route_key": "Terceros",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "nota_credito_cxc_01",
+    "pregunta": "¿Cómo creo una nota crédito a un cliente?",
+    "expected_slugs": [
+      "nota"
+    ],
+    "expected_route_key": "CxcNotas",
+    "modulo": "cxc"
+  },
+  {
+    "id": "cuenta_contable_01",
+    "pregunta": "¿Cómo creo una cuenta contable nueva?",
+    "expected_slugs": [
+      "plan-de-cuentas"
+    ],
+    "expected_route_key": "ContabilidadPlanDeCuentas",
+    "modulo": "contabilidad"
+  },
+  {
+    "id": "separados_01",
+    "pregunta": "¿Cómo registro un separado de venta?",
+    "expected_slugs": [
+      "separados"
+    ],
+    "expected_route_key": "SeparadoVenta",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "nota_credito_venta_01",
+    "pregunta": "¿Cómo hago una nota crédito de factura de venta?",
+    "expected_slugs": [
+      "nota-credito-venta"
+    ],
+    "expected_route_key": "NotaCreditoVenta",
+    "modulo": "facturacion"
+  },
+  {
+    "id": "nota_credito_pegado_01",
+    "pregunta": "unanotacredito",
+    "expected_slugs": [
+      "nota-credito-venta"
+    ],
+    "expected_route_key": "NotaCreditoVenta",
+    "modulo": "facturacion"
+  }
+]

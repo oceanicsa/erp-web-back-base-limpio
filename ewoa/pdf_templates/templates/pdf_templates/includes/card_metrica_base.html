@@ -1,0 +1,17 @@
+<td style="width: {{ ancho }}; vertical-align: top;{% if padding_derecha %} padding-right: {{ padding_derecha }};{% endif %}">
+    <div style="background: {{ gradient }}; border-radius: 14px; padding: 14px 16px; box-shadow: {{ shadow }};">
+        <div style="font-size: 6pt; color: rgba(255,255,255,0.85); font-weight: 600; letter-spacing: 0.3px; margin-bottom: 5px;">{{ titulo }}</div>
+        <div style="font-size: {% if font_size %}{{ font_size }}{% else %}16pt{% endif %}; font-weight: 800; color: #ffffff; margin-bottom: 8px; letter-spacing: -0.5px;">{{ valor }}</div>
+        <!-- Barra de progreso elegante -->
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 8px;">
+            <tr>
+                <td style="background: rgba(0,0,0,0.15); border-radius: 5px; height: 5px; padding: 0;">
+                    <div style="background: linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.85) 100%); height: 5px; width: {{ porcentaje_barra|default:"100" }}%; border-radius: 5px;"></div>
+                </td>
+            </tr>
+        </table>
+        <div style="font-size: 6pt; color: rgba(255,255,255,0.9); text-align: right;">
+            <span style="background: rgba(255,255,255,0.2); padding: 3px 8px; border-radius: 10px; font-weight: 700;">{{ badge }}</span>
+        </div>
+    </div>
+</td>

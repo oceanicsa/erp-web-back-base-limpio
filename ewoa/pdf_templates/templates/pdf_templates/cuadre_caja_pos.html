@@ -1,0 +1,435 @@
+{% extends "pdf_templates/base.html" %}
+{% load number_format %}
+
+{% block title %}Cuadre de caja — {{ fecha_impresion_txt }} {{ hora_impresion_txt }}{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* Misma base que precuenta_pos_80mm.html */
+  table { page-break-inside: auto !important; }
+  tr { page-break-inside: auto !important; page-break-after: auto !important; }
+
+  @page {
+    size: {{ ancho_impresora_pos_mm }}mm {{ alto_tirilla_pos_mm }}mm;
+    margin: 3mm 4mm;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    font-size: {{ precuenta_tipografia.body }};
+    line-height: 1.25;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .center { text-align: center; }
+  .row { margin: 1.5px 0; }
+  .sep { border-top: 1px solid #000; margin: 5px 0; opacity: 0.9; }
+  .mono { font-family: "Courier New", monospace; white-space: pre; }
+  .bold { font-weight: bold; }
+  .small { font-size: {{ precuenta_tipografia.small }}; color: #000; }
+  .right { text-align: right; }
+  .muted { color: #000; }
+
+  .logo {
+    height: {{ precuenta_tipografia.logo_h }};
+    width: auto;
+    margin-bottom: 2px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .title {
+    font-size: {{ precuenta_tipografia.title }};
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  .meta-block {
+    margin: 3px 0 4px 0;
+    padding: {{ precuenta_tipografia.pad_block }};
+    background: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 2px;
+  }
+
+  .items-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-top: 2px;
+    font-family: "Courier New", monospace;
+    font-size: {{ precuenta_tipografia.body }};
+  }
+  .items-table thead th {
+    font-size: {{ precuenta_tipografia.th }};
+    font-weight: 700;
+    padding: {{ precuenta_tipografia.pad_sm }} {{ precuenta_tipografia.pad_sm }};
+    background: #ffffff;
+    border-top: 1px solid #cfcfcf;
+    border-bottom: 1px solid #cfcfcf;
+  }
+  .items-table td {
+    padding: {{ precuenta_tipografia.pad_sm }} {{ precuenta_tipografia.pad_sm }};
+    vertical-align: top;
+  }
+  .items-table tbody td {
+    border-bottom: 1px solid #cfcfcf;
+  }
+  .items-table tbody > tr:last-child td {
+    border-bottom: 1px solid #b0b0b0;
+  }
+  .items-table tbody tr.cuadre-fp-main td {
+    font-weight: 700;
+  }
+  .items-table tbody tr.cuadre-fp-detail td {
+    font-size: {{ precuenta_tipografia.body }};
+    color: #000;
+    border-bottom: 1px dotted #d0d0d0;
+    padding-top: 1px;
+    padding-bottom: 2px;
+  }
+  .items-table tbody tr.cuadre-fp-detail td.col-prod {
+    padding-left: 6px;
+  }
+  .col-prod { width: 40%; text-align: left; word-wrap: break-word; overflow-wrap: anywhere; }
+  .col-cant { width: 15%; text-align: right; font-size: {{ precuenta_tipografia.small }}; }
+  .col-price { width: 20%; text-align: right; font-size: {{ precuenta_tipografia.small }}; }
+  .col-total { width: 25%; text-align: right; font-size: {{ precuenta_tipografia.small }}; }
+  .items-table td.col-cant,
+  .items-table td.col-total {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tax-title {
+    margin-top: 2px;
+    font-weight: 700;
+    page-break-after: avoid;
+  }
+
+  .total-box {
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #000;
+    padding: 4px 2px;
+    margin-top: 4px;
+    background: #ffffff;
+    page-break-inside: avoid;
+  }
+
+  .total-box-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin: 2px 0;
+    line-height: 1.25;
+  }
+  .total-box-label {
+    flex: 1 1 auto;
+    text-align: left;
+    min-width: 0;
+  }
+  .total-box-value {
+    flex: 0 0 auto;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .total-pay { font-size: {{ precuenta_tipografia.total_pay }}; font-weight: 800; }
+
+  .box-title {
+    border: 1px solid #000;
+    padding: 2px 0;
+    margin: 2px 0 4px 0;
+    font-size: {{ precuenta_tipografia.box_title }};
+    font-weight: 800;
+    letter-spacing: 0.6px;
+  }
+
+  .kv-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin: 0;
+  }
+  .kv-table td {
+    padding: 1px 0;
+    font-size: {{ precuenta_tipografia.kv }};
+    vertical-align: top;
+  }
+  .kv-label {
+    text-align: left;
+    padding-left: 0;
+    white-space: nowrap;
+    width: 45%;
+  }
+  .kv-value {
+    text-align: right;
+    padding-right: 0;
+    overflow-wrap: anywhere;
+    width: 55%;
+  }
+
+  .section-box {
+    background: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 2px;
+    padding: 2px 3px;
+    margin-top: 4px;
+  }
+  .section-heading {
+    font-size: {{ precuenta_tipografia.section_heading }};
+    font-weight: 800;
+    margin-bottom: 1px;
+  }
+
+  /* Una sola línea: título + fecha (tirilla POS) */
+  .cuadre-resumen-dia-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: {{ precuenta_tipografia.section_heading }};
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .cuadre-resumen-dia-line .cuadre-resumen-titulo {
+    flex: 0 1 auto;
+  }
+  .cuadre-resumen-dia-line .cuadre-resumen-fecha {
+    flex: 0 0 auto;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .footer-box {
+    margin-top: 2px;
+    border-top: none;
+    padding-top: 0;
+    text-align: center;
+    font-size: {{ precuenta_tipografia.footer }};
+    line-height: 1.2;
+    page-break-inside: avoid;
+  }
+
+  .cuadre-empty {
+    text-align: center;
+    font-size: {{ precuenta_tipografia.small }};
+    padding: 8px 4px;
+    color: #000;
+  }
+
+  {% include "pdf_templates/snippets/tirilla_pos_legibilidad_termica.html" %}
+</style>
+{% endblock %}
+
+{% block content %}
+{% include "pdf_templates/snippets/logo_empresa_slot.html" with class_name="logo" %}
+
+<div class="center title">{{ empresa.razon_social|default:"N/A" }}</div>
+<div class="row center bold">{{ empresa|etiqueta_nit_empresa }}: {{ empresa.nit|default:"N/A"|formato_nit }}</div>
+
+<div class="box-title center">Cuadre de caja</div>
+
+<div class="meta-block">
+  <table class="kv-table">
+    <tbody>
+      <tr>
+        <td class="kv-label">Cajero:</td>
+        <td class="kv-value">{{ cajero }}</td>
+      </tr>
+      <tr>
+        <td class="kv-label">Bodega:</td>
+        <td class="kv-value">{{ cuadre.bodega_descripcion|default:"—" }}{% if cuadre.bodega_prefijo %} ({{ cuadre.bodega_prefijo }}){% endif %}</td>
+      </tr>
+      <tr>
+        <td class="kv-label">Fecha impresión:</td>
+        <td class="kv-value">{{ fecha_impresion_txt }} {{ hora_impresion_txt }}</td>
+      </tr>
+      <tr>
+        <td class="kv-label">Estado del día:</td>
+        <td class="kv-value">{{ cuadre.estado_dia }}</td>
+      </tr>
+      <tr>
+        <td class="kv-label">Documentos:</td>
+        <td class="kv-value">{{ cuadre.rango_facturas_txt }}</td>
+      </tr>
+      <tr>
+        <td class="kv-label">Nº transacciones:</td>
+        <td class="kv-value">{{ cuadre.num_transacciones }}</td>
+      </tr>
+      <tr>
+        <td class="kv-label bold">Base inicial:</td>
+        <td class="kv-value bold">{{ cuadre.base_inicial_fmt }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section-box">
+  <div class="cuadre-resumen-dia-line">
+    <span class="cuadre-resumen-titulo">Resumen del día</span>
+    <span class="cuadre-resumen-fecha">{{ cuadre.jornada_fiscal_txt }}</span>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<div class="row tax-title">Por forma de pago</div>
+
+{% if cuadre.formas_cuadre %}
+  <table class="items-table cols-3">
+  <thead>
+    <tr>
+      <th class="col-prod">Forma de pago</th>
+      <th class="col-cant">Cant.</th>
+      <th class="col-total">Total</th>
+    </tr>
+  </thead>
+  {% for f in cuadre.formas_cuadre %}
+  <tbody>
+    <tr class="cuadre-fp-main">
+      <td class="col-prod">{{ f.forma_pago_descripcion|truncatechars:28 }}</td>
+      <td class="col-cant">{{ f.cantidad_movimientos }}</td>
+      <td class="col-total">{{ f.total_forma_fmt }}</td>
+    </tr>
+    {% if f.facturacion and f.facturacion != 0 %}
+    <tr class="cuadre-fp-detail">
+      <td class="col-prod" colspan="2">Facturación</td>
+      <td class="col-total">{{ f.facturacion_fmt }}</td>
+    </tr>
+    {% endif %}
+    {% if f.notas_credito and f.notas_credito != 0 %}
+    <tr class="cuadre-fp-detail">
+      <td class="col-prod" colspan="2">Notas crédito</td>
+      <td class="col-total">-{{ f.notas_credito_fmt }}</td>
+    </tr>
+    {% endif %}
+    {% if f.recibos_ingreso and f.recibos_ingreso != 0 %}
+    <tr class="cuadre-fp-detail">
+      <td class="col-prod" colspan="2">Recibos ingresos</td>
+      <td class="col-total">{{ f.recibos_ingreso_fmt }}</td>
+    </tr>
+    {% endif %}
+    {% if f.recibos_egreso and f.recibos_egreso != 0 %}
+    <tr class="cuadre-fp-detail">
+      <td class="col-prod" colspan="2">Recibos egresos</td>
+      <td class="col-total">-{{ f.recibos_egreso_fmt }}</td>
+    </tr>
+    {% endif %}
+  </tbody>
+  {% endfor %}
+</table>
+{% else %}
+<div class="cuadre-empty">{% include "pdf_templates/snippets/mensaje_informe_sin_datos.html" %}</div>
+{% endif %}
+
+<div class="sep"></div>
+
+{% with tc=cuadre.totales_cuadre %}
+{% if tc.total_facturacion != 0 or tc.total_recibos_ingreso != 0 or tc.total_recibos_egreso != 0 or cuadre.base_inicial != 0 or tc.efectivo_facturacion != 0 or tc.efectivo_notas_credito != 0 or tc.efectivo_recibos_ingreso != 0 or tc.efectivo_recibos_egreso != 0 or tc.base_final != 0 or tc.total_cierre_neto != 0 %}
+<div class="total-box">
+  {% if tc.total_facturacion != 0 %}
+  <div class="total-box-row bold">
+    <span class="total-box-label">Total facturación</span>
+    <span class="total-box-value">{{ tc.total_facturacion_fmt }}</span>
+  </div>
+  {% endif %}
+  {% if cuadre_pdf_mostrar_recibo_ingreso and tc.total_recibos_ingreso != 0 %}
+  <div class="total-box-row">
+    <span class="total-box-label">Total recibos ingresos</span>
+    <span class="total-box-value">{{ tc.total_recibos_ingreso_fmt }}</span>
+  </div>
+  {% endif %}
+  {% if cuadre_pdf_mostrar_recibo_egreso and tc.total_recibos_egreso != 0 %}
+  <div class="total-box-row">
+    <span class="total-box-label">Total recibos egresos</span>
+    <span class="total-box-value">-{{ tc.total_recibos_egreso_fmt }}</span>
+  </div>
+  {% endif %}
+  {% if cuadre.base_inicial != 0 %}
+  <div class="total-box-row">
+    <span class="total-box-label">Base inicial (efectivo)</span>
+    <span class="total-box-value">{{ cuadre.base_inicial_fmt }}</span>
+  </div>
+  {% endif %}
+  {% if tc.efectivo_facturacion != 0 %}
+  <div class="total-box-row">
+    <span class="total-box-label">FV (efectivo)</span>
+    <span class="total-box-value">{{ tc.efectivo_facturacion_fmt }}</span>
+  </div>
+  {% endif %}
+  {% if tc.efectivo_notas_credito != 0 %}
+  <div class="total-box-row">
+    <span class="total-box-label">NC (efectivo)</span>
+    <span class="total-box-value">-{{ tc.efectivo_notas_credito_fmt }}</span>
+  </div>
+  {% endif %}
+  {% if tc.efectivo_recibos_ingreso != 0 %}
+  <div class="total-box-row">
+    <span class="total-box-label">Recibos ingresos (efectivo)</span>
+    <span class="total-box-value">{{ tc.efectivo_recibos_ingreso_fmt }}</span>
+  </div>
+  {% endif %}
+  {% if tc.efectivo_recibos_egreso != 0 %}
+  <div class="total-box-row">
+    <span class="total-box-label">Recibos egresos (efectivo)</span>
+    <span class="total-box-value">-{{ tc.efectivo_recibos_egreso_fmt }}</span>
+  </div>
+  {% endif %}
+  {% if tc.base_final != 0 %}
+  <div class="total-box-row total-pay">
+    <span class="total-box-label">Base final (efectivo)</span>
+    <span class="total-box-value">{{ tc.base_final_fmt }}</span>
+  </div>
+  {% endif %}
+  {% if tc.total_cierre_neto != 0 %}
+  <div class="total-box-row total-pay">
+    <span class="total-box-label">Total cierre neto</span>
+    <span class="total-box-value">{{ tc.total_cierre_neto_fmt }}</span>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+{% endwith %}
+
+{% with ti=cuadre.totales_informativos %}
+{% if ti.propina.total != 0 or ti.domicilio.total != 0 or ti.flete.total != 0 or ti.bolsas.total != 0 %}
+<div class="sep"></div>
+<div class="tax-title">Totales informativos</div>
+{% if ti.propina.total != 0 %}
+<div class="total-box-row">
+  <span class="total-box-label">Propina</span>
+  <span class="total-box-value">{{ ti.propina.total_fmt }}</span>
+</div>
+{% endif %}
+{% if ti.domicilio.total != 0 %}
+<div class="total-box-row">
+  <span class="total-box-label">Domicilio</span>
+  <span class="total-box-value">{{ ti.domicilio.total_fmt }}</span>
+</div>
+{% endif %}
+{% if ti.flete.total != 0 %}
+<div class="total-box-row">
+  <span class="total-box-label">Fletes</span>
+  <span class="total-box-value">{{ ti.flete.total_fmt }}</span>
+</div>
+{% endif %}
+{% if ti.bolsas.total != 0 %}
+<div class="total-box-row">
+  <span class="total-box-label">Bolsas{% if ti.bolsas.cantidad %} · {{ ti.bolsas.cantidad }} u.{% endif %}</span>
+  <span class="total-box-value">{{ ti.bolsas.total_fmt }}</span>
+</div>
+{% endif %}
+{% endif %}
+{% endwith %}
+
+<div class="footer-box">
+  <div>Software desarrollado por: OCEANICSA</div>
+  <div>Nit: 901.057.473</div>
+  <div>https://oceanicsa.com/</div>
+</div>
+{% endblock %}

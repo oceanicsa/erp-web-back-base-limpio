@@ -1,0 +1,17 @@
+---
+description: Quality checklist for nómina tenant API
+globs:
+  - "**/nomina/**"
+alwaysApply: false
+---
+
+# Nómina tenant API — checklist de tablas
+
+Follow `erp-docs/nomina-entregas/reglas-calidad-tablas-nomina.md` (tablas y, desde octubre 2026, liquidación, PILA y novedades). Lo marcado ahí como «no es regla» no se implementa.
+
+- `obtener_columnas_exportar` + `exportar`/`imprimir` via `exportar_desde_request`.
+- `pagination_class` must be the class (`CustomPageNumberPagination`), never a string.
+- Date validations (nacimiento ≤ today; expedición ≥ nacimiento).
+- Unified user-facing error messages (Spanish, accents).
+- `RequireModuloNominaPermission` + `PlanActivoPermission` on write actions (module 6); list/retrieve may stay open for explore.
+- Empresa schema: `migrate_empresa`, not `migrate` against admin default.

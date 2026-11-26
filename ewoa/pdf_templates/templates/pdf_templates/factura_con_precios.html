@@ -1,0 +1,288 @@
+{# prettier-ignore #}
+{# @formatter:off #}
+{% extends "pdf_templates/base.html" %}
+{% load number_format %}
+
+{% block title %}{{ titulo_documento_impresion|default:"Factura de Venta" }} - {{ numero_documento_impresion }}{% endblock %}
+
+{% block content %}
+
+{% block extra_css %}
+<style>
+  /* Carta/Letter por defecto */
+  @page { 
+    size: letter;
+    @bottom-right {
+      content: "Página " counter(page) " de " counter(pages);
+      font-size: 8.5pt;
+      color: #555;
+    }
+  }
+  /* Asegurar que la tabla de items fluya entre páginas sin dejar vacíos */
+  .items-table { page-break-inside: auto !important; }
+  .items-table tr { page-break-inside: avoid !important; page-break-after: auto !important; }
+  .items-table thead { display: table-header-group; }
+  .items-table tfoot { display: table-footer-group; }
+</style>
+{% endblock %}
+
+<!-- ========== HEADER COMPACTO ========== -->
+{% include "pdf_templates/snippets/factura_venta_carta_header.html" %}
+
+<!-- ========== DATOS EMISOR Y CLIENTE ========== -->
+<div style="display: flex; gap: 10px; margin-bottom: 5px;">
+    <!-- EMISOR -->
+    <div style="flex: 1; border: 1px solid #bdc3c7;">
+        <div class="cabecera-campo" style="background-color: #e8ecf0; color: #374151; padding: 3px 6px; font-weight: bold; font-size: 8.5pt;">
+            Datos Emisor
+        </div>
+        <div style="padding: 6px; font-size: 6.5pt; line-height: 1.6;">
+            <div>
+                <strong>Razón social/Nombre:</strong> {{ empresa.razon_social|default:"N/A" }}
+            </div>
+            <div>
+                <strong>{{ empresa|etiqueta_nit_empresa }}:</strong> {{ empresa.nit|default:"N/A"|formato_nit }}
+            </div>
+            <div>
+                <strong>Dirección:</strong> {{ empresa.direccion|default:"" }}
+            </div>
+            <div>
+                <strong>Teléfonos:</strong> {{ empresa.telefono|default:"" }}
+            </div>
+            <div>
+                <strong>Email:</strong> {{ empresa.email|default:"" }}
+            </div>
+            <div>
+                <strong>Responsabilidad:</strong> {{ empresa.responsabilidad|default:"" }}
+            </div>
+            <div>
+                <strong>Actividad Económica:</strong> {{ empresa.actividad_economica|default:"" }}
+            </div>
+        </div>
+    </div>
+
+    <!-- CLIENTE -->
+    <div style="flex: 1; border: 1px solid #bdc3c7;">
+        <div class="cabecera-campo" style="background-color: #e8ecf0; color: #374151; padding: 3px 4px; font-weight: bold; font-size: 8.5pt;">
+            Datos del Cliente
+        </div>
+        <div style="padding: 6px; font-size: 6.5pt; line-height: 1.6;">
+            <div>
+                <strong>Razón social/Nombre:</strong> {{ adquiriente.razon_social|default:"N/A" }}
+            </div>
+            <div>
+                <strong>NIT/CC:</strong> {{ adquiriente.identificacion|default:"N/A" }}
+            </div>
+            <div>
+                <strong>Dirección:</strong> {{ adquiriente.direccion|default:"" }}
+            </div>
+            <div>
+                <strong>Teléfonos:</strong> {{ adquiriente.telefono|default:"" }}
+            </div>
+            <div>
+                <strong>Email:</strong> {{ adquiriente.email|default:"" }}
+            </div>
+            <div>
+                <strong>Ciudad:</strong> {{ adquiriente.ciudad|default:"" }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== RESOLUCIÓN DIAN (SOLO ELECTRÓNICA) ========== -->
+{% if es_documento_electronico and mostrar_resolucion_dian and resolucion_dian_texto %}
+<div style="border: 1px solid #bdc3c7; margin-bottom: 5px;">
+    <div style="background-color: #e8ecf0; color: #374151; padding: 3px 6px; font-weight: bold; font-size: 8pt;">
+        Resolución Dian
+    </div>
+    <div style="padding: 4px 6px; font-size: 6.5pt; line-height: 1.4;">
+        {{ resolucion_dian_texto }}
+    </div>
+</div>
+{% elif es_documento_electronico and mostrar_resolucion_dian and resolucion %}
+<div style="border: 1px solid #bdc3c7; margin-bottom: 5px;">
+    <div style="background-color: #e8ecf0; color: #374151; padding: 3px 6px; font-weight: bold; font-size: 8pt;">
+        Resolución Dian
+    </div>
+    <div style="padding: 4px 6px; font-size: 6.5pt; line-height: 1.4;">
+        <strong>Nº Resolución:</strong> {{ resolucion.numero_resolucion }}
+        <strong>Prefijo:</strong> {{ resolucion.prefijo }}
+        <strong>Consecutivo:</strong> {{ resolucion.desde }} hasta {{ resolucion.hasta }}
+        <strong>Fecha:</strong> {{ resolucion.fecha_desde|date:"Y-m-d" }} hasta {{ resolucion.fecha_hasta|date:"Y-m-d" }}
+    </div>
+</div>
+{% endif %}
+
+<!-- ========== NOTA DEL USUARIO (SUPERIOR) ========== -->
+{% if nota_usuario_encabezado %}
+<div style="border: 1px solid #bdc3c7; margin-bottom: 5px; background-color: #f9f9f9; padding: 4px 6px; font-size: 6.5pt; line-height: 1.4;">
+    {{ nota_usuario_encabezado }}
+</div>
+{% endif %}
+
+<!-- ========== TABLA DE ITEMS (6 COLUMNAS SEGÚN ESTÁNDAR) ========== -->
+<table class="items-table" style="width: 100%; border-collapse: collapse; margin-bottom: 5px; font-size: 6.5pt;">
+    <thead>
+        <tr style="background-color: #e8ecf0; color: #374151; font-weight: bold;">
+            <th style="padding: 3px 2px; text-align: center; border: 1px solid #d1d5db; width: 6%;">Código</th>
+            <th style="padding: 3px 2px; text-align: center; border: 1px solid #d1d5db; width: 28%;">Descripción</th>
+            <th style="padding: 3px 2px; text-align: right; border: 1px solid #d1d5db; width: 7%;">Cantidad</th>
+            <th style="padding: 3px 2px; text-align: center; border: 1px solid #d1d5db; width: 9%;">Unidad</th>
+            <th style="padding: 3px 2px; text-align: right; border: 1px solid #d1d5db; width: 15%;">{{ etiqueta_valor_unitario_html|default:etiqueta_valor_unitario|default:"Valor Unitario"|safe }}</th>
+            <th style="padding: 3px 2px; text-align: right; border: 1px solid #d1d5db; width: 12%;">Descuento</th>
+            <th style="padding: 3px 2px; text-align: right; border: 1px solid #d1d5db; width: 13%;">% IVA</th>
+            <th style="padding: 3px 2px; text-align: right; border: 1px solid #d1d5db; width: 15%;">Valor Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td style="padding: 2px 4px; text-align: center; border: 1px solid #bdc3c7;">{{ item.producto.codigo|default:"-" }}</td>
+            <td style="padding: 2px 4px; text-align: left; border: 1px solid #bdc3c7;">{{ item.producto.descripcion|default:"-" }}</td>
+            <td style="padding: 2px 4px; text-align: right; border: 1px solid #bdc3c7;">{{ item.cantidad_fmt|default:"0" }}</td>
+            <td style="padding: 2px 4px; text-align: center; border: 1px solid #bdc3c7; white-space: normal; overflow-wrap: anywhere; word-break: normal;">{% if item.unidad_medida_dian_descripcion %}{{ item.unidad_medida_dian_descripcion }}{% elif item.unidad_medida_dian_codigo %}{{ item.unidad_medida_dian_codigo }}{% else %}—{% endif %}</td>
+            <td style="padding: 2px 4px; text-align: right; border: 1px solid #bdc3c7;">${{ item.precio_unitario_fmt }}</td>
+            <td style="padding: 2px 4px; text-align: right; border: 1px solid #bdc3c7;">{% if item.descuento_fmt %}${{ item.descuento_fmt }}{% else %}-{% endif %}</td>
+            <td style="padding: 2px 4px; text-align: center; border: 1px solid #bdc3c7;">{% if item.impuesto_iva_porcentaje and item.impuesto_iva_porcentaje > 0 %}{{ item.impuesto_iva_porcentaje|floatformat:2 }}%{% elif item.impuesto_inc_porcentaje and item.impuesto_inc_porcentaje > 0 %}{{ item.impuesto_inc_porcentaje|floatformat:2 }}%{% else %}0%{% endif %}</td>
+            <td style="padding: 2px 4px; text-align: right; border: 1px solid #bdc3c7; font-weight: bold;">${{ item.tot_gran_total_fmt }}</td>
+        </tr>
+        {% endfor %}
+        <tr class="fila-total-items-pdf" style="background-color: #e8ecf0; color: #374151; font-weight: bold; page-break-inside: avoid;">
+            <td colspan="4" style="padding: 4px 6px; text-align: left; border: 1px solid #d1d5db;"><strong>Líneas: {{ total_lineas_items }} — Cantidad total: {{ total_cantidad_items_fmt }}</strong></td>
+            <td colspan="3" style="padding: 4px 6px; text-align: right; border: 1px solid #d1d5db;"></td>
+            <td style="padding: 4px 6px; text-align: right; border: 1px solid #d1d5db;"><strong>${{ total_valor_items_fmt }}</strong></td>
+        </tr>
+    </tbody>
+</table>
+
+<!-- ========== IMPUESTOS, RETENCIONES Y TOTALES ========== -->
+<div style="display: flex; gap: 8px; margin-bottom: 5px;">
+    <!-- IZQUIERDA: IMPUESTOS Y RETENCIONES -->
+    <div style="flex: 1; border: 1px solid #bdc3c7; padding: 0;">
+        {% if impuestos %}
+        <div style="margin-bottom: 12px; border-bottom: 1px solid #bdc3c7;">
+            <div
+                style="background-color: #e8ecf0; color: #374151; padding: 3px 6px; font-weight: bold; font-size: 8.5pt;">
+                Impuestos
+            </div>
+            <div style="padding: 6px;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 6.5pt;">
+                <thead style="background-color: #f1f5f9; color: #374151;">
+                    <tr>
+                        <th style="padding: 3px; text-align: left; border: 1px solid #7f8c8d;">Tipo de Impuestos</th>
+                        <th style="padding: 3px; text-align: right; border: 1px solid #7f8c8d;">Monto Base</th>
+                        <th style="padding: 3px; text-align: right; border: 1px solid #7f8c8d;">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for impuesto in impuestos %}
+                    <tr>
+                        <td style="padding: 3px; border: 1px solid #bdc3c7;">{{ impuesto.nombre }}: {{ impuesto.porcentaje_fmt }}%</td>
+                        <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">${{ impuesto.base_fmt }}</td>
+                        <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">${{ impuesto.total_fmt }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+        </div>
+        {% endif %}
+        {% include "pdf_templates/snippets/retenciones_bloque.html" %}
+    </div>
+
+    <!-- DERECHA: TOTALES -->
+    <div style="flex: 1; border: 1px solid #bdc3c7;">
+        <div style="background-color: #e8ecf0; color: #374151; padding: 3px 6px; font-weight: bold; font-size: 8.5pt;">
+            Totales
+        </div>
+        <div style="padding: 6px; font-size: 7.5pt;">
+            {% include "pdf_templates/snippets/totales_documento_filas.html" %}
+            <div
+                style="margin-top: 8px; padding-top: 8px; border-top: 1px solid #bdc3c7; font-size: 8.5pt; font-style: italic; color: #555;">
+                <strong>TOTAL en letras:</strong> {{ total_letras|default:"CERO PESOS" }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== OBSERVACIÓN ========== -->
+{% if documento.observaciones or domicilio_tirilla.activo and domicilio_tirilla.tiene_datos %}
+<div style="margin-bottom: 5px;">
+    <div
+        style="background-color: #e8ecf0; color: #374151; padding: 3px 6px; font-weight: bold; font-size: 8.5pt; margin-bottom: 4px;">
+        Observación
+    </div>
+    {% if documento.observaciones %}
+    <div style="border: 1px solid #bdc3c7; padding: 6px; font-size: 6.5pt; background-color: #f9f9f9; margin-bottom: 4px;">
+        {{ documento.observaciones|observaciones_impresion }}
+    </div>
+    {% endif %}
+    {% if domicilio_tirilla and domicilio_tirilla.activo and domicilio_tirilla.tiene_datos %}
+    <div style="border: 1px solid #bdc3c7; padding: 6px; font-size: 6.5pt; background-color: #f9f9f9;">
+        <strong>Domicilio</strong><br>
+        {% if domicilio_tirilla.nombre %}Nombre: {{ domicilio_tirilla.nombre }}<br>{% endif %}
+        {% if domicilio_tirilla.telefono %}Tel: {{ domicilio_tirilla.telefono }}<br>{% endif %}
+        {% if domicilio_tirilla.direccion %}Dirección: {{ domicilio_tirilla.direccion }}<br>{% endif %}
+        {% if domicilio_tirilla.domiciliario %}Domiciliario: {{ domicilio_tirilla.domiciliario }}<br>{% endif %}
+        {% if domicilio_tirilla.observacion %}Obs: {{ domicilio_tirilla.observacion }}{% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+
+<!-- ========== MEDIOS DE PAGO ========== -->
+<div style="margin-bottom: 5px;">
+    <div
+        style="background-color: #e8ecf0; color: #374151; padding: 3px 6px; font-weight: bold; font-size: 8.5pt; margin-bottom: 4px;">
+        Forma y medio de pago
+    </div>
+    <table style="width: 100%; border-collapse: collapse; font-size: 6.5pt;">
+        <thead style="background-color: #f1f5f9; color: #374151;">
+            <tr>
+                <th style="padding: 3px; text-align: left; border: 1px solid #7f8c8d; width: 35%;">Forma de pago</th>
+                <th style="padding: 3px; text-align: left; border: 1px solid #7f8c8d; width: 35%;">Medio de pago</th>
+                <th style="padding: 3px; text-align: center; border: 1px solid #7f8c8d; width: 30%;">Fecha Vencimiento</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if medios_pago %}
+            {% for medio in medios_pago %}
+            <tr>
+                <td style="padding: 3px; border: 1px solid #bdc3c7;">{{ medio.forma_pago|default:forma_de_pago_texto|default:"-" }}</td>
+                <td style="padding: 3px; border: 1px solid #bdc3c7;">{{ medio.medio_pago_impresion|default:medio.medio_pago_dian|default:medio.etiqueta_resumen|default:"-" }}</td>
+                <td style="padding: 3px; text-align: center; border: 1px solid #bdc3c7;">{{ medio.fecha_vencimiento|date:"Y-m-d"|default:"-" }}</td>
+            </tr>
+            {% endfor %}
+            {% else %}
+            <tr>
+                <td style="padding: 3px; border: 1px solid #bdc3c7;">-</td>
+                <td style="padding: 3px; border: 1px solid #bdc3c7;">-</td>
+                <td style="padding: 3px; text-align: center; border: 1px solid #bdc3c7;">{{ documento.fecha|date:"Y-m-d"|default:"-" }}</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+<!-- ========== NOTA DEL USUARIO (INFERIOR) ========== -->
+{% if nota_usuario_pie %}
+<div style="border: 1px solid #bdc3c7; margin-bottom: 5px; background-color: #f9f9f9; padding: 4px 6px; font-size: 6.5pt; line-height: 1.4;">
+    {{ nota_usuario_pie }}
+</div>
+{% endif %}
+
+<!-- ========== PIE DE PÁGINA (SOLO ELECTRÓNICA) ========== -->
+{% if es_documento_electronico %}
+<div style="margin-bottom: 5px;">
+    <div
+        style="border: 1px solid #bdc3c7; padding: 6px; font-size: 7pt; line-height: 1.6; background-color: #f9f9f9; word-wrap: break-word; text-align: center;">
+        <div style="margin-bottom: 4px;"><strong>{{ pie_representacion_impresa|default:"Representación Gráfica de Factura Electrónica de Venta" }}</strong></div>
+        <div style="margin-bottom: 2px; font-size: 6.5pt; color: #475569;">Documento generado por Software Empresarial Oceanic S.A.S. www.oceanicsa.com Nit. 901.057.473</div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Numeración de página se inserta vía @page bottom-right -->
+
+{% endblock %}
+

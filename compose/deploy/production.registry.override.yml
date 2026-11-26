@@ -1,0 +1,14 @@
+# Override para producción: Django solo desde registry (sin build en el servidor).
+#
+# Variables:
+#   DJANGO_REGISTRY_IMAGE  (obligatoria; ej. registry.digitalocean.com/aicont-oceanic/erp-web-back)
+#   DEPLOY_IMAGE_TAG       (obligatoria en despliegue)
+#
+# Uso:
+#   docker compose -f production.yml -f compose/deploy/production.registry.override.yml pull django
+#   docker compose -f production.yml -f compose/deploy/production.registry.override.yml up -d
+
+services:
+  django:
+    build: !reset null
+    image: ${DJANGO_REGISTRY_IMAGE:?}:${DEPLOY_IMAGE_TAG:?}

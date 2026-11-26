@@ -1,0 +1,24 @@
+{# Lista plana de cuentas (preorden), una sola cabecera — Balance general / Estado de resultados #}
+{% load number_format %}
+<table class="is-table">
+    <thead>
+        <tr>
+            <th style="width:14%;">Cuenta</th>
+            <th style="width:56%;">Nombre cuenta</th>
+            <th style="width:30%;">Saldo final</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for fila in filas_planas %}
+        <tr class="{% if fila.es_tercero %}is-tercero{% elif fila.es_mayor %}is-mayor{% endif %}">
+            <td class="is-cuenta">
+                {% if fila.es_tercero and fila.nit %}{{ fila.nit }}{% elif not fila.es_tercero %}{{ fila.cuenta }}{% endif %}
+            </td>
+            <td class="is-nombre" style="padding-left: {{ fila.indent|add:1 }}mm;">
+                {% if fila.es_tercero %}{{ fila.nit_descripcion }}{% else %}{{ fila.nombre_cuenta }}{% endif %}
+            </td>
+            <td class="is-num">{{ fila.saldo_final|formato_colombiano:2 }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

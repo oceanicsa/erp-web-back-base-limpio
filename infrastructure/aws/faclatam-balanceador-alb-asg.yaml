@@ -1,0 +1,343 @@
+# CloudFormation: ALB + Auto Scaling Group (EC2) para Faclatam
+# Arranque de contenedores: script en /usr/local/bin + systemd que corre 2 min despues de CADA boot.
+# Asi el 8080 responde siempre sin depender del timing del UserData.
+# Ver docs/PASOS-PARA-CREAR-BALANCEADOR-CARGA-FACLATAM.md
+
+AWSTemplateFormatVersion: "2010-09-09"
+Description: "ALB + ASG EC2 para Faclatam (Docker co-apidian2025). Script + systemd arrancan contenedores 2 min despues de cada boot."
+
+Parameters:
+  AMIId:
+    Type: AWS::EC2::Image::Id
+    Description: AMI con Docker y proyecto co-apidian2025 (creada desde EC2 Faclatam)
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+    Description: VPC donde desplegar ALB y EC2
+  SubnetIds:
+    Type: CommaDelimitedList
+    Description: Subredes para el ALB y las EC2 (ej. subnet-aaa,subnet-bbb)
+  SecurityGroupIds:
+    Type: CommaDelimitedList
+    Description: Security group(s) de las instancias (debe permitir entrada TCP 8080 para el ALB)
+  AlbSecurityGroupId:
+    Type: AWS::EC2::SecurityGroup::Id
+    Description: Security group del ALB (entrada HTTP 80)
+  SQSQueueUrl:
+    Type: String
+    Description: URL de la cola faclatam-request-queue
+  SQSQueueName:
+    Type: String
+    Description: Nombre de la cola (ej. faclatam-request-queue)
+  Environment:
+    Type: String
+    Default: production
+    Description: Nombre del entorno
+  InstanceType:
+    Type: String
+    Default: t3.small
+    Description: Tipo de instancia EC2
+  MinSize:
+    Type: Number
+    Default: 1
+    Description: Minimo de instancias en el ASG
+  MaxSize:
+    Type: Number
+    Default: 5
+    Description: Maximo de instancias en el ASG
+  HealthCheckTimeoutSeconds:
+    Type: Number
+    Default: 10
+    Description: Timeout del health check del Target Group (2-120 s)
+  HealthCheckPath:
+    Type: String
+    Default: /api/ubl2.1/listing
+    Description: Path para el health check HTTP (debe devolver 2xx)
+  FaclatamProjectPath:
+    Type: String
+    Default: /home/ubuntu/co-apidian2025
+    Description: Ruta en la EC2 del proyecto co-apidian2025 (docker-compose.yml)
+  ScaleOutQueueDepth:
+    Type: Number
+    Default: 50
+    Description: Mensajes en cola por encima de este valor disparan scale out
+  ScaleInQueueDepth:
+    Type: Number
+    Default: 10
+    Description: Mensajes en cola por debajo de este valor disparan scale in
+  KeyName:
+    Type: String
+    Default: ""
+    Description: "(Opcional) Nombre del par de claves EC2 para SSH. Si vacio, no se asigna clave."
+
+Conditions:
+  HasKeyName: !Not [!Equals [!Ref KeyName, ""]]
+
+Resources:
+  ALB:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      Type: application
+      Scheme: internet-facing
+      Subnets: !Ref SubnetIds
+      SecurityGroups:
+        - !Ref AlbSecurityGroupId
+
+  TargetGroup:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      Port: 8080
+      Protocol: HTTP
+      VpcId: !Ref VpcId
+      HealthCheckEnabled: true
+      HealthCheckPath: !Ref HealthCheckPath
+      HealthCheckProtocol: HTTP
+      Matcher:
+        HttpCode: 200-399
+      HealthCheckIntervalSeconds: 30
+      HealthCheckTimeoutSeconds: !Ref HealthCheckTimeoutSeconds
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 3
+      TargetGroupAttributes:
+        - Key: deregistration_delay.timeout_seconds
+          Value: "30"
+        - Key: stickiness.enabled
+          Value: "false"
+
+  Listener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: !Ref ALB
+      Port: 80
+      Protocol: HTTP
+      DefaultActions:
+        - Type: forward
+          TargetGroupArn: !Ref TargetGroup
+
+  # UserData solo instala script + systemd. El contenedor lo levanta systemd 2 min despues de cada boot.
+  LaunchTemplate:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateData:
+        ImageId: !Ref AMIId
+        InstanceType: !Ref InstanceType
+        KeyName: !If [HasKeyName, !Ref KeyName, !Ref "AWS::NoValue"]
+        SecurityGroupIds: !Ref SecurityGroupIds
+        TagSpecifications:
+          - ResourceType: instance
+            Tags:
+              - Key: Name
+                Value: !Sub "faclatam-balanceador-${Environment}"
+        UserData:
+          Fn::Base64: !Sub |
+            #!/bin/bash
+            set -e
+            P="${FaclatamProjectPath}"
+            {
+              echo '#!/bin/bash'
+              echo "PROJECT_PATH=\"$P\""
+              echo 'systemctl start docker 2>/dev/null || true'
+              echo 'for i in $(seq 1 24); do docker info >/dev/null 2>&1 && break; sleep 6; done'
+              echo 'docker network create apinet 2>/dev/null || true'
+              echo 'if [ -n "$PROJECT_PATH" ] && [ -d "$PROJECT_PATH" ] && [ -f "$PROJECT_PATH/docker-compose.yml" ]; then'
+              echo '  for attempt in 1 2 3 4 5 6 7 8; do'
+              echo '    (cd "$PROJECT_PATH" && /usr/bin/docker compose up -d) && break'
+              echo '    sleep 25'
+              echo '  done'
+              echo 'fi'
+            } > /usr/local/bin/faclatam-start.sh
+            chmod +x /usr/local/bin/faclatam-start.sh
+            {
+              echo '[Unit]'
+              echo 'Description=Faclatam co-apidian2025 containers (ALB targets)'
+              echo 'After=docker.service network-online.target'
+              echo 'Requires=docker.service'
+              echo '[Service]'
+              echo 'Type=oneshot'
+              echo 'RemainAfterExit=yes'
+              echo 'ExecStartPre=/bin/sleep 90'
+              echo 'ExecStart=/usr/local/bin/faclatam-start.sh'
+              echo 'TimeoutStartSec=600'
+              echo '[Install]'
+              echo 'WantedBy=multi-user.target'
+            } > /etc/systemd/system/faclatam-docker.service
+            systemctl daemon-reload
+            systemctl enable faclatam-docker.service
+            (sleep 90; /usr/local/bin/faclatam-start.sh) &
+
+  ASG:
+    Type: AWS::AutoScaling::AutoScalingGroup
+    Properties:
+      LaunchTemplate:
+        LaunchTemplateId: !Ref LaunchTemplate
+        Version: !GetAtt LaunchTemplate.LatestVersionNumber
+      MinSize: !Sub "${MinSize}"
+      MaxSize: !Sub "${MaxSize}"
+      DesiredCapacity: !Sub "${MinSize}"
+      VPCZoneIdentifier: !Ref SubnetIds
+      TargetGroupARNs:
+        - !Ref TargetGroup
+      HealthCheckType: ELB
+      HealthCheckGracePeriod: 900
+
+  LambdaExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+
+  LambdaExecutionPolicy:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: faclatam-metrics
+      Roles:
+        - !Ref LambdaExecutionRole
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action:
+              - logs:CreateLogGroup
+              - logs:CreateLogStream
+              - logs:PutLogEvents
+            Resource: "*"
+          - Effect: Allow
+            Action:
+              - sqs:GetQueueAttributes
+            Resource: "*"
+          - Effect: Allow
+            Action:
+              - cloudwatch:PutMetricData
+            Resource: "*"
+
+  MetricsLambda:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: python3.11
+      Handler: index.handler
+      Role: !GetAtt LambdaExecutionRole.Arn
+      Timeout: 30
+      Environment:
+        Variables:
+          SQS_QUEUE_URL: !Ref SQSQueueUrl
+          SQS_QUEUE_NAME: !Ref SQSQueueName
+      Code:
+        ZipFile: |
+          import os
+          import boto3
+          def handler(event, context):
+              sqs = boto3.client('sqs')
+              cw = boto3.client('cloudwatch')
+              queue_url = os.environ['SQS_QUEUE_URL']
+              queue_name = os.environ.get('SQS_QUEUE_NAME', 'faclatam-request-queue')
+              attrs = sqs.get_queue_attributes(
+                  QueueUrl=queue_url,
+                  AttributeNames=['ApproximateNumberOfMessagesVisible']
+              )
+              n = int(attrs['Attributes']['ApproximateNumberOfMessagesVisible'])
+              cw.put_metric_data(
+                  Namespace='Faclatam',
+                  MetricData=[{
+                      'MetricName': 'QueueDepth',
+                      'Value': n,
+                      'Unit': 'Count',
+                      'Dimensions': [{'Name': 'QueueName', 'Value': queue_name}]
+                  }]
+              )
+              return {'statusCode': 200, 'body': str(n)}
+
+  MetricsScheduleRule:
+    Type: AWS::Events::Rule
+    Properties:
+      ScheduleExpression: rate(5 minutes)
+      State: ENABLED
+      Targets:
+        - Id: MetricsLambda
+          Arn: !GetAtt MetricsLambda.Arn
+
+  LambdaPermissionForEvents:
+    Type: AWS::Lambda::Permission
+    DependsOn: MetricsScheduleRule
+    Properties:
+      FunctionName: !Ref MetricsLambda
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt MetricsScheduleRule.Arn
+
+  ScalingPolicyScaleOut:
+    Type: AWS::AutoScaling::ScalingPolicy
+    Properties:
+      AutoScalingGroupName: !Ref ASG
+      PolicyType: StepScaling
+      AdjustmentType: ChangeInCapacity
+      MetricAggregationType: Average
+      StepAdjustments:
+        - MetricIntervalLowerBound: 0
+          ScalingAdjustment: 1
+
+  AlarmScaleOut:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Scale out cuando la cola SQS supera umbral
+      MetricName: ApproximateNumberOfMessagesVisible
+      Namespace: AWS/SQS
+      Statistic: Average
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: !Ref ScaleOutQueueDepth
+      ComparisonOperator: GreaterThanThreshold
+      Dimensions:
+        - Name: QueueName
+          Value: !Ref SQSQueueName
+      AlarmActions:
+        - !Ref ScalingPolicyScaleOut
+
+  ScalingPolicyScaleIn:
+    Type: AWS::AutoScaling::ScalingPolicy
+    Properties:
+      AutoScalingGroupName: !Ref ASG
+      PolicyType: StepScaling
+      AdjustmentType: ChangeInCapacity
+      MetricAggregationType: Average
+      StepAdjustments:
+        - MetricIntervalUpperBound: 0
+          ScalingAdjustment: -1
+
+  AlarmScaleIn:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Scale in cuando la cola SQS baja del umbral
+      MetricName: ApproximateNumberOfMessagesVisible
+      Namespace: AWS/SQS
+      Statistic: Average
+      Period: 120
+      EvaluationPeriods: 3
+      Threshold: !Ref ScaleInQueueDepth
+      ComparisonOperator: LessThanThreshold
+      Dimensions:
+        - Name: QueueName
+          Value: !Ref SQSQueueName
+      AlarmActions:
+        - !Ref ScalingPolicyScaleIn
+      TreatMissingData: notBreaching
+
+Outputs:
+  AlbDnsName:
+    Description: DNS name del Application Load Balancer
+    Value: !GetAtt ALB.DNSName
+    Export:
+      Name: !Sub "${AWS::StackName}-AlbDnsName"
+  AlbUrl:
+    Description: URL base para FACLATAM_API_URL en el ERP
+    Value: !Sub ["http://${DnsName}", { DnsName: !GetAtt ALB.DNSName }]
+    Export:
+      Name: !Sub "${AWS::StackName}-AlbUrl"
+  TargetGroupArn:
+    Description: ARN del Target Group
+    Value: !Ref TargetGroup
+    Export:
+      Name: !Sub "${AWS::StackName}-TargetGroupArn"

@@ -1,0 +1,24 @@
+# Override para desplegar Django con imagen preconstruida (DigitalOcean Container Registry).
+#
+# Requisitos en el servidor (DEPLOY_PATH):
+#   - Archivo .env (o variables de entorno) con:
+#       DJANGO_REGISTRY_IMAGE=registry.digitalocean.com/aicont-oceanic/erp-web-back
+#     Sin tag al final; el tag lo inyecta el pipeline como DEPLOY_IMAGE_TAG (p. ej. BuildId).
+#   - Docker Compose v2.23+ (soporte de merge con !reset). Si tu versión es anterior,
+#     mantén un compose dedicado sin sección `build` para `django` y sin montaje `.:/app`.
+#
+# Uso típico:
+#   docker compose -f testing.yml -f compose/deploy/testing.registry.override.yml pull django
+#   docker compose -f testing.yml -f compose/deploy/testing.registry.override.yml up -d
+#
+# Variables esperadas:
+#   DJANGO_REGISTRY_IMAGE  (obligatoria)
+#   DEPLOY_IMAGE_TAG       (obligatoria en despliegue; la pasa Azure por SSH)
+
+services:
+  django:
+    build: !reset null
+    image: ${DJANGO_REGISTRY_IMAGE:?}:${DEPLOY_IMAGE_TAG:?}
+    volumes:
+      - pgbouncer_userlist:/app/pgbouncer_userlist
+      - /var/run/docker.sock:/var/run/docker.sock

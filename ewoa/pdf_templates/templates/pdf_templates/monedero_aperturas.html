@@ -1,0 +1,45 @@
+{% extends "pdf_templates/base_informe.html" %}
+
+{% block title %}Aperturas del monedero{% endblock %}
+{% block titulo_informe %}Aperturas del monedero{% endblock %}
+
+{% block extra_css %}
+<style>
+    @page { size: letter; margin: 10mm 8mm 12mm 8mm; }
+    .monedero-table { width: 100%; border-collapse: collapse; font-size: 8pt; border: 1px solid #d1d5db; }
+    .monedero-table th, .monedero-table td { padding: 4px 6px; border-bottom: 1px solid #d1d5db; text-align: left; }
+    .monedero-table th { background: #1e3a5f; color: #fff; font-weight: 700; }
+</style>
+{% endblock %}
+
+{% block content %}
+<table class="monedero-table">
+    <thead>
+        <tr>
+            <th>Fecha y hora</th>
+            <th>Usuario</th>
+            <th>Bodega</th>
+            <th>Origen</th>
+            <th>Resultado</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for fila in filas %}
+        <tr>
+            <td>{{ fila.created_at|default:"—" }}</td>
+            <td>{{ fila.usuario_nombre|default:"—" }}</td>
+            <td>{{ fila.bodega_descripcion|default:"—" }}</td>
+            <td>{{ fila.origen_display|default:"—" }}</td>
+            <td>{% if fila.enviado %}Enviado{% else %}No enviado{% endif %}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No hay registros para los filtros seleccionados.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p style="margin-top: 8px; font-size: 9pt; font-weight: 700; color: #1e3a5f; text-align: center;">
+    Total registros: {{ filas|length }}
+</p>
+{% endblock %}

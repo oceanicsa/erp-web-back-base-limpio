@@ -1,0 +1,160 @@
+{# prettier-ignore #}
+{# @formatter:off #}
+{% extends "pdf_templates/base_informe.html" %}
+{% load number_format %}
+
+{% block title %}Cartera por edades{% endblock %}
+
+{% block header_informe %}
+<div style="margin-bottom: 0; padding-bottom: 10px; border-bottom: 1px solid #d1d5db;">
+    <table style="width: 100%; border-collapse: collapse;">
+        <tr>
+            <td style="width: 16%; vertical-align: middle;">
+                {% include "pdf_templates/snippets/logo_empresa_slot.html" with logo_h=62 logo_w=62 logo_radius=True %}
+            </td>
+            <td style="width: 68%; text-align: center; vertical-align: middle; padding: 0 10px;">
+                <div style="display: inline-block; background: #e8ecf0; color: #1e3a5f; border: 1px solid #d1d5db; padding: 8px 24px; border-radius: 6px; font-size: 10.5pt; font-weight: 700;">
+                    Cartera por edades
+                </div>
+                <div style="font-size: 8pt; color: #1e3a5f; margin-top: 6px; font-weight: 600;">
+                    Fecha de corte: {{ filtros.fecha_corte }}
+                </div>
+            </td>
+            <td style="width: 16%; text-align: right; vertical-align: middle;">
+                <div style="font-size: 8.8pt; font-weight: 700; color: #1e3a5f;">{{ empresa.razon_social }}</div>
+                <div style="font-size: 7.3pt; color: #64748b;">{{ empresa|etiqueta_nit_empresa }}: {{ empresa.nit|default:"N/A"|formato_nit }}</div>
+</td>
+        </tr>
+    </table>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    @page { size: letter; margin: 10mm 9mm 12mm 9mm; }
+    .ce-table thead { display: table-header-group; }
+    .ce-table tr { page-break-inside: avoid; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="border-radius: 6px; overflow: hidden; margin: 10px 0 8px 0; font-size: 7pt; border: 1px solid #e2e8f0;">
+    <table style="width: 100%; border-collapse: collapse; background: #fff;">
+        <tr>
+            <td style="padding: 5px 10px; width: 28%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Presentación</td>
+            <td style="padding: 5px 10px; color: #334155; border-bottom: 1px solid #e2e8f0;">{{ filtros.presentacion }}</td>
+            <td style="padding: 5px 10px; width: 22%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Plazos</td>
+            <td style="padding: 5px 10px; color: #334155; border-bottom: 1px solid #e2e8f0;">{{ filtros.plazos }}</td>
+        </tr>
+        <tr>
+            <td style="padding: 5px 10px; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Cliente</td>
+            <td style="padding: 5px 10px; color: #334155; border-bottom: 1px solid #e2e8f0;">{{ filtros.tercero|default:"Todos" }}</td>
+            <td style="padding: 5px 10px; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Bodega</td>
+            <td style="padding: 5px 10px; color: #334155; border-bottom: 1px solid #e2e8f0;">{{ filtros.bodega|default:"Todas" }}</td>
+        </tr>
+        <tr>
+            <td style="padding: 5px 10px; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Tipo de tercero</td>
+            <td style="padding: 5px 10px; color: #334155; border-bottom: 1px solid #e2e8f0;">{{ filtros.tipo_tercero|default:"Todos" }}</td>
+            <td style="padding: 5px 10px; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Días vencidos</td>
+            <td style="padding: 5px 10px; color: #334155; border-bottom: 1px solid #e2e8f0;">{{ filtros.dias_vencidos|default:"No aplica" }}</td>
+        </tr>
+        <tr>
+            <td style="padding: 5px 10px; font-weight: 600; color: #1e3a5f; background: #f1f5f9;">Vendedores</td>
+            <td style="padding: 5px 10px; color: #334155;">{{ filtros.vendedores|default:"Todos" }}</td>
+            <td style="padding: 5px 10px; font-weight: 600; color: #1e3a5f; background: #f1f5f9;">Saldo mayor o igual a</td>
+            <td style="padding: 5px 10px; color: #334155;">{% if filtros.saldo_mayor_a %}{{ filtros.saldo_mayor_a|formato_colombiano:2 }}{% else %}No aplica{% endif %}</td>
+        </tr>
+    </table>
+</div>
+
+{% if sin_datos %}
+<div style="padding: 16px; text-align: center; color: #64748b; font-size: 8pt; border: 1px dashed #cbd5e1; border-radius: 6px;">
+    {% include "pdf_templates/snippets/mensaje_informe_sin_datos.html" %}
+</div>
+{% else %}
+    {% include "pdf_templates/snippets/resumen_cartera_edades_total_general.html" %}
+
+    {% for ter in terceros %}
+    <div style="margin-top: 16px; border: 1px solid #dbeafe; border-radius: 6px; overflow: hidden;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 7pt;">
+            <tr>
+                <td style="padding: 5px 8px; width: 10%; font-weight: 600; color: #1e3a5f; background: #f8fafc;">Nit</td>
+                <td style="padding: 5px 8px; width: 24%; background: #fff;">{{ ter.nit }}</td>
+                <td style="padding: 5px 8px; width: 10%; font-weight: 600; color: #1e3a5f; background: #f8fafc;">Teléfono</td>
+                <td style="padding: 5px 8px; width: 18%; background: #fff;">{{ ter.telefono|default:"" }}</td>
+                <td style="padding: 5px 8px; width: 10%; font-weight: 600; color: #1e3a5f; background: #f8fafc;">Ciudad</td>
+                <td style="padding: 5px 8px; width: 28%; background: #fff;">{{ ter.ciudad|default:"" }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 5px 8px; font-weight: 600; color: #1e3a5f; background: #f8fafc;">Cliente</td>
+                <td style="padding: 5px 8px; background: #fff;" colspan="3">{{ ter.descripcion }}</td>
+                <td style="padding: 5px 8px; font-weight: 600; color: #1e3a5f; background: #f8fafc;">Tipo</td>
+                <td style="padding: 5px 8px; background: #fff;">{{ ter.tipo_tercero|default:"" }}</td>
+            </tr>
+        </table>
+
+        <table class="ce-table" style="width: 100%; border-collapse: collapse; font-size: 6.8pt;">
+            <thead>
+                <tr style="background: #e8ecf0; color: #374151;">
+                    <th style="padding: 6px 3px; text-align: left;">Prefijo</th>
+                    <th style="padding: 6px 3px; text-align: right;">Número</th>
+                    <th style="padding: 6px 3px; text-align: center;">Fecha</th>
+                    <th style="padding: 6px 3px; text-align: center;">Vence</th>
+                    <th style="padding: 6px 3px; text-align: right;">Valor</th>
+                    <th style="padding: 6px 3px; text-align: right;">Saldo</th>
+                    <th style="padding: 6px 3px; text-align: center;">Edad</th>
+                    <th style="padding: 6px 3px; text-align: right;">Vencido</th>
+                    <th style="padding: 6px 3px; text-align: right;">A vencer</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in ter.facturas %}
+                <tr style="border-bottom: 1px solid #e2e8f0; background: {% cycle '#fff' '#f8fafc' %};">
+                    <td style="padding: 5px 3px;">{{ row.prefijo }}</td>
+                    <td style="padding: 5px 3px; text-align: right;">{{ row.numero }}</td>
+                    <td style="padding: 5px 3px; text-align: center;">{{ row.fecha|date:"d/m/Y" }}</td>
+                    <td style="padding: 5px 3px; text-align: center;">{{ row.fecha_vencimiento|date:"d/m/Y" }}</td>
+                    <td style="padding: 5px 3px; text-align: right;">{{ row.valor|formato_colombiano:2 }}</td>
+                    <td style="padding: 5px 3px; text-align: right;">{{ row.saldo|formato_colombiano:2 }}</td>
+                    <td style="padding: 5px 3px; text-align: center;">{{ row.plazo }}</td>
+                    <td style="padding: 5px 3px; text-align: right;">{{ row.valor_vencido|formato_colombiano:2 }}</td>
+                    <td style="padding: 5px 3px; text-align: right;">{{ row.a_vencer|formato_colombiano:2 }}</td>
+                </tr>
+                {% endfor %}
+                <tr class="ce-total-tercero" style="background: #e2e8f0; color: #1e3a5f; font-weight: 700; page-break-inside: avoid;">
+                    <td colspan="4" style="padding: 6px 4px; text-align: right;">Total tercero</td>
+                    <td style="padding: 6px 4px; text-align: right;">{{ ter.total_valor|formato_colombiano:2 }}</td>
+                    <td style="padding: 6px 4px; text-align: right;">{{ ter.total_saldo|formato_colombiano:2 }}</td>
+                    <td style="padding: 6px 4px;"></td>
+                    <td style="padding: 6px 4px; text-align: right;">{{ ter.total_vencido|formato_colombiano:2 }}</td>
+                    <td style="padding: 6px 4px; text-align: right;">{{ ter.total_a_vencer|formato_colombiano:2 }}</td>
+                </tr>
+            </tbody>
+        </table>
+        {% if bucket_labels %}
+        <table style="width: 100%; border-collapse: collapse; font-size: 6.8pt; margin-top: 2px;">
+            <thead>
+                <tr style="background: #f1f5f9; color: #1e3a5f;">
+                    <th style="padding: 6px 4px; text-align: left; width: 24%;">Vencidos por plazo</th>
+                    {% for label in bucket_labels %}
+                    <th style="padding: 6px 4px; text-align: right;">{{ label }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background: #fff;">
+                    <td style="padding: 6px 4px; font-weight: 600; color: #334155;">Total vencido tercero</td>
+                    {% for valor in ter.total_buckets %}
+                    <td style="padding: 6px 4px; text-align: right;">{{ valor|formato_colombiano:2 }}</td>
+                    {% endfor %}
+                </tr>
+            </tbody>
+        </table>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    {% include "pdf_templates/snippets/resumen_cartera_edades_vencidos_por_plazo.html" %}
+
+{% endif %}
+{% endblock %}

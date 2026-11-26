@@ -1,0 +1,61 @@
+pytz==2024.1  # https://github.com/stub42/pytz
+python-slugify==8.0.4  # https://github.com/un33k/python-slugify
+Pillow  # https://github.com/python-pillow/Pillow
+argon2-cffi==23.1.0  # https://github.com/hynek/argon2_cffi
+redis==5.0.2  # https://github.com/andymccurdy/redis-py
+hiredis  # https://github.com/redis/hiredis-py
+openpyxl # https://openpyxl.readthedocs.io/en/stable/
+xlrd==1.2.0  # lectura plantillas .xls exógena DIAN
+xlutils==2.0.0
+xlwt==1.3.0
+# Django
+# ------------------------------------------------------------------------------
+django~=4.2.11  # https://www.djangoproject.com/
+django-environ  # https://github.com/joke2k/django-environ
+django-model-utils~=4.4.0  # https://github.com/jazzband/django-model-utils
+django-allauth~=0.61.1  # https://github.com/pennersr/django-allauth
+# Constance
+django-picklefield==3.1
+django-constance~=3.1.0 # https://github.com/jazzband/django-constance
+django-crispy-forms~=2.1  # https://github.com/django-crispy-forms/django-crispy-forms
+crispy-bootstrap4~=2024.1  # https://github.com/django-crispy-forms/crispy-bootstrap4
+django-redis==5.4.0  # https://github.com/jazzband/django-redis
+django-extensions~=3.2.3 # https://github.com/django-extensions/django-extensions
+# Django REST Framework
+djangorestframework~=3.14.0  # https://github.com/encode/django-rest-framework
+# Django Grappelli
+django-grappelli~=3.0.8   # https://github.com/sehmaschine/django-grappelli
+django-cors-headers~=4.3.1 # https://github.com/adamchainz/django-cors-headers
+# Django Phonenumber
+django-phonenumber-field~=7.3.0 # https://github.com/stefanfoulis/django-phonenumber-field
+crispy-bootstrap4~=2024.1  # https://github.com/django-crispy-forms/crispy-bootstrap4
+phonenumbers==8.13.31
+django-filter==23.5 # https://github.com/carltongibson/django-filter
+# Django Channels para WebSockets
+channels==4.0.0  # https://github.com/django/channels
+channels-redis==4.2.0  # https://github.com/django/channels_redis
+daphne~=4.1.0  # requerido por channels.testing (WebsocketCommunicator / live test helpers)
+uvicorn[standard]==0.27.0  # ASGI server para reemplazar Gunicorn
+# Django Rest Framework JWT
+XlsxWriter==3.2.0   # https://github.com/jmcnamara/XlsxWriter
+fpdf2==2.8.1    # https://pypi.org/project/fpdf2/
+reportlab==4.0.9  # https://github.com/MrBitBucket/reportlab-mirror
+weasyprint==62.3  # https://github.com/Kozea/WeasyPrint
+pydyf==0.10.0  # Compatible con WeasyPrint 62.3 (0.11.0+ causa error 'super' object has no attribute 'transform')
+qrcode[pil]==7.4.2  # https://github.com/lincolnloop/python-qrcode
+num2words==0.5.13  # https://github.com/savoirfairelinux/num2words
+python-escpos[usb]==3.0  # https://github.com/python-escpos/python-escpos
+cryptography
+PyJWT[crypto]==2.13.0  # https://github.com/jpadilla/pyjwt
+requests==2.31.0  # https://github.com/psf/requests
+brotli>=1.2.1  # CVE: versiones <= 1.2.0 al descomprimir br
+WooCommerce==3.0.0  # https://github.com/woocommerce/wc-api-python
+google-auth==2.28.1  # https://github.com/googleapis/google-auth-library-python
+google-auth-oauthlib==1.2.0  # https://github.com/googleapis/google-auth-library-python-oauthlib
+google-auth-httplib2==0.2.0  # https://github.com/googleapis/google-auth-library-python-httplib2
+google-cloud-translate==3.15.1
+boto3==1.39.0  # https://github.com/boto/boto3
+xmltodict==0.13.0  # https://github.com/martinblech/xmltodict
+openai==1.58.1  # https://github.com/openai/openai-python — Vision API para lectura de facturas
+pymupdf==1.24.14  # https://github.com/pymupdf/PyMuPDF — extracción texto + renderizado PDF
+msal==1.28.0  # OAuth Microsoft Graph — buzón facturas compra

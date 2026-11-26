@@ -1,0 +1,21 @@
+# Copiar a sonar-project.properties (gitignored) y ajustar token en el scan.
+sonar.projectKey=Erp-Back
+sonar.projectName=Erp-Back
+sonar.projectVersion=1.0
+
+sonar.sources=ewoa,config
+sonar.sourceEncoding=UTF-8
+sonar.python.version=3.12
+
+sonar.exclusions=**/migrations/**,**/venv/**,**/node_modules/**,**/tests/**,**/test_*.py,**/tests.py,config/settings/test.py,**/*.html,**/.ipython/**,htmlcov/**,builddir/**,exports/**,backups/**,config/google-credentials/**
+sonar.security.exclusions=config/google-credentials/**
+
+sonar.tests=ewoa,config
+sonar.test.inclusions=**/tests/**,**/test_*.py,**/tests.py
+
+sonar.coverage.exclusions=**/__init__.py
+# Generar: docker compose -f testing.local.yml exec -T django pytest ewoa -q \
+#   --cov=ewoa --cov-report=xml:coverage.xml
+sonar.python.coverage.reportPaths=coverage.xml
+
+sonar.javascript.file.suffixes=.disabled

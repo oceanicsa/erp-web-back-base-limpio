@@ -1,0 +1,54 @@
+{# prettier-ignore #}
+{# @formatter:off #}
+{% extends "pdf_templates/base_informe.html" %}
+{% load number_format %}
+
+{% block title %}{{ titulo_informe }}{% endblock %}
+
+{% block header_informe %}
+{% include "pdf_templates/snippets/comparativo_cabecera_informe.html" %}
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    @page { size: letter; margin: 10mm 9mm 12mm 9mm; }
+    .cmp-table thead { display: table-header-group; }
+    .cmp-table tr { page-break-inside: avoid; }
+</style>
+{% endblock %}
+
+{% block content %}
+{% include "pdf_templates/snippets/comparativo_rejilla_filtros.html" %}
+
+<div style="border-radius: 6px; overflow: hidden; border: 1px solid #e2e8f0; margin-top: 4px;">
+    <table class="cmp-table" style="width: 100%; border-collapse: collapse; font-size: 7pt;">
+        <thead>
+            <tr style="background: #f1f5f9; color: #1e3a5f;">
+                <th style="padding: 6px 8px; text-align: left;">Mes</th>
+                <th style="padding: 6px 8px; text-align: right;">{{ etiqueta_grupo_1|default:"Grupo 1" }}</th>
+                <th style="padding: 6px 8px; text-align: right;">{{ etiqueta_grupo_2|default:"Grupo 2" }}</th>
+                <th style="padding: 6px 8px; text-align: right;">Diferencia</th>
+                <th style="padding: 6px 8px; text-align: right;">%</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fila in filas %}
+            <tr style="border-bottom: 1px solid #e2e8f0; background: {% cycle '#ffffff' '#f8fafc' %};">
+                <td style="padding: 6px 8px;">{{ fila.mes_nombre }}</td>
+                <td style="padding: 6px 8px; text-align: right; font-family: 'Courier New', monospace;">{{ fila.grupo_1|formato_colombiano:2 }}</td>
+                <td style="padding: 6px 8px; text-align: right; font-family: 'Courier New', monospace;">{{ fila.grupo_2|formato_colombiano:2 }}</td>
+                <td style="padding: 6px 8px; text-align: right; font-family: 'Courier New', monospace;">{{ fila.diferencia|formato_colombiano:2 }}</td>
+                <td style="padding: 6px 8px; text-align: right;">{% if fila.porcentaje != None %}{{ fila.porcentaje|formato_colombiano:2 }}%{% else %}—{% endif %}</td>
+            </tr>
+            {% endfor %}
+            <tr style="background: #e2e8f0; font-weight: 700;">
+                <td style="padding: 6px 8px;">Total</td>
+                <td style="padding: 6px 8px; text-align: right; font-family: 'Courier New', monospace;">{{ totales.grupo_1|formato_colombiano:2 }}</td>
+                <td style="padding: 6px 8px; text-align: right; font-family: 'Courier New', monospace;">{{ totales.grupo_2|formato_colombiano:2 }}</td>
+                <td style="padding: 6px 8px; text-align: right; font-family: 'Courier New', monospace;">{{ totales.diferencia|formato_colombiano:2 }}</td>
+                <td style="padding: 6px 8px; text-align: right;">{% if totales.porcentaje != None %}{{ totales.porcentaje|formato_colombiano:2 }}%{% else %}—{% endif %}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% endblock %}

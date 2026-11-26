@@ -1,0 +1,132 @@
+log:
+  level: INFO
+
+entryPoints:
+  web:
+    address: ":80"
+  websecure:
+    address: ":443"
+
+# DNS-01 vía Route53: el puerto 80 del host lo usa el front nginx, así que
+# httpChallenge no llega a Traefik. Las credenciales AWS van en el servicio
+# traefik de testing_2.yml (desde .env del repo).
+certificatesResolvers:
+  letsencrypt:
+    acme:
+      email: "spineda@oceanicsa.com"
+      storage: /etc/traefik/acme/acme.json
+      dnsChallenge:
+        provider: route53
+        delayBeforeCheck: 10
+        resolvers:
+          - "1.1.1.1:53"
+          - "8.8.8.8:53"
+
+http:
+  middlewares:
+    testing2-ratelimit:
+      rateLimit:
+        average: 30
+        burst: 60
+    redirect-to-https:
+      redirectScheme:
+        scheme: https
+        permanent: true
+    websocket-headers:
+      headers:
+        customRequestHeaders:
+          Connection: "Upgrade"
+          Upgrade: "websocket"
+
+  routers:
+    static-router-http:
+      rule: "Host(`api.pymesoftware.co`) && (PathPrefix(`/static/`) || PathPrefix(`/media/`))"
+      entryPoints:
+        - web
+      service: nginx
+      priority: 10
+
+    static-router-https:
+      rule: "Host(`api.pymesoftware.co`) && (PathPrefix(`/static/`) || PathPrefix(`/media/`))"
+      entryPoints:
+        - websecure
+      service: nginx
+      tls:
+        certResolver: letsencrypt
+      priority: 10
+
+    app-router-http:
+      rule: "Host(`api.pymesoftware.co`)"
+      entryPoints:
+        - web
+      middlewares:
+        - redirect-to-https
+      service: django
+      priority: 1
+
+    # WebSocket solo en /ws/; websocket-headers en todo el API rompe HTTP (uvicorn 400).
+    app-router-ws-https:
+      rule: "Host(`api.pymesoftware.co`) && PathPrefix(`/ws/`) && !HeadersRegexp(`Content-Encoding`, `(?i)(^|,|[[:space:]])br([[:space:]]|,|$)`)"
+      entryPoints:
+        - websecure
+      middlewares:
+        - testing2-ratelimit
+        - websocket-headers
+      service: django
+      tls:
+        certResolver: letsencrypt
+      priority: 20
+
+    app-router-https:
+      rule: "Host(`api.pymesoftware.co`) && !HeadersRegexp(`Content-Encoding`, `(?i)(^|,|[[:space:]])br([[:space:]]|,|$)`)"
+      entryPoints:
+        - websecure
+      middlewares:
+        - testing2-ratelimit
+      service: django
+      tls:
+        certResolver: letsencrypt
+      priority: 1
+
+    # Centro de ayudas (~/apps/ayudas-erp-web → host :3000)
+    ayudas-router-http:
+      rule: "Host(`ayudas.pymesoftware.co`)"
+      entryPoints:
+        - web
+      middlewares:
+        - redirect-to-https
+      service: ayudas-erp
+      priority: 30
+
+    ayudas-router-https:
+      rule: "Host(`ayudas.pymesoftware.co`)"
+      entryPoints:
+        - websecure
+      service: ayudas-erp
+      tls:
+        certResolver: letsencrypt
+      priority: 30
+
+  services:
+    django:
+      loadBalancer:
+        servers:
+          - url: http://django:8085
+        passHostHeader: true
+
+    nginx:
+      loadBalancer:
+        servers:
+          - url: http://nginx:80
+        passHostHeader: true
+
+    ayudas-erp:
+      loadBalancer:
+        servers:
+          - url: http://host.docker.internal:3000
+        passHostHeader: true
+
+providers:
+  file:
+    filename: /etc/traefik/traefik.yml
+    watch: true

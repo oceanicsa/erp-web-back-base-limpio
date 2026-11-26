@@ -1,0 +1,115 @@
+"""
+Cliente admin API — contabilización IA (internal).
+"""
+
+from __future__ import annotations
+
+import logging
+
+import requests
+from django.conf import settings
+
+from ewoa.core.services.admin_api_client import (
+    DEFAULT_TIMEOUT,
+    _admin_api_url,
+    _base_url,
+    _get_headers,
+)
+
+logger = logging.getLogger(__name__)
+
+
+def get_contabilidad_ia_config(timeout: int = DEFAULT_TIMEOUT) -> dict | None:
+    """
+    GET /api/internal/contabilidad-ia/config/.
+    """
+    if (
+        not _base_url()
+        or not (getattr(settings, "ADMIN_SERVICE_TOKEN", "") or "").strip()
+    ):
+        return None
+    url = _admin_api_url("internal/contabilidad-ia/config/")
+    try:
+        response = requests.get(url, headers=_get_headers(), timeout=timeout)
+        if response.status_code == 404:
+            return None
+        response.raise_for_status()
+        data = response.json()
+        return data if isinstance(data, dict) else None
+    except requests.RequestException as exc:
+        logger.warning("[Admin API] contabilidad-ia config: %s", exc)
+        return None
+
+
+def get_empresa_contabilidad_ia_cupo(
+    empresa_id: int,
+    timeout: int = DEFAULT_TIMEOUT,
+) -> dict | None:
+    """
+    GET /api/internal/empresas/<id>/contabilidad-ia-cupo/.
+    """
+    if (
+        not _base_url()
+        or not (getattr(settings, "ADMIN_SERVICE_TOKEN", "") or "").strip()
+    ):
+        return None
+    url = _admin_api_url(f"internal/empresas/{empresa_id}/contabilidad-ia-cupo/")
+    try:
+        response = requests.get(url, headers=_get_headers(), timeout=timeout)
+        if response.status_code == 404:
+            return None
+        response.raise_for_status()
+        data = response.json()
+        return data if isinstance(data, dict) else None
+    except requests.RequestException as exc:
+        logger.warning(
+            "[Admin API] contabilidad-ia-cupo empresa %s: %s",
+            empresa_id,
+            exc,
+        )
+        return None
+
+
+def registrar_contabilidad_ia_movimiento(  # pylint: disable=too-many-arguments
+    empresa_id: int,
+    *,
+    iteraciones: int = 1,
+    tokens_entrada: int = 0,
+    tokens_salida: int = 0,
+    costo_estimado_usd: float = 0,
+    timeout: int = DEFAULT_TIMEOUT,
+) -> dict | None:
+    """
+    POST consumo movimiento IA en admin.
+    """
+    if (
+        not _base_url()
+        or not (getattr(settings, "ADMIN_SERVICE_TOKEN", "") or "").strip()
+    ):
+        return None
+    url = _admin_api_url(f"internal/empresas/{empresa_id}/contabilidad-ia-cupo/")
+    body = {
+        "iteraciones": iteraciones,
+        "tokens_entrada": tokens_entrada,
+        "tokens_salida": tokens_salida,
+        "costo_estimado_usd": costo_estimado_usd,
+    }
+    try:
+        response = requests.post(
+            url,
+            headers=_get_headers(),
+            json=body,
+            timeout=timeout,
+        )
+        if response.status_code == 404:
+            return None
+        response.raise_for_status()
+        data = response.json()
+        return data if isinstance(data, dict) else None
+    except requests.RequestException as exc:
+        logger.warning(
+            "[Admin API] contabilidad-ia consumo empresa %s: %s",
+            empresa_id,
+            exc,
+        )
+        return None

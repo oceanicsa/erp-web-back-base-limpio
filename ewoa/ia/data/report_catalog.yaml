@@ -1,0 +1,193 @@
+{
+  "dashboard_summary": {
+    "description": "Resumen del dashboard del modulo activo",
+    "handler": "dashboard_summary",
+    "method": "LOCAL",
+    "required_params": [],
+    "optional_params": [
+      "modulo_activo",
+      "indicadores"
+    ],
+    "defaults": {},
+    "continue_with_microservice": true,
+    "category": "dashboard",
+    "execute_when_complete": true
+  },
+  "inventario_resumen_ventas_pdf": {
+    "description": "Resumen de ventas de inventario en PDF",
+    "endpoint": "/api/inventario/resumen-ventas/pdf/",
+    "method": "GET",
+    "required_params": [
+      "fecha_desde",
+      "fecha_hasta",
+      "tipos_documento"
+    ],
+    "optional_params": [
+      "agrupado_por",
+      "bodegas",
+      "tercero",
+      "proveedor",
+      "producto",
+      "referencia",
+      "grupos",
+      "subgrupos",
+      "vendedores",
+      "formas_pago",
+      "restar_notas_credito",
+      "incluir_impuestos",
+      "option-key"
+    ],
+    "defaults": {
+      "agrupado_por": "producto",
+      "incluir_impuestos": true
+    },
+    "param_options": {
+      "agrupado_por": {
+        "default": "producto",
+        "allowed_values": [
+          "almacen_producto",
+          "producto",
+          "grupo",
+          "medios_publicitarios",
+          "bodega_grupo",
+          "vendedor_producto",
+          "producto_fecha",
+          "tarifa_iva_producto",
+          "tipo_bodega_um",
+          "proveedor",
+          "tipo_documento",
+          "cliente_producto",
+          "informe_fiscal"
+        ],
+        "labels": {
+          "almacen_producto": "Almacén / Producto",
+          "producto": "Producto",
+          "grupo": "Grupo de producto",
+          "medios_publicitarios": "Medios publicitarios",
+          "bodega_grupo": "Bodega / Grupo",
+          "vendedor_producto": "Vendedor / Producto",
+          "producto_fecha": "Producto / Fecha",
+          "tarifa_iva_producto": "Tarifa IVA / Producto",
+          "tipo_bodega_um": "Tipo / Bodega / U.M.",
+          "proveedor": "Proveedor",
+          "tipo_documento": "Tipo Doc. / Documento",
+          "cliente_producto": "Cliente / Producto",
+          "informe_fiscal": "Informe fiscal"
+        }
+      }
+    },
+    "continue_with_microservice": true,
+    "category": "report",
+    "execute_when_complete": true
+  },
+  "pos_cuadre_caja_pdf": {
+    "description": "Cuadre de caja POS en PDF (tirilla)",
+    "endpoint": "/api/pos/informe/cuadre-caja/",
+    "method": "GET",
+    "required_params": [
+      "fecha"
+    ],
+    "optional_params": [
+      "bodega",
+      "bodega_id",
+      "tipos_doc"
+    ],
+    "defaults": {
+      "imprimir": true
+    },
+    "continue_with_microservice": false,
+    "category": "report",
+    "execute_when_complete": true
+  },
+  "crear_factura_venta": {
+    "description": "Crear factura de venta pendiente de pago (sin cobro ni DIAN)",
+    "handler": "crear_entidad",
+    "method": "LOCAL",
+    "required_params": [
+      "documento",
+      "items"
+    ],
+    "optional_params": [
+      "tercero_id",
+      "tercero_identificacion",
+      "tercero_nombre",
+      "vendedor_id",
+      "vendedor_identificacion",
+      "vendedor_nombre",
+      "tipo_documento_id",
+      "bodega_id",
+      "prefijo",
+      "fecha",
+      "observaciones",
+      "forma_de_pago_id",
+      "confirmado"
+    ],
+    "defaults": {},
+    "continue_with_microservice": false,
+    "category": "documento",
+    "execute_when_complete": true,
+    "requires_user_confirmation": true
+  },
+  "crear_factura_compra": {
+    "description": "Crear factura de compra pendiente de pago (sin cobro ni DIAN)",
+    "handler": "crear_entidad",
+    "method": "LOCAL",
+    "required_params": [
+      "documento",
+      "items"
+    ],
+    "optional_params": [
+      "tercero_id",
+      "tercero_identificacion",
+      "tercero_nombre",
+      "vendedor_id",
+      "vendedor_identificacion",
+      "vendedor_nombre",
+      "tipo_documento_id",
+      "bodega_id",
+      "prefijo",
+      "fecha",
+      "observaciones",
+      "documento_externo",
+      "forma_de_pago_id",
+      "confirmado"
+    ],
+    "defaults": {},
+    "continue_with_microservice": false,
+    "category": "documento",
+    "execute_when_complete": true,
+    "requires_user_confirmation": true
+  },
+  "crear_tercero": {
+    "description": "Crear tercero (cliente/proveedor) con el mismo payload HTTP del ERP",
+    "handler": "crear_entidad",
+    "method": "LOCAL",
+    "required_params": [
+      "payload"
+    ],
+    "optional_params": [
+      "confirmado"
+    ],
+    "defaults": {},
+    "continue_with_microservice": false,
+    "category": "documento",
+    "execute_when_complete": true,
+    "requires_user_confirmation": true
+  },
+  "crear_producto": {
+    "description": "Crear producto con el mismo payload HTTP del ERP",
+    "handler": "crear_entidad",
+    "method": "LOCAL",
+    "required_params": [
+      "payload"
+    ],
+    "optional_params": [
+      "confirmado"
+    ],
+    "defaults": {},
+    "continue_with_microservice": false,
+    "category": "documento",
+    "execute_when_complete": true,
+    "requires_user_confirmation": true
+  }
+}

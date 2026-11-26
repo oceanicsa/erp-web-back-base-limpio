@@ -1,0 +1,358 @@
+{# prettier-ignore #}
+{# @formatter:off #}
+{% extends "pdf_templates/base_informe.html" %}
+
+{% block title %}Productos Más Vendidos{% endblock %}
+
+{% block titulo_informe_estilo %}display: inline-block; background: #e8ecf0; color: #1e3a5f; border: 1px solid #d1d5db; padding: 8px 35px; border-radius: 6px; font-size: 11pt; font-weight: 700; letter-spacing: 0.3px;{% endblock %}
+
+{% block titulo_informe %}Productos Más Vendidos{% endblock %}
+
+{% block subtitulo_informe %}
+{% if filtros %}
+<div style="font-size: 8pt; color: #1e3a5f; margin-top: 6px; font-weight: 600;">Rango de fechas: {{ filtros.fecha_desde }} - {{ filtros.fecha_hasta }}</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    @page {
+        size: letter landscape;
+        margin: 8mm 8mm 8mm 8mm;
+    }
+
+    /* Tablas específicas de productos más vendidos */
+    .productos-table {
+        page-break-inside: auto !important;
+    }
+    .productos-table tr {
+        page-break-inside: avoid !important;
+        page-break-after: auto !important;
+    }
+    .productos-table thead {
+        display: table-header-group;
+    }
+    .productos-table tfoot {
+        display: table-row-group;
+    }
+
+    /* Evitar desbordamiento de texto */
+    .truncate {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 100%;
+    }
+
+    /* ========== CLASES UTILITARIAS PARA TABLAS ========== */
+
+    /* Encabezados de tabla */
+    .th-base {
+        padding: 6px 4px;
+        font-weight: 600;
+        color: #1e3a5f;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .th-center { text-align: center; }
+    .th-left { text-align: left; }
+    .th-right { text-align: right; }
+
+    /* Celdas de tabla */
+    .td-base {
+        padding: 5px 4px;
+        border-bottom: 1px solid #e2e8f0;
+        color: #1e3a5f;
+    }
+    .td-center { text-align: center; }
+    .td-left { text-align: left; }
+    .td-right { text-align: right; }
+    .td-bold { font-weight: 600; }
+    .td-medium { font-weight: 500; }
+
+    /* Celdas numéricas */
+    .celda-numero {
+        text-align: right;
+        font-family: 'Courier New', monospace;
+        font-size: 6.5pt;
+        white-space: nowrap;
+    }
+
+    /* Tamaños de fuente */
+    .fs-small { font-size: 6.5pt; }
+    .fs-mono { font-family: monospace; }
+
+    /* Fila de totales */
+    .tr-totales {
+        background: linear-gradient(to right, #e2e8f0, #f1f5f9);
+    }
+    .td-totales {
+        font-weight: 700;
+        font-size: 6.5pt;
+        border-top: 1px solid #d1d5db;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ========== FILTROS APLICADOS ========== -->
+{% if filtros.grupos or filtros.bodegas or filtros.referencia %}
+<div style="border-radius: 6px; overflow: hidden; margin: 10px 0 8px 0; font-size: 7pt; border: 1px solid #e2e8f0;">
+    <table style="width: 100%; border-collapse: collapse; background: #fff;">
+        {% if filtros.grupos %}
+        <tr>
+            <td style="padding: 5px 10px; width: 15%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Grupos</td>
+            <td style="padding: 5px 10px; color: #1e3a5f; border-bottom: 1px solid #e2e8f0;">{{ filtros.grupos }}</td>
+        </tr>
+        {% endif %}
+        {% if filtros.bodegas %}
+        <tr>
+            <td style="padding: 5px 10px; width: 15%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Bodegas</td>
+            <td style="padding: 5px 10px; color: #1e3a5f; border-bottom: 1px solid #e2e8f0;">{{ filtros.bodegas }}</td>
+        </tr>
+        {% endif %}
+        {% if filtros.referencia %}
+        <tr>
+            <td style="padding: 5px 10px; width: 15%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Referencia</td>
+            <td style="padding: 5px 10px; color: #1e3a5f; border-bottom: 1px solid #e2e8f0;">{{ filtros.referencia }}</td>
+        </tr>
+        {% endif %}
+    </table>
+</div>
+{% endif %}
+
+<!-- ========== TABLA DE PRODUCTOS MÁS VENDIDOS ========== -->
+<div style="border-radius: 6px; overflow: hidden; border: 1px solid #e2e8f0; margin-top: 12px; margin-bottom: 15px;">
+<table class="productos-table" style="width: 100%; border-collapse: collapse; font-size: 7pt; table-layout: fixed;">
+    <thead style="display: table-header-group;">
+        <tr style="background: #f1f5f9;">
+            <th class="th-base th-center" style="width: 3%;">#</th>
+            <th class="th-base th-center" style="width: 8%;">Código</th>
+            <th class="th-base th-left" style="width: 20%;">Descripción</th>
+            <th class="th-base th-center" style="width: 8%;">Referencia</th>
+            <th class="th-base th-right" style="width: 7%;">Cantidad</th>
+            <th class="th-base th-center" style="width: 6%;">% Cant.</th>
+            <th class="th-base th-right" style="width: 13%;">Valor Venta</th>
+            <th class="th-base th-right" style="width: 13%;">Costo</th>
+            <th class="th-base th-right" style="width: 13%;">Utilidad</th>
+            <th class="th-base th-center" style="width: 9%;">Rent. %</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for producto in productos %}
+        <tr style="background: {% cycle '#ffffff' '#f8fafc' %};">
+            <!-- Posición -->
+            <td class="td-base td-center td-bold">
+                {{ producto.orden }}
+            </td>
+
+            <!-- Código -->
+            <td class="td-base td-center td-medium fs-mono fs-small">
+                {{ producto.codigo }}
+            </td>
+
+            <!-- Descripción -->
+            <td class="td-base td-left">
+                <div class="truncate">{{ producto.descripcion }}</div>
+            </td>
+
+            <!-- Referencia -->
+            <td class="td-base td-center fs-small">
+                {{ producto.referencia }}
+            </td>
+
+            <!-- Cantidad -->
+            <td class="celda-numero td-base td-right">
+                {{ producto.cantidad_vendida }}
+            </td>
+
+            <!-- % Cantidad -->
+            <td class="td-base td-center td-medium fs-small">
+                {{ producto.porcentaje_cantidad }}%
+            </td>
+
+            <!-- Valor Venta -->
+            <td class="celda-numero td-base td-right">
+                $ {{ producto.valor_venta }}
+            </td>
+
+            <!-- Costo -->
+            <td class="celda-numero td-base td-right">
+                $ {{ producto.valor_costo }}
+            </td>
+
+            <!-- Utilidad -->
+            <td class="celda-numero td-base td-right td-bold">
+                $ {{ producto.utilidad }}
+            </td>
+
+            <!-- Rentabilidad % -->
+            <td class="td-base td-center td-bold">
+                {{ producto.rentabilidad }}%
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="10" style="padding: 25px; text-align: center; color: #94a3b8; font-style: italic; font-size: 8pt;">
+                <div style="margin-bottom: 8px;">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5">
+                        <path d="M9 17h6M9 13h6M9 9h6M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+                    </svg>
+                </div>
+                {% include "pdf_templates/snippets/mensaje_informe_sin_datos.html" %}
+            </td>
+        </tr>
+        {% endfor %}
+
+        {% if productos %}
+        <!-- Fila de Totales Generales al final del tbody -->
+        <tr class="tr-totales">
+            <td colspan="4" class="td-base td-totales td-left" style="padding-left: 15px;">
+                Totales generales ({{ totales.total_productos }} productos)
+            </td>
+            <td class="celda-numero td-base td-totales">
+                {{ totales.total_cantidad }}
+            </td>
+            <td class="td-base td-totales td-center">
+                100%
+            </td>
+            <td class="celda-numero td-base td-totales">
+                $ {{ totales.total_valor_venta }}
+            </td>
+            <td class="celda-numero td-base td-totales">
+                $ {{ totales.total_valor_costo }}
+            </td>
+            <td class="celda-numero td-base td-totales">
+                $ {{ totales.total_utilidad }}
+            </td>
+            <td class="td-base td-totales td-center">
+                {{ totales.rentabilidad_general }}%
+            </td>
+        </tr>
+        {% endif %}
+    </tbody>
+</table>
+</div>
+
+<!-- ========== TARJETAS DE RESUMEN ========== -->
+{% if productos %}
+<div style="margin-top: 22px;">
+    <table style="width: 100%; border-collapse: collapse; table-layout: fixed;">
+        <tr>
+            {% include "pdf_templates/includes/card_metrica.html" with color="verde" titulo="Total Ventas" valor="$ "|add:totales.total_valor_venta badge=totales.total_productos|stringformat:"s"|add:" productos" porcentaje_barra=100 ancho="25%" padding_derecha="10px" font_size="12pt" %}
+
+            {% include "pdf_templates/includes/card_metrica.html" with color="azul" titulo="Total Costo" valor="$ "|add:totales.total_valor_costo badge="costo total" porcentaje_barra=100 ancho="25%" padding_derecha="10px" font_size="12pt" %}
+
+            {% include "pdf_templates/includes/card_metrica.html" with color="naranja" titulo="Total Utilidad" valor="$ "|add:totales.total_utilidad badge="utilidad neta" porcentaje_barra=100 ancho="25%" padding_derecha="10px" font_size="12pt" %}
+
+            {% include "pdf_templates/includes/card_metrica.html" with color="violeta" titulo="Rentabilidad" valor=totales.rentabilidad_general|add:"%" badge="sobre costo" porcentaje_barra=100 ancho="25%" padding_derecha="0" font_size="14pt" %}
+        </tr>
+    </table>
+</div>
+
+<!-- ========== GRÁFICO: TOP 5 PRODUCTOS POR VENTAS ========== -->
+{% if top_5_productos %}
+<div style="margin-top: 22px; background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%); border-radius: 12px; padding: 20px 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; page-break-inside: avoid;">
+    <!-- Header -->
+    <div style="margin-bottom: 18px;">
+        <div style="font-size: 10pt; font-weight: 700; color: #1e3a5f; letter-spacing: 0.3px;">Top 5 Productos - Participación por Cantidad</div>
+        <div style="font-size: 7pt; color: #64748b; margin-top: 3px;">Distribución porcentual de los productos con mayor cantidad vendida</div>
+    </div>
+
+    <!-- Contenido principal con tabla -->
+    <table style="width: 100%; border-collapse: collapse;">
+        <tr>
+            <!-- Barras de participación -->
+            <td style="width: 55%; vertical-align: top; padding-right: 20px;">
+                <div style="background: #f8fafc; border-radius: 8px; padding: 12px; border: 1px solid #e2e8f0;">
+                    {% for prod in top_5_productos %}
+                    <div style="margin-bottom: {% if forloop.last %}0{% else %}10px{% endif %};">
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 4px;">
+                            <tr>
+                                <td style="width: 10px; vertical-align: middle;">
+                                    <div style="width: 10px; height: 10px; border-radius: 3px; background: {{ prod.color }};"></div>
+                                </td>
+                                <td style="padding-left: 8px; vertical-align: middle;">
+                                    <div style="font-size: 6.5pt; color: #1e3a5f; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ prod.codigo }} - {{ prod.descripcion|truncatechars:30 }}</div>
+                                </td>
+                                <td style="text-align: right; vertical-align: middle; width: 60px;">
+                                    <div style="font-size: 7pt; font-weight: 700; color: #1e3a5f;">{{ prod.participacion }}%</div>
+                                </td>
+                            </tr>
+                        </table>
+                        <div style="background: #e2e8f0; border-radius: 4px; height: 8px; overflow: hidden;">
+                            <div style="background: linear-gradient(90deg, {{ prod.color }}, {{ prod.color }}cc); height: 100%; width: {{ prod.participacion_num }}%; border-radius: 4px;"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% if otros_productos_participacion %}
+                    <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1;">
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 4px;">
+                            <tr>
+                                <td style="width: 10px; vertical-align: middle;">
+                                    <div style="width: 10px; height: 10px; border-radius: 3px; background: #94a3b8;"></div>
+                                </td>
+                                <td style="padding-left: 8px; vertical-align: middle;">
+                                    <div style="font-size: 6.5pt; color: #64748b; font-style: italic;">Otros productos</div>
+                                </td>
+                                <td style="text-align: right; vertical-align: middle; width: 60px;">
+                                    <div style="font-size: 7pt; font-weight: 700; color: #64748b;">{{ otros_productos_participacion }}%</div>
+                                </td>
+                            </tr>
+                        </table>
+                        <div style="background: #e2e8f0; border-radius: 4px; height: 8px; overflow: hidden;">
+                            <div style="background: #94a3b8; height: 100%; width: {{ otros_productos_participacion_num }}%; border-radius: 4px;"></div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </td>
+
+            <!-- Tabla de valores -->
+            <td style="width: 45%; vertical-align: top;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 7pt; border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0;">
+                    <thead>
+                        <tr style="background: #e8ecf0;">
+                            <th style="padding: 8px 10px; text-align: left; font-weight: 600; color: #374151;">Producto</th>
+                            <th style="padding: 8px 10px; text-align: right; font-weight: 600; color: #374151;">Cantidad</th>
+                            <th style="padding: 8px 10px; text-align: right; font-weight: 600; color: #374151;">Valor Venta</th>
+                            <th style="padding: 8px 10px; text-align: right; font-weight: 600; color: #374151;">% Cant.</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for prod in top_5_productos %}
+                        <tr style="background: {% cycle '#ffffff' '#f8fafc' %};">
+                            <td style="padding: 6px 10px; border-bottom: 1px solid #e2e8f0;">
+                                <div style="display: flex; align-items: center;">
+                                    <div style="width: 8px; height: 8px; border-radius: 2px; background: {{ prod.color }}; margin-right: 6px; display: inline-block;"></div>
+                                    <span style="color: #1e3a5f; font-weight: 500;">{{ prod.codigo }}</span>
+                                </div>
+                            </td>
+                            <td style="padding: 6px 10px; text-align: right; color: #1e3a5f; border-bottom: 1px solid #e2e8f0; font-family: monospace; font-size: 6.5pt;">{{ prod.cantidad }}</td>
+                            <td style="padding: 6px 10px; text-align: right; color: #1e3a5f; border-bottom: 1px solid #e2e8f0; font-family: monospace; font-size: 6.5pt;">$ {{ prod.valor_venta }}</td>
+                            <td style="padding: 6px 10px; text-align: right; font-weight: 700; color: #1e3a5f; border-bottom: 1px solid #e2e8f0;">{{ prod.participacion }}%</td>
+                        </tr>
+                        {% endfor %}
+                        {% if otros_productos_participacion %}
+                        <tr style="background: #f1f5f9;">
+                            <td style="padding: 6px 10px;">
+                                <div style="display: flex; align-items: center;">
+                                    <div style="width: 8px; height: 8px; border-radius: 2px; background: #94a3b8; margin-right: 6px; display: inline-block;"></div>
+                                    <span style="color: #64748b; font-style: italic;">Otros</span>
+                                </div>
+                            </td>
+                            <td style="padding: 6px 10px; text-align: right; color: #64748b;">-</td>
+                            <td style="padding: 6px 10px; text-align: right; color: #64748b; font-family: monospace; font-size: 6.5pt;">$ {{ otros_productos_valor }}</td>
+                            <td style="padding: 6px 10px; text-align: right; font-weight: 700; color: #64748b;">{{ otros_productos_participacion }}%</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+    </table>
+</div>
+{% endif %}
+{% endif %}
+
+{% endblock %}

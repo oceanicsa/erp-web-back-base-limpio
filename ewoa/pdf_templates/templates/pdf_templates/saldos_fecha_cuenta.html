@@ -1,0 +1,240 @@
+{% extends "pdf_templates/base_informe.html" %}
+{% load number_format %}
+
+{% block title %}Saldos por fecha{% endblock %}
+
+{% block header_informe %}
+<div style="margin-bottom: 0; padding-bottom: 10px; border-bottom: 2px solid #1e3a5f;">
+    <table style="width: 100%; border-collapse: collapse; table-layout: fixed;">
+        <tr>
+            <td style="width: 14%; vertical-align: middle;">
+                {% include "pdf_templates/snippets/logo_empresa_slot.html" with logo_h=62 logo_w=62 logo_radius=True %}
+            </td>
+            <td style="width: 72%; text-align: center; vertical-align: middle; padding: 0 8px;">
+                <div style="display: inline-block; background: #e8ecf0; color: #1e3a5f; border: 1px solid #d1d5db; padding: 8px 18px; border-radius: 6px; font-size: 10.5pt; font-weight: 700;">
+                    {{ titulo_informe|default:"Saldos por fecha" }}
+                </div>
+            </td>
+            <td style="width: 14%; text-align: right; vertical-align: middle;">
+                <div style="font-size: 8.8pt; font-weight: 700; color: #1e3a5f;">{{ empresa.razon_social }}</div>
+                <div style="font-size: 7.3pt; color: #64748b;">{{ empresa|etiqueta_nit_empresa }}: {{ empresa.nit|default:"N/A"|formato_nit }}</div>
+                <div style="font-size: 7pt; color: #64748b;">{{ fecha_generacion|formato_fecha_impresion }}</div>
+            </td>
+        </tr>
+    </table>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    @page { size: letter; margin: 10mm 8mm 12mm 8mm; }
+    .sf-table thead { display: table-header-group; }
+    .sf-table tr { page-break-inside: avoid; }
+    .sf-grupo-hdr { background: #f1f5f9; font-weight: 700; color: #1e3a5f; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="border-radius: 6px; overflow: hidden; margin: 10px 0 8px 0; font-size: 7pt; border: 1px solid #e2e8f0;">
+    <table style="width: 100%; border-collapse: collapse; background: #fff;">
+        {% for l1, v1, l2, v2 in filtros_filas %}
+        <tr>
+            {% if l1 %}
+            <td style="padding: 5px 10px; width: 22%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">{{ l1 }}</td>
+            <td style="padding: 5px 10px; width: 28%; color: #334155; border-bottom: 1px solid #e2e8f0;">{{ v1 }}</td>
+            {% else %}
+            <td colspan="2" style="border-bottom: 1px solid #e2e8f0;"></td>
+            {% endif %}
+            {% if l2 %}
+            <td style="padding: 5px 10px; width: 22%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">{{ l2 }}</td>
+            <td style="padding: 5px 10px; color: #334155; border-bottom: 1px solid #e2e8f0;">{{ v2 }}</td>
+            {% else %}
+            <td colspan="2" style="border-bottom: 1px solid #e2e8f0;"></td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% if sin_datos %}
+<div style="padding: 16px; text-align: center; color: #64748b; font-size: 8pt; border: 1px dashed #cbd5e1; border-radius: 6px;">
+    {% include "pdf_templates/snippets/mensaje_informe_sin_datos.html" %}
+</div>
+{% elif presentacion == "CU" %}
+<table class="sf-table" style="width: 100%; border-collapse: collapse; font-size: 6.8pt; border: 1px solid #d4d4d4;">
+    <thead>
+        <tr style="background: #f1f5f9; color: #1e3a5f;">
+            <th style="padding: 5px 3px; text-align: left;">Cuenta</th>
+            <th style="padding: 5px 3px; text-align: left;">Descripción</th>
+            <th style="padding: 5px 3px; text-align: right;">Saldo anterior</th>
+            <th style="padding: 5px 3px; text-align: right;">Débitos</th>
+            <th style="padding: 5px 3px; text-align: right;">Créditos</th>
+            <th style="padding: 5px 3px; text-align: right;">Saldo final</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for fila in filas %}
+        <tr style="border-bottom: 1px solid #e2e8f0; background: {% cycle '#fff' '#f8fafc' %};">
+            <td style="padding: 4px 3px;">{{ fila.cuenta_contable }}</td>
+            <td style="padding: 4px 3px;">{{ fila.descripcion_cuenta }}</td>
+            <td style="padding: 4px 3px; text-align: right;">{{ fila.saldo_anterior|formato_colombiano:2 }}</td>
+            <td style="padding: 4px 3px; text-align: right;">{{ fila.debitos|formato_colombiano:2 }}</td>
+            <td style="padding: 4px 3px; text-align: right;">{{ fila.creditos|formato_colombiano:2 }}</td>
+            <td style="padding: 4px 3px; text-align: right;">{{ fila.saldo_final|formato_colombiano:2 }}</td>
+        </tr>
+        {% endfor %}
+        <tr style="background: #e2e8f0; font-weight: 700; color: #1e3a5f;">
+            <td colspan="2" style="padding: 5px 3px; text-align: right;">Total general</td>
+            <td style="padding: 5px 3px; text-align: right;">{{ totales.saldo_anterior|formato_colombiano:2 }}</td>
+            <td style="padding: 5px 3px; text-align: right;">{{ totales.debitos|formato_colombiano:2 }}</td>
+            <td style="padding: 5px 3px; text-align: right;">{{ totales.creditos|formato_colombiano:2 }}</td>
+            <td style="padding: 5px 3px; text-align: right;">{{ totales.saldo_final|formato_colombiano:2 }}</td>
+        </tr>
+    </tbody>
+</table>
+
+{% elif presentacion == "CU-TI" %}
+{% for grupo in grupos %}
+<table class="sf-table" style="width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 6.8pt; border: 1px solid #d4d4d4; margin-bottom: 10px;">
+    <colgroup>
+        <col style="width: 12%;">
+        <col style="width: 40%;">
+        <col style="width: 16%;">
+        <col style="width: 16%;">
+        <col style="width: 16%;">
+    </colgroup>
+    <tr class="sf-grupo-hdr">
+        <td colspan="5" style="padding: 6px 5px;">
+            {{ grupo.cuenta_contable }} — {{ grupo.descripcion_cuenta }}
+            &nbsp;|&nbsp; Saldo anterior: {{ grupo.saldo_anterior|formato_colombiano:2 }}
+        </td>
+    </tr>
+    <thead>
+        <tr style="background: #f1f5f9; color: #1e3a5f;">
+            <th style="padding: 5px 3px; text-align: left;">Tipo</th>
+            <th style="padding: 5px 3px; text-align: left;">Descripción</th>
+            <th style="padding: 5px 3px; text-align: right;">Débitos</th>
+            <th style="padding: 5px 3px; text-align: right;">Créditos</th>
+            <th style="padding: 5px 3px; text-align: right;">Saldo final</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for tipo in grupo.tipos %}
+        <tr style="border-bottom: 1px solid #e2e8f0; background: {% cycle '#fff' '#f8fafc' %};">
+            <td style="padding: 4px 3px;">{{ tipo.tipo_codigo }}</td>
+            <td style="padding: 4px 3px;">{{ tipo.tipo_descripcion }}</td>
+            <td style="padding: 4px 3px; text-align: right;">{{ tipo.debitos|formato_colombiano:2 }}</td>
+            <td style="padding: 4px 3px; text-align: right;">{{ tipo.creditos|formato_colombiano:2 }}</td>
+            <td style="padding: 4px 3px; text-align: right; color: #94a3b8;">—</td>
+        </tr>
+        {% endfor %}
+        <tr style="background: #e2e8f0; font-weight: 700; color: #1e3a5f;">
+            <td style="padding: 5px 3px;"></td>
+            <td style="padding: 5px 3px; text-align: right;">Totales cuenta</td>
+            <td style="padding: 5px 3px; text-align: right;">{{ grupo.total_debitos|formato_colombiano:2 }}</td>
+            <td style="padding: 5px 3px; text-align: right;">{{ grupo.total_creditos|formato_colombiano:2 }}</td>
+            <td style="padding: 5px 3px; text-align: right;">{{ grupo.saldo_final|formato_colombiano:2 }}</td>
+        </tr>
+    </tbody>
+</table>
+{% endfor %}
+<table class="sf-table" style="width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 6.8pt; border: 1px solid #d4d4d4; margin-top: 4px;">
+    <colgroup>
+        <col style="width: 12%;">
+        <col style="width: 40%;">
+        <col style="width: 16%;">
+        <col style="width: 16%;">
+        <col style="width: 16%;">
+    </colgroup>
+    <tbody>
+        <tr style="background: #e2e8f0; font-weight: 700; color: #1e3a5f;">
+            <td style="padding: 6px 5px;"></td>
+            <td style="padding: 6px 5px; text-align: right;">Total general</td>
+            <td style="padding: 6px 5px; text-align: right;">{{ totales.debitos|formato_colombiano:2 }}</td>
+            <td style="padding: 6px 5px; text-align: right;">{{ totales.creditos|formato_colombiano:2 }}</td>
+            <td style="padding: 6px 5px; text-align: right; color: #94a3b8;">—</td>
+        </tr>
+    </tbody>
+</table>
+
+{% else %}
+{% for grupo in grupos %}
+<table class="sf-table" style="width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 6.2pt; border: 1px solid #d4d4d4; margin-bottom: 10px;">
+    <colgroup>
+        <col style="width: 9%;">
+        <col style="width: 7%;">
+        <col style="width: 6%;">
+        <col style="width: 7%;">
+        <col style="width: 16%;">
+        <col style="width: 25%;">
+        <col style="width: 10%;">
+        <col style="width: 10%;">
+        <col style="width: 10%;">
+    </colgroup>
+    <tr class="sf-grupo-hdr">
+        <td colspan="9" style="padding: 6px 5px;">
+            {{ grupo.cuenta_contable }} — {{ grupo.descripcion_cuenta }}
+            &nbsp;|&nbsp; Saldo anterior: {{ grupo.saldo_anterior|formato_colombiano:2 }}
+        </td>
+    </tr>
+    <thead>
+        <tr style="background: #f1f5f9; color: #1e3a5f;">
+            <th style="padding: 5px 2px; text-align: center;">Fecha</th>
+            <th style="padding: 5px 2px; text-align: left;">Tipo</th>
+            <th style="padding: 5px 2px; text-align: left;">Pref.</th>
+            <th style="padding: 5px 2px; text-align: left;">Núm.</th>
+            <th style="padding: 5px 2px; text-align: left;">Tercero</th>
+            <th style="padding: 5px 2px; text-align: left;">Observación</th>
+            <th style="padding: 5px 2px; text-align: right;">Débitos</th>
+            <th style="padding: 5px 2px; text-align: right;">Créditos</th>
+            <th style="padding: 5px 2px; text-align: right;">Saldo final</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for doc in grupo.documentos %}
+        <tr style="border-bottom: 1px solid #e2e8f0; background: {% cycle '#fff' '#f8fafc' %};">
+            <td style="padding: 3px 2px; text-align: center;">{{ doc.fecha_display }}</td>
+            <td style="padding: 3px 2px;">{{ doc.tipo_codigo }}</td>
+            <td style="padding: 3px 2px;">{{ doc.prefijo }}</td>
+            <td style="padding: 3px 2px;">{{ doc.numero }}</td>
+            <td style="padding: 3px 2px;">{{ doc.tercero_descripcion }}</td>
+            <td style="padding: 3px 2px;">{{ doc.observacion|observaciones_impresion }}</td>
+            <td style="padding: 3px 2px; text-align: right;">{{ doc.debitos|formato_colombiano:2 }}</td>
+            <td style="padding: 3px 2px; text-align: right;">{{ doc.creditos|formato_colombiano:2 }}</td>
+            <td style="padding: 3px 2px; text-align: right; color: #94a3b8;">—</td>
+        </tr>
+        {% endfor %}
+        <tr style="background: #e2e8f0; font-weight: 700; color: #1e3a5f;">
+            <td colspan="5" style="padding: 5px 2px;"></td>
+            <td style="padding: 5px 2px; text-align: right;">Totales cuenta</td>
+            <td style="padding: 5px 2px; text-align: right;">{{ grupo.total_debitos|formato_colombiano:2 }}</td>
+            <td style="padding: 5px 2px; text-align: right;">{{ grupo.total_creditos|formato_colombiano:2 }}</td>
+            <td style="padding: 5px 2px; text-align: right;">{{ grupo.saldo_final|formato_colombiano:2 }}</td>
+        </tr>
+    </tbody>
+</table>
+{% endfor %}
+<table class="sf-table" style="width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 6.2pt; border: 1px solid #d4d4d4; margin-top: 4px;">
+    <colgroup>
+        <col style="width: 9%;">
+        <col style="width: 7%;">
+        <col style="width: 6%;">
+        <col style="width: 7%;">
+        <col style="width: 16%;">
+        <col style="width: 25%;">
+        <col style="width: 10%;">
+        <col style="width: 10%;">
+        <col style="width: 10%;">
+    </colgroup>
+    <tbody>
+        <tr style="background: #e2e8f0; font-weight: 700; color: #1e3a5f;">
+            <td colspan="5" style="padding: 6px 5px;"></td>
+            <td style="padding: 6px 5px; text-align: right;">Total general</td>
+            <td style="padding: 6px 5px; text-align: right;">{{ totales.debitos|formato_colombiano:2 }}</td>
+            <td style="padding: 6px 5px; text-align: right;">{{ totales.creditos|formato_colombiano:2 }}</td>
+            <td style="padding: 6px 5px; text-align: right; color: #94a3b8;">—</td>
+        </tr>
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}

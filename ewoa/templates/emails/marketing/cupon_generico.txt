@@ -1,0 +1,8 @@
+{{ asunto }}
+
+{% for parrafo in parrafos %}{{ parrafo }}
+
+{% endfor %}
+--
+Recibes este mensaje porque autorizaste comunicaciones comerciales de {{ empresa_nombre|default:marca }}.
+{% if url_baja %}Para cancelar tu suscripción: {{ url_baja }}{% endif %}

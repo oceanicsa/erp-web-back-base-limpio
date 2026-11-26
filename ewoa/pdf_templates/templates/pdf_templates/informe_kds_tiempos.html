@@ -1,0 +1,287 @@
+{# prettier-ignore #}
+{# @formatter:off #}
+{% extends "pdf_templates/base_informe.html" %}
+{% load number_format %}
+
+{% block title %}Informe KDS — tiempos{% endblock %}
+
+{% block titulo_informe %}Informe KDS — tiempos de preparación{% endblock %}
+
+{% block subtitulo_informe %}
+<div style="font-size: 8pt; color: #1e3a5f; margin-top: 6px; font-weight: 600;">
+    Rango de fechas: {{ fecha_desde|date:"d/m/Y" }} — {{ fecha_hasta|date:"d/m/Y" }}
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    @page {
+        size: letter landscape;
+        margin: 8mm 8mm 8mm 8mm;
+    }
+
+    .kds-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 6.5pt;
+        page-break-inside: auto !important;
+    }
+    .kds-table tr {
+        page-break-inside: avoid !important;
+        page-break-after: auto !important;
+    }
+    .kds-table thead {
+        display: table-header-group;
+    }
+
+    .th-base {
+        padding: 6px 6px;
+        font-weight: 600;
+        color: #1e3a5f;
+        border-bottom: 1px solid #e2e8f0;
+        background: #f1f5f9;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .td-base {
+        padding: 5px 6px;
+        border-bottom: 1px solid #e2e8f0;
+        color: #1e3a5f;
+        text-align: center;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+    .td-left { text-align: left; }
+    .th-left { text-align: left; }
+    .celda-numero {
+        font-family: 'Courier New', monospace;
+        white-space: nowrap;
+        text-align: center;
+    }
+
+    /* Fila completa: producto con el menor tiempo (mín.) del grupo vs. el mayor (máx.) */
+    .tr-destacado-min td {
+        background: #bbf7d0;
+    }
+    .tr-destacado-max td {
+        background: #fef9c3;
+    }
+
+    .grupo-titulo-row {
+        background: #e8ecf0;
+    }
+    .grupo-titulo-row td {
+        font-size: 7.5pt;
+        font-weight: 700;
+        color: #374151;
+        padding: 6px 8px;
+    }
+    .grupo-titulo-row .grupo-titulo-nombre {
+        width: 36%;
+        max-width: 36%;
+        font-weight: 700;
+    }
+    .grupo-titulo-row .grupo-titulo-val {
+        font-family: 'Courier New', monospace;
+        font-weight: 700;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+        font-size: 7pt;
+    }
+
+    .contenedor-grupos {
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        overflow: hidden;
+        margin-top: 8px;
+    }
+
+    .resumen-card {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+    }
+    .resumen-grid {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+    }
+    .resumen-cell {
+        display: table-cell;
+        width: 25%;
+        vertical-align: top;
+        padding: 4px 8px;
+        text-align: center;
+    }
+    .resumen-label {
+        font-size: 6pt;
+        color: #64748b;
+        text-align: center;
+    }
+    .resumen-valor {
+        font-size: 8pt;
+        font-weight: 700;
+        color: #1e3a5f;
+        text-align: center;
+        margin-top: 2px;
+    }
+
+    .leyenda-box {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        vertical-align: middle;
+        margin-right: 4px;
+    }
+    .leyenda-item {
+        font-size: 6pt;
+        color: #64748b;
+        margin-right: 12px;
+        display: inline-block;
+    }
+
+    .tr-totales-generales {
+        background: #e8ecf0;
+    }
+    .tr-totales-generales td {
+        color: #374151;
+        font-weight: 700;
+        font-size: 6.5pt;
+        padding: 6px 6px;
+    }
+</style>
+{% endblock %}
+
+{% block header_informe %}
+<div style="margin-bottom: 0; padding-bottom: 10px; border-bottom: 1px solid #d1d5db;">
+    <table style="width: 100%; border-collapse: collapse; table-layout: fixed;">
+        <tr>
+            <td style="width: 18%; vertical-align: middle;">
+                {% include "pdf_templates/snippets/logo_empresa_slot.html" with logo_h=68 logo_w=68 logo_radius=True %}
+            </td>
+            <td style="width: 58%; text-align: center; vertical-align: middle; padding: 0 8px;">
+                <div style="display: block; background: #e8ecf0; color: #1e3a5f; border: 1px solid #d1d5db; padding: 7px 10px; border-radius: 6px; font-size: 10pt; font-weight: 700; letter-spacing: 0.5px; white-space: normal; line-height: 1.2;">
+                    Informe KDS — tiempos de preparación
+                </div>
+                <div style="font-size: 8pt; color: #1e3a5f; margin-top: 6px; font-weight: 600;">
+                    Rango de fechas: {{ fecha_desde|date:"d/m/Y" }} — {{ fecha_hasta|date:"d/m/Y" }}
+                </div>
+            </td>
+            <td style="width: 24%; text-align: right; vertical-align: middle;">
+                <div style="font-size: 9pt; font-weight: 700; color: #1e3a5f; margin-bottom: 2px; word-break: break-word;">
+                    {{ empresa.razon_social }}
+                </div>
+                <div style="font-size: 7.5pt; color: #64748b;">{{ empresa|etiqueta_nit_empresa }}: {{ empresa.nit|default:"N/A"|formato_nit }}</div>
+</td>
+        </tr>
+    </table>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<!-- Filtros aplicados -->
+<div style="border-radius: 6px; overflow: hidden; margin: 0 0 10px 0; font-size: 7pt; border: 1px solid #e2e8f0;">
+    <table style="width: 100%; border-collapse: collapse; background: #fff;">
+        <tr>
+            <td style="padding: 5px 10px; width: 18%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Secciones KDS</td>
+            <td style="padding: 5px 10px; color: #1e3a5f; border-bottom: 1px solid #e2e8f0; word-break: break-word;">{{ filtros_pdf.kds_secciones }}</td>
+        </tr>
+        <tr>
+            <td style="padding: 5px 10px; font-weight: 600; color: #1e3a5f; background: #f1f5f9;">Estados orden</td>
+            <td style="padding: 5px 10px; color: #1e3a5f; word-break: break-word;">{{ filtros_pdf.estados_orden }}</td>
+        </tr>
+    </table>
+</div>
+
+<!-- Bloque A: resumen órdenes -->
+<div class="resumen-card">
+    <div style="font-size: 7pt; font-weight: 700; color: #1e3a5f; margin-bottom: 8px;">Resumen de órdenes</div>
+    <div class="resumen-grid">
+        <div class="resumen-cell">
+            <div class="resumen-label">Órdenes consideradas</div>
+            <div class="resumen-valor">{{ resumen_pdf.total_ordenes }}</div>
+        </div>
+        <div class="resumen-cell">
+            <div class="resumen-label">Tiempo mínimo</div>
+            <div class="resumen-valor">{{ resumen_pdf.tiempo_minimo }}</div>
+        </div>
+        <div class="resumen-cell">
+            <div class="resumen-label">Tiempo máximo</div>
+            <div class="resumen-valor">{{ resumen_pdf.tiempo_maximo }}</div>
+        </div>
+        <div class="resumen-cell">
+            <div class="resumen-label">Tiempo promedio</div>
+            <div class="resumen-valor">{{ resumen_pdf.tiempo_promedio }}</div>
+        </div>
+    </div>
+    <div style="margin-top: 8px; padding-top: 6px; border-top: 1px solid #e2e8f0;">
+        <span class="leyenda-item"><span class="leyenda-box" style="background: #bbf7d0; border: 1px solid #86efac;"></span> Producto con menor tiempo de preparación del grupo</span>
+        <span class="leyenda-item"><span class="leyenda-box" style="background: #fef9c3; border: 1px solid #fde047;"></span> Producto con mayor tiempo de preparación del grupo</span>
+    </div>
+</div>
+
+<!-- Bloque B: por grupo de producto (contenedor unificado) -->
+{% if grupos_pdf %}
+<div class="contenedor-grupos">
+    <table class="kds-table">
+        <thead>
+            <tr>
+                <th colspan="5" style="padding: 8px 8px; font-size: 7pt; font-weight: 700; color: #1e3a5f; text-align: left; background: #fff; border-bottom: 1px solid #d1d5db;">Tiempos de preparación por producto</th>
+            </tr>
+            <tr>
+                <th class="th-base th-left" style="width: 36%;">Producto</th>
+                <th class="th-base" style="width: 10%;">Preparaciones</th>
+                <th class="th-base" style="width: 18%;">Mínimo</th>
+                <th class="th-base" style="width: 18%;">Máximo</th>
+                <th class="th-base" style="width: 18%;">Promedio</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for g in grupos_pdf %}
+            <tr class="grupo-titulo-row">
+                {% if g.productos %}
+                <td class="td-left grupo-titulo-nombre">{{ g.grupo_descripcion }}</td>
+                <td class="grupo-titulo-val" style="width: 10%;">{{ g.totales.veces }}</td>
+                <td class="grupo-titulo-val" style="width: 18%;">{{ g.totales.minimo }}</td>
+                <td class="grupo-titulo-val" style="width: 18%;">{{ g.totales.maximo }}</td>
+                <td class="grupo-titulo-val" style="width: 18%;">{{ g.totales.promedio }}</td>
+                {% else %}
+                <td colspan="5" class="td-left">{{ g.grupo_descripcion }}</td>
+                {% endif %}
+            </tr>
+            {% for p in g.productos %}
+            <tr class="{% if p.destacado_min and p.destacado_max %}tr-destacado-min{% elif p.destacado_min %}tr-destacado-min{% elif p.destacado_max %}tr-destacado-max{% endif %}">
+                <td class="td-base td-left" style="padding-left: 16px;">{{ p.descripcion }}</td>
+                <td class="td-base celda-numero">{{ p.veces }}</td>
+                <td class="td-base celda-numero">{{ p.minimo }}</td>
+                <td class="td-base celda-numero">{{ p.maximo }}</td>
+                <td class="td-base celda-numero">{{ p.promedio }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="td-base" style="text-align: center; color: #64748b;">Sin productos en este grupo para el periodo.</td>
+            </tr>
+            {% endfor %}
+            {% endfor %}
+
+            <!-- Totales generales integrados -->
+            <tr class="tr-totales-generales">
+                <td class="td-left" style="padding-left: 6px;">Total general</td>
+                <td class="celda-numero td-base" style="text-align: center;">{{ totales_pdf.total_veces }}</td>
+                <td class="celda-numero td-base" style="text-align: center;">{{ totales_pdf.minimo }}</td>
+                <td class="celda-numero td-base" style="text-align: center;">{{ totales_pdf.maximo }}</td>
+                <td class="celda-numero td-base" style="text-align: center;">{{ totales_pdf.promedio }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% else %}
+{% include "pdf_templates/snippets/mensaje_informe_sin_datos.html" %}
+{% endif %}
+
+{% endblock %}

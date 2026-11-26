@@ -1,0 +1,161 @@
+{% extends "pdf_templates/base_informe.html" %}
+{% load number_format %}
+
+{% block title %}Compras de activos fijos{% endblock %}
+
+{% block titulo_informe_estilo %}display: inline-block; background: #e8ecf0; color: #1e3a5f; border: 1px solid #d1d5db; padding: 8px 35px; border-radius: 6px; font-size: 11pt; font-weight: 700; letter-spacing: 0.3px;{% endblock %}
+
+{% block titulo_informe %}{{ titulo_informe|default:"Compras de activos fijos" }}{% endblock %}
+
+{% block subtitulo_informe %}
+{% if filtros.fecha %}
+<div style="font-size: 8pt; color: #1e3a5f; margin-top: 6px; font-weight: 600;">{{ filtros.fecha }}</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    @page { size: letter; margin: 10mm 8mm 12mm 8mm; }
+    .af-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        font-size: 5.8pt;
+        border: 1px solid #e2e8f0;
+    }
+    .af-table thead { display: table-header-group; }
+    .af-table tr { page-break-inside: avoid; }
+    .af-table th, .af-table td {
+        padding: 3px 2px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    .af-table thead th {
+        font-weight: 600;
+        color: #1e3a5f;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .af-table td.num,
+    .af-table th.num { text-align: right; white-space: nowrap; }
+    .bod-header { background: #e8ecf0; color: #1e3a5f; font-weight: 700; }
+    .bod-subtotal {
+        background: #e2e8f0;
+        font-weight: 700;
+        color: #1e3a5f;
+        border-top: 1px solid #cbd5e1;
+    }
+    .fila-totales {
+        background: linear-gradient(to right, #e2e8f0, #f1f5f9);
+        border-top: 1px solid #d1d5db;
+        font-weight: 700;
+        color: #1e3a5f;
+    }
+    .fila-totales td { color: #1e3a5f; }
+    .total-registros {
+        margin-top: 8px;
+        font-size: 9pt;
+        font-weight: 700;
+        color: #1e3a5f;
+        text-align: center;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+{% if filtros_filas %}
+<div style="border-radius: 6px; overflow: hidden; margin: 8px 0 6px 0; font-size: 7pt; border: 1px solid #e2e8f0;">
+    <table style="width: 100%; border-collapse: collapse; background: #fff;">
+        {% for l1, v1, l2, v2 in filtros_filas %}
+        <tr>
+            {% if l1 %}
+            <td style="padding: 5px 10px; width: 18%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">{{ l1 }}</td>
+            <td style="padding: 5px 10px; width: 32%; color: #334155; border-bottom: 1px solid #e2e8f0;">{{ v1 }}</td>
+            {% else %}
+            <td colspan="2" style="border-bottom: 1px solid #e2e8f0;"></td>
+            {% endif %}
+            {% if l2 %}
+            <td style="padding: 5px 10px; width: 18%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">{{ l2 }}</td>
+            <td style="padding: 5px 10px; color: #334155; border-bottom: 1px solid #e2e8f0;">{{ v2 }}</td>
+            {% else %}
+            <td colspan="2" style="border-bottom: 1px solid #e2e8f0;"></td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endif %}
+
+{% if sin_datos %}
+<div style="padding: 16px; text-align: center; color: #64748b; font-size: 8pt; border: 1px dashed #cbd5e1; border-radius: 6px;">
+    {% include "pdf_templates/snippets/mensaje_informe_sin_datos.html" %}
+</div>
+{% else %}
+<table class="af-table">
+    <colgroup>
+        <col style="width: 8%;" />
+        <col style="width: 9%;" />
+        <col style="width: 13%;" />
+        <col style="width: 11%;" />
+        <col style="width: 10%;" />
+        <col style="width: 6%;" />
+        <col style="width: 9%;" />
+        <col style="width: 8%;" />
+        <col style="width: 5%;" />
+        <col style="width: 9%;" />
+        <col style="width: 12%;" />
+    </colgroup>
+    <thead>
+        <tr style="background: #f1f5f9;">
+            <th style="padding: 4px 2px; text-align: center;">Fecha</th>
+            <th style="padding: 4px 2px; text-align: left;">N° factura</th>
+            <th style="padding: 4px 2px; text-align: left;">Tercero</th>
+            <th style="padding: 4px 2px; text-align: left;">Tipo activo fijo</th>
+            <th style="padding: 4px 2px; text-align: left;">Activo fijo</th>
+            <th style="padding: 4px 2px; text-align: right;" class="num">Cantidad</th>
+            <th style="padding: 4px 2px; text-align: right;" class="num">V. unitario</th>
+            <th style="padding: 4px 2px; text-align: right;" class="num">Descuento</th>
+            <th style="padding: 4px 2px; text-align: right;" class="num">% IVA</th>
+            <th style="padding: 4px 2px; text-align: right;" class="num">Valor IVA</th>
+            <th style="padding: 4px 2px; text-align: right;" class="num">Valor total</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for grupo in grupos %}
+        <tr class="bod-header">
+            <td colspan="11" style="padding: 4px 4px;">Bodega: {{ grupo.bodega }}</td>
+        </tr>
+        {% for fila in grupo.filas %}
+        <tr style="border-bottom: 1px solid #e2e8f0; background: {% cycle '#fff' '#f8fafc' %};">
+            <td style="text-align: center;">{{ fila.fecha_fmt }}</td>
+            <td>{{ fila.numero_factura }}</td>
+            <td>{{ fila.tercero }}</td>
+            <td>{{ fila.tipo_activo_fijo }}</td>
+            <td>{{ fila.activo_fijo }}</td>
+            <td class="num">{{ fila.cantidad|formato_colombiano:2 }}</td>
+            <td class="num">{{ fila.valor_unitario|formato_colombiano:2 }}</td>
+            <td class="num">{{ fila.descuento_total|formato_colombiano:2 }}</td>
+            <td class="num">{{ fila.porcentaje_iva|formato_colombiano:2 }}</td>
+            <td class="num">{{ fila.valor_iva|formato_colombiano:2 }}</td>
+            <td class="num">{{ fila.valor_total|formato_colombiano:2 }}</td>
+        </tr>
+        {% endfor %}
+        <tr class="bod-subtotal">
+            <td colspan="7" style="padding: 4px;">Subtotal {{ grupo.bodega }}</td>
+            <td class="num">{{ grupo.subtotales.descuento|formato_colombiano:2 }}</td>
+            <td></td>
+            <td class="num">{{ grupo.subtotales.iva|formato_colombiano:2 }}</td>
+            <td class="num">{{ grupo.subtotales.total|formato_colombiano:2 }}</td>
+        </tr>
+        {% endfor %}
+        <tr class="fila-totales">
+            <td colspan="7" style="padding: 5px 4px;">Total general</td>
+            <td class="num" style="padding: 5px 2px;">{{ totales.descuento|formato_colombiano:2 }}</td>
+            <td style="padding: 5px 2px;"></td>
+            <td class="num" style="padding: 5px 2px;">{{ totales.iva|formato_colombiano:2 }}</td>
+            <td class="num" style="padding: 5px 2px;">{{ totales.total|formato_colombiano:2 }}</td>
+        </tr>
+    </tbody>
+</table>
+<div class="total-registros">Total registros: {{ total_registros }}</div>
+{% endif %}
+{% endblock %}

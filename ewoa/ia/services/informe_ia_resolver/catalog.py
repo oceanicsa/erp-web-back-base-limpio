@@ -1,0 +1,45 @@
+"""
+Códigos de informe alineados a erp-web-front/src/config/informeIaCatalog.ts.
+
+Al añadir un informe en el front, registrar handler aquí y en handlers.
+"""
+
+INFORME_IA_CODIGOS: tuple[str, ...] = (
+    "pos_cuadre_caja",
+    "pos_resumen_ventas",
+    "pos_domicilios",
+    "pos_propinas",
+    "pos_ventas_forma_pago",
+    "pos_ventas_producto_grupo",
+    "pos_facturas_detalladas",
+    "pos_facturas_no_pagadas",
+    "pos_auditorias",
+    "pos_tirilla_cierre",
+    "pos_rendimiento_kds",
+    "pos_monedero_aperturas",
+    "informe_gastos",
+    "productos_mas_vendidos",
+    "grafico_ventas",
+    "resumen_ventas",
+    "informes_varios",
+    "kardex_detallado",
+    "kardex_consolidado",
+    "saldos_resumidos",
+    "saldos_detallado",
+    "compras_activo_fijo",
+    "ctb_balance_general",
+    "ctb_balance_prueba",
+    "ctb_estado_resultados",
+    "ctb_saldos_fecha",
+    "ctb_movimiento",
+    "ctb_auxiliar",
+    "ctb_comparativo",
+    "cxc_extracto_factura",
+    "cxc_cartera_edades",
+    "cxc_listado_recibos",
+    "cxc_movimiento",
+    "cxp_extracto_factura",
+    "cxp_proveedor_edades",
+    "cxp_listado_pagos",
+    "cxp_movimiento",
+)

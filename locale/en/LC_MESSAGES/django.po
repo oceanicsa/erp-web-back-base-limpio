@@ -1,0 +1,9071 @@
+# English catalog for user-facing strings.
+# Copyright (C) Oceanic
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: erp-web-back\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Usuario ya existente"
+msgstr "User already exists"
+
+msgid "especificado"
+msgstr "specified"
+
+msgid "Ya existe un usuario con el correo {email}"
+msgstr "A user with email {email} already exists"
+
+msgid "Verificar datos del correo"
+msgstr "Check the email"
+
+msgid "La bodega indicada no existe"
+msgstr "The specified warehouse is invalid or missing"
+
+msgid "Archivo makeself sin línea skip."
+msgstr "Makeself file is missing the skip line."
+
+msgid "El campo 'bodega' es obligatorio"
+msgstr "The 'bodega' field is required"
+
+msgid "El valor de fecha_inicial es obligatorio"
+msgstr "The start date is required"
+
+msgid "El valor de fecha_final es obligatorio"
+msgstr "The end date is required"
+
+msgid "La fecha Desde no puede ser mayor que Hasta"
+msgstr "The start date cannot be after the end date"
+
+msgid "Debe indicar bodega"
+msgstr "A warehouse is required"
+
+msgid "El campo 'fecha_final' es obligatorio"
+msgstr "The 'fecha_final' field is required"
+
+msgid "El campo 'fecha_hasta' es obligatorio"
+msgstr "The 'fecha_hasta' field is required"
+
+msgid "Debe indicar al menos una sección KDS (kds_secciones)."
+msgstr "Select at least one KDS station (kds_secciones)."
+
+msgid "El PDF generado está vacío."
+msgstr "The generated PDF is empty."
+
+msgid "Código de emparejamiento inválido."
+msgstr "Invalid pairing code."
+
+msgid "No se pudo generar código de emparejamiento."
+msgstr "Could not generate a pairing code."
+
+msgid "El valor de fecha es obligatorio"
+msgstr "The date is required"
+
+msgid "El valor de fecha no tiene un formato válido"
+msgstr "The date format is invalid"
+
+msgid "El valor de bodega es obligatorio"
+msgstr "The warehouse is required"
+
+msgid "El archivo XML está vacío o no contiene contenido válido."
+msgstr "The XML file is empty or has no valid content."
+
+msgid "No se encontró ningún archivo .xml dentro del ZIP"
+msgstr "No .xml file was found inside the ZIP"
+
+msgid "Número de factura vacío"
+msgstr "Invoice number is empty"
+
+msgid "No se pudo determinar empresa_id o suscriptor_id del usuario"
+msgstr "Could not determine the user's company or subscriber id"
+
+msgid "FACLATAM_SQS_REQUEST_QUEUE_URL no está configurado"
+msgstr "FACLATAM_SQS_REQUEST_QUEUE_URL is not configured"
+
+msgid "El parámetro 'fecha_corte' es requerido"
+msgstr "The 'fecha_corte' parameter is required"
+
+msgid "Debe seleccionar al menos un punto de venta"
+msgstr "Select at least one point of sale"
+
+msgid "Debe seleccionar al menos un documento de salida"
+msgstr "Select at least one outbound document"
+
+msgid "Formato de fecha de corte inválido. Use YYYY-MM-DD"
+msgstr "Invalid cutoff date format. Use YYYY-MM-DD"
+
+msgid "La fecha de corte no puede ser mayor a la fecha actual"
+msgstr "The cutoff date cannot be after today"
+
+msgid "WHATSAPP_MICROSERVICE_URL no está configurado"
+msgstr "WHATSAPP_MICROSERVICE_URL is not configured"
+
+msgid "El PDF generado está vacío"
+msgstr "The generated PDF is empty"
+
+msgid "La bodega no existe."
+msgstr "The warehouse is invalid or missing."
+
+msgid "La bodega no está activa."
+msgstr "The warehouse is not active."
+
+msgid "periodicidad inválida"
+msgstr "Invalid frequency"
+
+msgid "El archivo PDF está vacío."
+msgstr "The PDF file is empty."
+
+msgid "El PDF no contiene páginas."
+msgstr "The PDF has no pages."
+
+msgid "El año debe ser mayor a 2024"
+msgstr "The year must be greater than 2024"
+
+msgid "El año debe ser un número válido"
+msgstr "The year must be a valid number"
+
+msgid "La tarifa debe ser mayor a cero"
+msgstr "The rate must be greater than zero"
+
+msgid "La tarifa debe ser un número válido"
+msgstr "The rate must be a valid number"
+
+msgid "Acción no válida"
+msgstr "Invalid action"
+
+msgid "Los IDs deben ser números válidos"
+msgstr "IDs must be valid numbers"
+
+msgid "El documento debe tener una forma de pago asignada"
+msgstr "The document must have a payment method"
+
+msgid "OPENAI_API_KEY no está configurado en settings."
+msgstr "OPENAI_API_KEY is not configured in settings."
+
+msgid "El año debe estar entre 2025 y 3000"
+msgstr "The year must be between 2025 and 3000"
+
+msgid "La tarifa debe ser mayor o igual a cero"
+msgstr "The rate must be greater than or equal to zero"
+
+msgid "El orden debe ser un número válido"
+msgstr "The order must be a valid number"
+
+msgid "El documento está anulado."
+msgstr "The document is voided."
+
+msgid "El tipo de documento no está activo."
+msgstr "The document type is not active."
+
+msgid "No se encontraron tipos de documento válidos"
+msgstr "No valid document types were found"
+
+msgid "No hay superusuario activo en el tenant."
+msgstr "There is no active superuser in the tenant."
+
+msgid "No hay tipo de documento factura compra activo."
+msgstr "There is no active purchase-invoice document type."
+
+msgid "No se obtuvo access token de Outlook."
+msgstr "Could not get an Outlook access token."
+
+msgid "Correo o contraseña IMAP no configurados."
+msgstr "IMAP email or password is not configured."
+
+msgid "La conexión IMAP debe usar SSL/TLS."
+msgstr "The IMAP connection must use SSL/TLS."
+
+msgid "No hay credenciales configuradas."
+msgstr "No credentials are configured."
+
+msgid "La regla debe definir codigo"
+msgstr "The rule must define codigo"
+
+msgid "No se pudieron sembrar tipos en la BD default."
+msgstr "Could not seed types in the default database."
+
+msgid "El archivo de firma está vacío."
+msgstr "The signature file is empty."
+
+msgid "El documento no es factura de venta."
+msgstr "The document is not a sales invoice."
+
+msgid "La nota crédito requiere factura origen para ERP Pyme."
+msgstr "The credit note requires a source invoice for ERP Pyme."
+
+msgid "El documento no es nota crédito de factura de compra."
+msgstr "The document is not a purchase-invoice credit note."
+
+msgid "El documento no tiene ítems para enviar a ERP Pyme."
+msgstr "The document has no items to send to ERP Pyme."
+
+msgid ""
+"La forma de pago «%(nombre)s» no está configurada para enviar a Oceanic ERP "
+"Pyme."
+msgstr ""
+"Payment method «%(nombre)s» is not set up to send to Oceanic ERP Pyme."
+
+msgid ""
+"En Tablas → Formas de pago, asigne el código en Oceanic ERP Pyme."
+msgstr ""
+"In Tables → Payment methods, set the Oceanic ERP Pyme code."
+
+msgid "La fórmula divide por cero."
+msgstr "The formula divides by zero."
+
+msgid "El mes debe estar entre 1 y 12."
+msgstr "The month must be between 1 and 12."
+
+msgid "El período indicado no existe."
+msgstr "The specified period is invalid or missing."
+
+msgid "El NIT es obligatorio"
+msgstr "The tax ID is required"
+
+msgid "El NIT solo puede contener dígitos"
+msgstr "The tax ID can only contain digits"
+
+msgid "El NIT debe tener al menos 5 dígitos"
+msgstr "The tax ID must have at least 5 digits"
+
+msgid "El NIT no puede exceder 15 dígitos"
+msgstr "The tax ID cannot exceed 15 digits"
+
+msgid "No tiene permiso para liquidar nómina"
+msgstr "You do not have permission to run payroll"
+
+msgid "No envíe quincena para un tipo de nómina mensual"
+msgstr "Do not send a fortnight for a monthly payroll type"
+
+msgid "No puede eliminar un concepto de sistema"
+msgstr "You cannot delete a system concept"
+
+msgid "No ha establecido el salario mínimo."
+msgstr "The minimum wage has not been set."
+
+msgid "El año no es válido."
+msgstr "The year is not valid."
+
+msgid "modo no es válido."
+msgstr "The mode is not valid."
+
+msgid "Respuesta sin UUID"
+msgstr "Response has no UUID"
+
+msgid "Respuesta inesperada de PrintNode al listar impresoras."
+msgstr "Unexpected PrintNode response while listing printers."
+
+msgid "Instalador no disponible en el servidor."
+msgstr "The installer is not available on the server."
+
+msgid "Instalador no disponible."
+msgstr "The installer is not available."
+
+msgid "Empresa no encontrada."
+msgstr "Company not found."
+
+msgid "Recibo POS no reconocido"
+msgstr "Unrecognized POS receipt"
+
+msgid "agente no encontrado"
+msgstr "Agent not found"
+
+msgid "Ticket demasiado grande para PrintBridge."
+msgstr "The ticket is too large for PrintBridge."
+
+msgid "PrintBridge reiniciado. Vuelva a emparejar el agente."
+msgstr "PrintBridge has been reset. Pair the agent again."
+
+msgid "No se pudo reiniciar PrintBridge. Intente más tarde."
+msgstr "Could not reset PrintBridge. Try again later."
+
+msgid "Producto no encontrado en papelera"
+msgstr "Product not found in the trash"
+
+msgid "Refresh token Gmail no configurado."
+msgstr "Gmail refresh token is not configured."
+
+msgid "OAuth Gmail no configurado en el servidor."
+msgstr "Gmail OAuth is not configured on the server."
+
+msgid "OAuth Outlook no configurado en el servidor."
+msgstr "Outlook OAuth is not configured on the server."
+
+msgid "Refresh token Outlook no configurado."
+msgstr "Outlook refresh token is not configured."
+
+msgid "Documento sin tipo_de_documento_id"
+msgstr "Document has no document type"
+
+msgid "CUFE es requerido"
+msgstr "CUFE is required"
+
+msgid "dato_graficar debe ser 'valor' o 'cantidad'"
+msgstr "dato_graficar must be 'valor' or 'cantidad'"
+
+msgid "Proporcione un CUFE válido"
+msgstr "Provide a valid CUFE"
+
+msgid "Ya existe un usuario con el nombre especificado"
+msgstr "A user with the specified username already exists"
+
+msgid "Verificar datos del usuario"
+msgstr "Check the user details"
+
+msgid "El documento no está en estado editable"
+msgstr "The document is not in an editable state"
+
+msgid "Abra el documento en edición o verifique el período."
+msgstr "Open the document for editing or check the period."
+
+msgid "Seleccione una bodega activa. En Remisión, la bodega de generación debe ser distinta a la del ítem origen."
+msgstr "Select an active warehouse. For delivery notes, the generation warehouse must differ from the source item warehouse."
+
+msgid "No tiene permiso para %(action)s líneas de gasto."
+msgstr "You do not have permission to %(action)s expense lines."
+
+msgid "Solicite al administrador el permiso correspondiente."
+msgstr "Ask an administrator for the required permission."
+
+msgid "La línea de gasto no existe."
+msgstr "The expense line does not exist."
+
+msgid "Verifique el identificador e intente nuevamente."
+msgstr "Check the identifier and try again."
+
+msgid "documento"
+msgstr "document"
+
+msgid "gasto"
+msgstr "expense"
+
+msgid "valor base"
+msgstr "base amount"
+
+msgid "El campo %(field)s es obligatorio."
+msgstr "The %(field)s field is required."
+
+msgid "Complete los datos obligatorios para poder guardar."
+msgstr "Fill in the required data before saving."
+
+msgid "Revise los valores ingresados e intente nuevamente."
+msgstr "Review the values entered and try again."
+
+msgid "El gasto no está activo o no existe."
+msgstr "The expense is inactive or does not exist."
+
+msgid "Seleccione un gasto activo del catálogo."
+msgstr "Select an active expense from the catalog."
+
+msgid "Esta factura ya tiene líneas de producto. No se pueden mezclar productos y gastos en el mismo documento."
+msgstr "This invoice already has product lines. Products and expenses cannot be mixed on the same document."
+
+msgid "Genere una factura de compra aparte para los gastos (RN-05)."
+msgstr "Create a separate purchase invoice for expenses (RN-05)."
+
+msgid "El modo del documento (producto/gasto) no se puede cambiar porque ya fue contabilizado."
+msgstr "The document mode (product/expense) cannot be changed because it was already posted to accounting."
+
+msgid "No modifique el tipo de líneas de un documento interfazado (RN-06)."
+msgstr "Do not change line types on an interfaced document (RN-06)."
+
+msgid "Factura Electrónica de Venta"
+msgstr "Electronic sales invoice"
+
+msgid "Factura de Venta"
+msgstr "Sales invoice"
+
+msgid "Representación Gráfica de {title}"
+msgstr "Graphic representation of {title}"
+
+msgid "Representación impresa de {title}"
+msgstr "Printed representation of {title}"
+
+msgid "Representación impresa de Factura Electrónica de Venta"
+msgstr "Printed representation of electronic sales invoice"
+
+msgid "Documento generado por Software Empresarial Oceanic S.A.S. www.oceanicsa.com Nit. 901.057.473"
+msgstr "Document generated by Oceanic Business Software S.A.S. www.oceanicsa.com Tax ID 901.057.473"
+
+msgid "Bienvenido a Unno 🚀"
+msgstr "Welcome to Unno 🚀"
+
+msgid "Solicitud Restablecer Contraseña ERP Software Empresarial Oceanic"
+msgstr "Password reset request — Oceanic ERP"
+
+msgid "Sin permiso para abonos de separado"
+msgstr "No permission for layaway payments"
+
+msgid "No tiene permiso para esta operación."
+msgstr "You do not have permission for this operation."
+
+msgid "Solicite permisos de pago en inventario."
+msgstr "Request inventory payment permissions."
+
+msgid "Abono no encontrado"
+msgstr "Payment not found"
+
+msgid "No existe el abono indicado."
+msgstr "The specified payment does not exist."
+
+msgid "Verifique el identificador."
+msgstr "Check the identifier."
+
+msgid "El valor del abono no es válido."
+msgstr "The payment amount is invalid."
+
+msgid "Envíe un monto numérico mayor a cero."
+msgstr "Enter a numeric amount greater than zero."
+
+msgid "El valor del abono debe ser mayor a cero."
+msgstr "The payment amount must be greater than zero."
+
+msgid "Corrija el monto."
+msgstr "Correct the amount."
+
+msgid "No se pudo determinar la bodega del separado."
+msgstr "Could not determine the layaway warehouse."
+
+msgid "Indique bodega_id o agregue líneas con bodega."
+msgstr "Provide bodega_id or add lines with a warehouse."
+
+msgid "El documento no es un separado."
+msgstr "The document is not a layaway."
+
+msgid "Use un documento de clase Separado."
+msgstr "Use a layaway document type."
+
+msgid "Solo un separado activo puede recibir abonos."
+msgstr "Only an active layaway can receive payments."
+
+msgid "Verifique el estado del separado."
+msgstr "Check the layaway status."
+
+msgid "No se puede modificar el precio de un ítem de separado."
+msgstr "The unit price of a layaway line item cannot be changed."
+
+msgid "No se puede anular abonos en este estado del separado."
+msgstr "Payments cannot be voided in this layaway status."
+
+msgid "El separado ya está facturado o cancelado."
+msgstr "The layaway is already invoiced or cancelled."
+
+msgid "El abono no puede superar el saldo pendiente."
+msgstr "The payment cannot exceed the outstanding balance."
+
+msgid "Saldo pendiente: %(saldo)s."
+msgstr "Outstanding balance: %(saldo)s."
+
+msgid "La forma de pago es obligatoria."
+msgstr "Payment method is required."
+
+msgid "Seleccione una forma de pago activa."
+msgstr "Select an active payment method."
+
+msgid "La forma de pago no está habilitada para ventas."
+msgstr "The payment method is not enabled for sales."
+
+msgid "Elija una forma de pago para ventas."
+msgstr "Choose a payment method for sales."
+
+msgid "El abono ya está anulado."
+msgstr "The payment is already voided."
+
+msgid "Seleccione otro abono."
+msgstr "Select another payment."
+
+msgid "El identificador del abono es obligatorio."
+msgstr "Payment identifier is required."
+
+msgid "Envíe abono_id en la consulta."
+msgstr "Send abono_id in the query string."
+
+msgid "No hay existencia disponible para separar (disponible = físico − comprometido: %(disponible)s)."
+msgstr "No stock available to lay away (available = on hand − committed: %(disponible)s)."
+
+msgid "Reduzca la cantidad, libere otros separados o reabastezca la bodega."
+msgstr "Reduce the quantity, release other layaways, or restock the warehouse."
+
+msgid "Solo un separado completado (saldo en cero) puede convertirse a factura de venta."
+msgstr "Only a completed layaway (zero balance) can be converted to a sales invoice."
+
+msgid "El separado tiene saldo pendiente de %(saldo)s. Registre abonos hasta cubrir el total."
+msgstr "The layaway has an outstanding balance of %(saldo)s. Record payments until the total is covered."
+
+msgid "Tipos de factura de venta permitidos para cerrar el separado"
+msgstr "Sales invoice types allowed to close the layaway"
+
+msgid "Error al enviar correo electrónico"
+msgstr "Error sending email"
+
+msgid "Verifique la configuración de correo e intente nuevamente"
+msgstr "Check your email settings and try again"
+
+msgid "No se pudo verificar el cupo de envíos por correo."
+msgstr "Could not verify the email sending quota."
+
+msgid "Intente más tarde o contacte al administrador."
+msgstr "Try again later or contact your administrator."
+
+msgid "Se alcanzó el límite mensual de envíos por correo."
+msgstr "The monthly email sending limit has been reached."
+
+msgid "Espere al siguiente mes o solicite al administrador aumentar el cupo de envíos."
+msgstr "Wait until next month or ask your administrator to increase the send quota."
+
+msgid "No se puede enviar por WhatsApp"
+msgstr "Cannot send via WhatsApp"
+
+msgid "El tercero no tiene un número de WhatsApp registrado"
+msgstr "The third party does not have a WhatsApp number on file"
+
+msgid "Registre un teléfono con indicador WhatsApp en el perfil del tercero"
+msgstr "Register a phone marked for WhatsApp in the third party profile"
+
+msgid "El documento debe estar enviado y aceptado por la DIAN antes de enviarlo por WhatsApp"
+msgstr "The document must be submitted and accepted by DIAN before sending via WhatsApp"
+
+msgid "Envíe el documento a facturación electrónica y espere la respuesta de la DIAN"
+msgstr "Submit the document for electronic invoicing and wait for DIAN's response"
+
+msgid "Límite de envíos por WhatsApp alcanzado"
+msgstr "WhatsApp sending limit reached"
+
+msgid "Se alcanzó el límite de envíos por WhatsApp (%(consumo)s/%(limite)s)."
+msgstr "The WhatsApp sending limit was reached (%(consumo)s/%(limite)s)."
+
+msgid "Contacte al administrador para ampliar el cupo"
+msgstr "Contact your administrator to increase the quota"
+
+msgid "Documento ya enviado por WhatsApp"
+msgstr "Document already sent via WhatsApp"
+
+msgid "Este documento ya fue enviado por WhatsApp con éxito"
+msgstr "This document was already sent successfully via WhatsApp"
+
+msgid "No es necesario volver a enviarlo"
+msgstr "You do not need to send it again"
+
+msgid "Error al enviar por WhatsApp"
+msgstr "Error sending via WhatsApp"
+
+msgid "No se pudo completar el envío por WhatsApp"
+msgstr "Could not complete the WhatsApp send"
+
+msgid "Intente nuevamente en unos minutos. Si el problema persiste, contacte a soporte."
+msgstr "Try again in a few minutes. If the problem persists, contact support."
+
+msgid "Ha excedido el límite de preguntas permitido este mes. Si desea continuar la conversación, por favor contacte a comercial."
+msgstr "You have exceeded the allowed number of questions this month. To continue the conversation, please contact sales."
+
+msgid "Contacte a comercial para ampliar el cupo de consultas IA."
+msgstr "Contact sales to increase your AI query quota."
+
+msgid "El periodo de consultas IA ha vencido. Contacte a comercial o soporte para renovar su cupo."
+msgstr "The AI query period has expired. Contact sales or support to renew your quota."
+
+msgid "Contacte a comercial o soporte para renovar la vigencia de OceanicIA."
+msgstr "Contact sales or support to renew your OceanicIA subscription period."
+
+msgid "No tiene permiso para %(action)s en facturación masiva."
+msgstr "You do not have permission to %(action)s in mass billing."
+
+msgid "Solicite al administrador los permisos de facturación masiva."
+msgstr "Ask your administrator for mass billing permissions."
+
+msgid "La facturación masiva no está habilitada en la empresa."
+msgstr "Mass billing is not enabled for this company."
+
+msgid "Active la opción «Usar facturación masiva» en configuraciones."
+msgstr "Enable «Use mass billing» in system settings."
+
+msgid "Registro de facturación masiva no encontrado."
+msgstr "Mass billing record not found."
+
+msgid "Ya hay una ejecución de facturación masiva en curso."
+msgstr "A mass billing run is already in progress."
+
+msgid "Consulte el estado o espere a que finalice."
+msgstr "Check the status or wait until it finishes."
+
+msgid "Historial de ejecuciones — facturación masiva"
+msgstr "Execution history — mass billing"
+
+msgid "Historial de ejecuciones"
+msgstr "Execution history"
+
+msgid "Ejecución #%(id)s — %(periodo)s — %(tipo)s"
+msgstr "Run #%(id)s — %(periodo)s — %(tipo)s"
+
+msgid "gestionar"
+msgstr "manage"
+
+msgid "generar"
+msgstr "generate"
+
+msgid "El tercero no existe o está inactivo."
+msgstr "The third party does not exist or is inactive."
+
+msgid "Producto inactivo o inexistente."
+msgstr "Product is inactive or does not exist."
+
+msgid "El tipo de documento está inactivo."
+msgstr "The document type is inactive."
+
+msgid "Solo se permiten facturas de venta o remisiones."
+msgstr "Only sales invoices or delivery notes are allowed."
+
+msgid "El periodo de la fecha indicada no existe o está cerrado."
+msgstr "The period for the given date does not exist or is closed."
+
+msgid "La fecha de las facturas es obligatoria."
+msgstr "The invoice date is required."
+
+msgid "Fecha, tipo de documento y prefijo son obligatorios."
+msgstr "Date, document type, and prefix are required."
+
+msgid "No hay terceros activos para facturar."
+msgstr "There are no active third parties to bill."
+
+msgid "Ya facturado en este periodo."
+msgstr "Already billed in this period."
+
+msgid "Estado ejecución facturación masiva"
+msgstr "Mass billing run status"
+
+msgid "Facturación masiva finalizada"
+msgstr "Mass billing finished"
+
+msgid "Ejecución #%(id)s: %(exitos)s correctas, %(errores)s incidencias."
+msgstr "Run #%(id)s: %(exitos)s successful, %(errores)s issues."
+
+msgid "Error interno en el proceso."
+msgstr "Internal error during processing."
+
+msgid "Falta el archivo Excel."
+msgstr "Excel file is missing."
+
+msgid "Generación de facturación masiva en cola"
+msgstr "Mass billing generation queued"
+
+msgid "El archivo Excel está vacío."
+msgstr "The Excel file is empty."
+
+msgid "Falta la columna «%(col)s» en el Excel."
+msgstr "Column «%(col)s» is missing in the Excel file."
+
+msgid "Valor de activo no válido (use S o N)."
+msgstr "Invalid active flag (use S or N)."
+
+msgid "Número no válido."
+msgstr "Invalid number."
+
+msgid "Identificación obligatoria."
+msgstr "Identification is required."
+
+msgid "Código de producto obligatorio."
+msgstr "Product code is required."
+
+msgid "Tercero no encontrado o inactivo."
+msgstr "Third party not found or inactive."
+
+msgid "Producto no encontrado o inactivo."
+msgstr "Product not found or inactive."
+
+msgid "Creada"
+msgstr "Created"
+
+msgid "CxC"
+msgstr "A/R"
+
+msgid "Contabilizada"
+msgstr "Posted"
+
+msgid "Pendiente de contabilizar"
+msgstr "Pending accounting"
+
+msgid "Por contabilizar"
+msgstr "To post"
+
+msgid "CxC pendiente"
+msgstr "A/R pending"
+
+msgid "Contabilidad en proceso"
+msgstr "Accounting in progress"
+
+msgid "Pagado"
+msgstr "Paid"
+
+msgid "Pendiente DIAN"
+msgstr "DIAN pending"
+
+msgid "Error al contabilizar: %(msg)s"
+msgstr "Could not post to ledger: %(msg)s"
+
+msgid "No se pudo completar la factura por un conflicto al guardar. Reintente; si persiste, contacte a soporte."
+msgstr "Could not complete the invoice due to a save conflict. Retry; if it persists, contact support."
+
+msgid "Error al generar la factura. Consulte soporte si persiste."
+msgstr "Could not generate the invoice. Contact support if it persists."
+
+msgid "permitir repetir periodo"
+msgstr "allow repeat in same period"
+
+msgid "Si es verdadero, incluye terceros ya facturados en el mes (sobrescribe la trazabilidad del último documento)."
+msgstr "When true, includes third parties already billed in the month (overwrites traceability to the latest document)."
+
+msgid "contabilizada/DIAN según tipo documento"
+msgstr "posted/DIAN per document type"
+
+msgid "Configuración inactiva o ausente."
+msgstr "Configuration inactive or missing."
+
+msgid "Ya existe factura masiva para este periodo."
+msgstr "A mass invoice already exists for this period."
+
+msgid "Bodega no encontrada para el prefijo indicado."
+msgstr "Warehouse not found for the given prefix."
+
+msgid "El tercero no tiene productos configurados."
+msgstr "The third party has no configured products."
+
+msgid "producto «%(desc)s» inactivo, la factura no se creó"
+msgstr "product «%(desc)s» inactive; invoice was not created"
+
+msgid "Producto «%(desc)s» sin precio vigente."
+msgstr "Product «%(desc)s» has no valid price."
+
+msgid "Falta forma de pago predeterminada del tipo documento."
+msgstr "Default payment method missing on document type."
+
+msgid "Fecha ejecución"
+msgstr "Run date"
+
+msgid "Periodo"
+msgstr "Period"
+
+msgid "Usuario"
+msgstr "User"
+
+msgid "Documentos"
+msgstr "Documents"
+
+msgid "Valor facturado"
+msgstr "Billed amount"
+
+msgid "Incidencias"
+msgstr "Issues"
+
+msgid "Estado"
+msgstr "Status"
+
+msgid "Tercero"
+msgstr "Third party"
+
+msgid "Identificación"
+msgstr "Tax ID"
+
+msgid "Valor factura"
+msgstr "Invoice amount"
+
+msgid "Documento"
+msgstr "Document"
+
+msgid "Detalle"
+msgstr "Detail"
+
+msgid "En proceso"
+msgstr "In progress"
+
+msgid "Completada"
+msgstr "Completed"
+
+msgid "Terminada con errores"
+msgstr "Finished with errors"
+
+msgid "Omitido"
+msgstr "Skipped"
+
+msgid "Correcto"
+msgstr "OK"
+
+msgid "Fecha de factura inválida."
+msgstr "Invalid invoice date."
+
+msgid "Producto duplicado en la lista del tercero."
+msgstr "Duplicate product in the third party list."
+
+msgid "Cantidad no válida."
+msgstr "Invalid quantity."
+
+msgid "La cantidad debe ser mayor que cero."
+msgstr "Quantity must be greater than zero."
+
+msgid "Falta vendedor predeterminado del tipo documento."
+msgstr "Default salesperson missing on document type."
+
+msgid "El campo %(campo)s es obligatorio."
+msgstr "Field %(campo)s is required."
+
+msgid "El campo %(campo)s debe ser numérico."
+msgstr "Field %(campo)s must be numeric."
+
+msgid "La licencia de maternidad se registra como novedad PILA"
+msgstr "Maternity leave is recorded as a PILA event"
+
+msgid "Las vacaciones se registran en el proceso de vacaciones."
+msgstr "Vacations are recorded in the vacation process."
+
+msgid "La prórroga solo aplica a una incapacidad común"
+msgstr "An extension only applies to a common incapacity"
+
+msgid "La prórroga debe ser del mismo empleado"
+msgstr "The extension must belong to the same employee"
+
+msgid "Deducción por subsanar"
+msgstr "Deduction to make up"
+
+msgid "Reliquidaste la nómina. Hay que volver a armar y liquidar la PILA."
+msgstr "You re-liquidated payroll. Rebuild and liquidate the PILA file."
+
+msgid "La ARL por defecto no existe"
+msgstr "The default ARL does not exist"
+
+msgid "El empleado no es válido"
+msgstr "The employee is not valid"
+
+msgid "No se pudo registrar la ejecución en la base de datos de la empresa."
+msgstr "Could not register the run in the company database."
+
+msgid "Permiso restringido"
+msgstr "Restricted permission"
+
+msgid "No tienes permisos para eliminar productos de los movimientos. Comunícate con el administrador del sistema si necesitas realizar esta acción."
+msgstr "You do not have permission to delete products from movements. Contact the system administrator if you need to perform this action."
+
+msgid "Comunícate con el administrador del sistema si necesitas realizar esta acción."
+msgstr "Contact the system administrator if you need to perform this action."
+
+msgid "No tienes permiso para aplicar descuentos en este movimiento."
+msgstr "You do not have permission to apply discounts on this movement."
+
+# --- NEL envío electrónico (API errors) ---
+msgid "No hay nóminas liquidadas en el periodo para enviar"
+msgstr "There are no payroll runs liquidated in the period to send"
+
+msgid "Liquide las nóminas del mes y vuelva a intentar"
+msgstr "Liquidate the month's payroll and try again"
+
+msgid "No hay empleados pendientes de envío en el periodo"
+msgstr "There are no employees pending DIAN submission in the period"
+
+msgid "Verifique detalles liquidados sin envío DIAN"
+msgstr "Check liquidated details without DIAN submission"
+
+msgid "Documento de nómina electrónica no encontrado"
+msgstr "Electronic payroll document not found"
+
+msgid "Registro de nómina no encontrado"
+msgstr "Payroll record not found"
+
+msgid "Verifique el identificador solicitado"
+msgstr "Check the requested identifier"
+
+msgid "Solo se puede reintentar un envío rechazado o sin enviar"
+msgstr "You can only retry a rejected or unsent submission"
+
+msgid "Use reajuste si la DIAN ya aceptó el documento"
+msgstr "Use adjustment if DIAN already accepted the document"
+
+msgid "Solo se reajusta un documento soporte aceptado"
+msgstr "Only an accepted payment support document can be adjusted"
+
+msgid "Seleccione el soporte de pago enviado y aceptado"
+msgstr "Select the payment support that was sent and accepted"
+
+msgid "Espere autorización DIAN o use reintentar si fue rechazado"
+msgstr "Wait for DIAN authorization or use retry if it was rejected"
+
+msgid "Verifique CUNE del soporte o notas previas del empleado"
+msgstr "Check the support CUNE or the employee's prior adjustment notes"
+
+msgid "El documento no tiene trackid ni CUNE para consultar"
+msgstr "The document has no track ID or CUNE to query"
+
+msgid "Espere el callback del envío o reintente el envío"
+msgstr "Wait for the submission callback or retry the submission"
+
+msgid "Usuario sin empresa asociada"
+msgstr "User has no associated company"
+
+msgid "Inicie sesión con un usuario de empresa"
+msgstr "Sign in with a company user account"
+
+msgid "Solo aplica a documento soporte de pago"
+msgstr "Only applies to a payment support document"
+
+msgid "El soporte debe estar aceptado por la DIAN"
+msgstr "The support must be accepted by DIAN"
+
+msgid "El soporte aceptado no tiene CUNE"
+msgstr "The accepted support has no CUNE"
+
+msgid "Ya existe una nota de reemplazo activa para el empleado"
+msgstr "An active replacement adjustment note already exists for the employee"
+
+msgid "Solo se elimina un documento soporte aceptado"
+msgstr "Only an accepted payment support document can be deleted"
+
+msgid "Ya existe una nota de eliminación activa para el empleado"
+msgstr "An active deletion adjustment note already exists for the employee"
+
+msgid "Conceptos sin mapeo FacLatam: %(codigos)s"
+msgstr "Payroll concepts without FacLatam mapping: %(codigos)s"
+
+msgid "Configure token e ID software FacLatam de la empresa antes de enviar nómina electrónica"
+msgstr "Configure the company FacLatam token and software ID before sending electronic payroll"
+
+msgid "Complete habilitación DIAN / operador FacLatam en configuración"
+msgstr "Complete DIAN onboarding / FacLatam operator in settings"
+
+msgid "Token FacLatam de nómina inválido o Apidian no responde"
+msgstr "Invalid payroll FacLatam token or Apidian is not responding"
+
+msgid "Renueve el token del operador y vuelva a intentar"
+msgstr "Renew the operator token and try again"
+
+msgid "No hay folios DIAN disponibles para el envío de nómina"
+msgstr "No DIAN folios available for payroll submission"
+
+msgid "Adquiera un paquete de folios e intente de nuevo"
+msgstr "Purchase a folio package and try again"
+
+msgid "Revise contrato, conceptos y catálogos DIAN del empleado"
+msgstr "Review the employee contract, concepts, and DIAN catalogs"
+
+msgid "Empleado %(empleado_id)s: sin contrato activo para NEL"
+msgstr "Employee %(empleado_id)s: no active contract for electronic payroll"
+
+msgid "No se encontró empresa emisora para NEL"
+msgstr "Payroll issuing company not found for electronic payroll"
+
+msgid "Ciudad %(codigo)s sin faclatam_id (establecimiento o trabajador)"
+msgstr "City %(codigo)s has no faclatam_id (establishment or worker)"
+
+msgid "Tipo nómina periodos/mes=%(n)s sin mapeo DIAN"
+msgstr "Payroll type periods/month=%(n)s has no DIAN mapping"
+
+msgid "Nota de eliminación sin documento referenciado"
+msgstr "Deletion note without referenced document"
+
+msgid "Contrato no disponible en documento referenciado"
+msgstr "Contract not available on referenced document"
+
+msgid "Nota sin documento referenciado"
+msgstr "Note without referenced document"
+
+msgid "Documento referenciado sin CUNE"
+msgstr "Referenced document has no CUNE"
+
+msgid "Tipo cotizante no mapeado: %(codigo)s"
+msgstr "Unmapped contributor type: %(codigo)s"
+
+msgid "Subtipo cotizante no mapeado: %(codigo)s"
+msgstr "Unmapped contributor subtype: %(codigo)s"
+
+msgid "Tipo identificación DIAN no mapeado: %(codigo)s"
+msgstr "Unmapped DIAN ID type: %(codigo)s"
+
+msgid "Contrato sin medio de pago DIAN"
+msgstr "Contract has no DIAN payment method"
+
+msgid "Se agotaron las preguntas disponibles del agente para este mes."
+msgstr "You have used all support agent questions for this month."
+
+msgid "Podrá volver a usar el agente al iniciar el próximo período mensual o contacte a soporte para ampliar su cupo."
+msgstr "You can use the agent again at the start of the next monthly period, or contact support to increase your quota."
+
+msgid "El agente de soporte no está habilitado para su empresa."
+msgstr "The support agent is not enabled for your company."
+
+msgid "El agente no está configurado. Intente más tarde."
+msgstr "The agent is not configured. Please try again later."
+
+msgid "El porcentaje debe estar entre 0 y 100."
+msgstr "The percentage must be between 0 and 100."
+
+msgid "No se puede cambiar el modo de un embargo con pagos."
+msgstr "The mode of a garnishment with payments cannot be changed."
+
+msgid "El valor no puede ser menor que lo ya descontado."
+msgstr "The amount cannot be less than what was already deducted."
+
+msgid "No se puede eliminar un embargo con pagos."
+msgstr "A garnishment with payments cannot be removed."
+
+msgid "No se puede eliminar la excepción: el período está liquidado."
+msgstr "The exception cannot be removed: the period is already settled."
+
+msgid "Devuelva la nómina a borrador para quitar la excepción."
+msgstr "Return the payroll to draft to remove the exception."
+
+msgid "Ya existe una entrega de «%(descripcion)s» para este empleado el %(fecha)s."
+msgstr "A delivery of \"%(descripcion)s\" already exists for this employee on %(fecha)s."
+
+msgid "Cambie la fecha o la descripción, o desactive la entrega anterior."
+msgstr "Change the date or the description, or turn the previous delivery off."
+
+msgid "El tipo no es válido"
+msgstr "The type is not valid."
+
+msgid "La fecha desde no es válida"
+msgstr "The start date is not valid."
+
+msgid "La fecha hasta no es válida"
+msgstr "The end date is not valid."
+
+msgid "La fecha no es válida"
+msgstr "The date is not valid."
+
+msgid "El código no es válido"
+msgstr "The code is not valid."
+
+msgid "El salario básico es obligatorio"
+msgstr "Base salary is required."
+
+msgid "El período no coincide con la nómina"
+msgstr "The period does not match the payroll."
+
+msgid "La identificación y el nombre son obligatorios."
+msgstr "Identification and name are required."
+
+msgid "La identificación, el nombre y el tipo son obligatorios."
+msgstr "Identification, name and type are required."
+
+msgid "El tipo de identificación no existe."
+msgstr "The identification type does not exist."
+
+msgid "Ya existe un tercero con esa identificación."
+msgstr "A third party with that identification already exists."
+
+msgid "No hay un tipo de identificación configurado."
+msgstr "No identification type is configured."
+
+msgid "El semestre debe ser 1 o 2."
+msgstr "The semester must be 1 or 2."
+
+msgid "No hay saldo para pagar en ese período."
+msgstr "There is no balance to pay in that period."
+
+msgid "No hay un concepto activo para ese pago."
+msgstr "There is no active concept for that payment."
+
+msgid "La quincena de intereses debe ser 1 o 2."
+msgstr "The severance-interest period must be 1 or 2."
+
+msgid "El año no es válido"
+msgstr "The year is not valid."
+
+msgid "El cotizante 12 ya no se puede elegir. Repórtelo como 19."
+msgstr "Contributor type 12 can no longer be chosen. Report it as 19."
+
+msgid "Liquidación no encontrada"
+msgstr "Settlement not found."
+
+msgid "No se puede deshacer: la nómina del cierre ya fue enviada a la DIAN."
+msgstr "This close cannot be undone: its payroll was already sent to DIAN."
+
+msgid "La nómina enviada a la DIAN no se puede borrar."
+msgstr "A payroll sent to DIAN cannot be deleted."
+
+msgid "No se puede deshacer: la nómina previa al cierre ya fue enviada a la DIAN."
+msgstr "This close cannot be undone: the earlier payroll was already sent to DIAN."
+
+msgid "La nómina enviada a la DIAN no se puede reliquidar."
+msgstr "A payroll sent to DIAN cannot be recalculated."
+
+msgid "No se puede deshacer: hay una nómina posterior al cierre."
+msgstr "This close cannot be undone: a later payroll exists."
+
+msgid "Revierta primero la nómina posterior."
+msgstr "Reverse the later payroll first."
+
+msgid "El cotizante 51 exige menos de 30 días en el período."
+msgstr "Contributor type 51 requires fewer than 30 days in the period."
+
+msgid "Liquide solo los días trabajados, menos de un mes."
+msgstr "Settle only the days worked, less than a full month."
+
+msgid "El cotizante 51 exige un salario mensual inferior al mínimo."
+msgstr "Contributor type 51 requires a monthly salary below the minimum wage."
+
+msgid "Use este cotizante solo si el mes no llega al salario mínimo."
+msgstr "Use this contributor type only when the month stays below the minimum wage."
+
+msgid "El código de provisión no es válido"
+msgstr "The provision code is not valid."
+
+msgid "Desactívelo si debe dejar de descontarse."
+msgstr "Deactivate it if it should stop being deducted."
+
+msgid "El pago supera el saldo de la provisión."
+msgstr "The payment exceeds the provision balance."
+
+msgid "Registre un valor menor o igual al saldo."
+msgstr "Enter an amount less than or equal to the balance."
+
+msgid "Liquidación de contrato no encontrada"
+msgstr "Contract settlement not found"
+
+msgid "El motivo de retiro no está activo"
+msgstr "The termination reason is not active"
+
+msgid "Los valores ya pagados no se pueden modificar."
+msgstr "Amounts already paid cannot be changed."
+
+msgid "Solo puede corregir el motivo de retiro."
+msgstr "Only the termination reason can be corrected."
+
+msgid "El porcentaje ICUI no puede ser negativo."
+msgstr "The ICUI percentage cannot be negative."
+
+msgid "El valor IBUA no puede ser negativo."
+msgstr "The IBUA amount cannot be negative."
+
+msgid "La tarifa de IVA no existe."
+msgstr "The VAT rate does not exist."
+
+msgid "Estamos realizando una actualización del sistema. Por favor, intenta ingresar más tarde."
+msgstr "We are performing a system update. Please try signing in again later."
+
+msgid "Error en agenda"
+msgstr "Scheduling error"
+
+msgid "El horario no está disponible"
+msgstr "This time slot is not available"
+
+msgid "Elija otro horario o profesional"
+msgstr "Choose another time slot or professional"
+
+msgid "Ese horario acaba de ser reservado"
+msgstr "That time slot was just booked"
+
+msgid "Elija otro horario"
+msgstr "Choose another time slot"
+
+msgid "El servicio no está disponible para agendar"
+msgstr "This service cannot be scheduled"
+
+msgid "Servicio no agendable o sin duración"
+msgstr "Service is not schedulable or has no duration"
+
+msgid "Configure el servicio en Agenda"
+msgstr "Configure the service under Schedule settings"
+
+msgid "No cumple la antelación mínima"
+msgstr "Minimum lead time was not met"
+
+msgid "Antelación mínima no cumplida"
+msgstr "Minimum lead time not met"
+
+msgid "Reintente con más horas de anticipación"
+msgstr "Try again with more advance notice"
+
+msgid "La cita no se puede modificar"
+msgstr "This appointment cannot be changed"
+
+msgid "Estado terminal"
+msgstr "Final status"
+
+msgid "Consulte otra cita"
+msgstr "Open another appointment"
+
+msgid "Debe elegir un profesional"
+msgstr "You must select a professional"
+
+msgid "Profesional obligatorio"
+msgstr "Professional is required"
+
+msgid "Seleccione un vendedor"
+msgstr "Select a seller"
+
+msgid "Fuera del horario de atención"
+msgstr "Outside business hours"
+
+msgid "Fuera de horario o cruza descanso"
+msgstr "Outside hours or overlaps the break"
+
+msgid "Elija un horario disponible"
+msgstr "Choose an available time slot"
+
+msgid "Profesional no válido para la sede"
+msgstr "Professional is not valid for this location"
+
+msgid "Profesional no asignado a la sede"
+msgstr "Professional is not assigned to this location"
+
+msgid "Cita no encontrada"
+msgstr "Appointment not found"
+
+msgid "No existe la cita solicitada"
+msgstr "The requested appointment does not exist"
+
+msgid "Verifique el identificador"
+msgstr "Check the identifier"
+
+msgid "Aún no puede marcarse como no asistió"
+msgstr "Cannot mark as no-show yet"
+
+msgid "Solo después del inicio de la cita"
+msgstr "Only after the appointment start time"
+
+msgid "Espere a que pase la hora programada"
+msgstr "Wait until the scheduled time has passed"
+
+msgid "No autorizado para gestionar esta cita"
+msgstr "Not authorized to manage this appointment"
+
+msgid "Token de gestión inválido"
+msgstr "Invalid management token"
+
+msgid "Use el enlace de su confirmación"
+msgstr "Use the link from your confirmation"
+
+msgid "Link de reservas no válido"
+msgstr "Invalid booking link"
+
+msgid "Token inválido"
+msgstr "Invalid token"
+
+msgid "Solicite un nuevo enlace"
+msgstr "Request a new link"
+
+msgid "Facturación desde agenda inactiva"
+msgstr "Billing from schedule is not enabled"
+
+msgid "Active la opción en Configuración › Agenda"
+msgstr "Enable the option under Settings › Schedule"
+
+msgid "Debe aceptar el tratamiento de datos personales"
+msgstr "You must accept personal data processing"
+
+msgid "Aceptación de datos obligatoria"
+msgstr "Data processing acceptance is required"
+
+msgid "Marque la casilla para continuar"
+msgstr "Check the box to continue"
+
+msgid "Agenda"
+msgstr "Schedule"
+
+msgid "Horario ocupado"
+msgstr "Time slot taken"
+
+msgid "Ese horario acaba de ser reservado. Elige otro."
+msgstr "That time slot was just booked. Choose another one."
+
+msgid "El disfrute se cruza con otro ya registrado."
+msgstr "This enjoyment overlaps another one already registered."
+
+msgid "Esos días se cruzan con una incapacidad o una licencia."
+msgstr "Those days overlap a sick leave or a license."
+
+msgid "La nómina de esos días ya está liquidada. Devuélvala a borrador."
+msgstr "The payroll for those days is already settled. Return it to draft."
+
+msgid "En dinero se pueden pagar hasta 7 días."
+msgstr "At most 7 days can be paid in money."
+
+msgid "En dinero solo se pueden pagar 7 días por año de servicio."
+msgstr "Only 7 days per service year can be paid in money."
+
+msgid "Solo se puede anular un disfrute."
+msgstr "Only an enjoyment can be cancelled."
+
+msgid "El movimiento de vacaciones no existe."
+msgstr "The vacation movement does not exist."
+
+msgid "El movimiento no es válido."
+msgstr "The movement is not valid."
+
+msgid "El disfrute no puede empezar antes de la fecha de ingreso."
+msgstr "Enjoyment cannot start before the hire date."
+
+msgid "La fecha no puede ser anterior a la fecha de ingreso."
+msgstr "The date cannot be earlier than the hire date."
+
+msgid "Indique al menos un día hábil."
+msgstr "Enter at least one business day."
+
+msgid "El contrato no está activo."
+msgstr "The contract is not active."
+
+msgid "Contrato no encontrado"
+msgstr "Contract not found"
+
+msgid "Falta el concepto %(nombre)s. Vuelva a cargar los catálogos."
+msgstr "The %(nombre)s concept is missing. Reload the catalogs."
+
+msgid "Falta el tipo de novedad PILA %(codigo)s. Vuelva a cargar los catálogos."
+msgstr "PILA novelty type %(codigo)s is missing. Reload the catalogs."
+
+msgid "Este dato es obligatorio."
+msgstr "This value is required."
+
+msgid "Indique un número entero."
+msgstr "Enter a whole number."
+
+msgid "Indique una fecha válida."
+msgstr "Enter a valid date."
+
+msgid "La suscripción está en mora. Renueve el plan para pagar documentos."
+msgstr "Your subscription is overdue. Renew your plan to pay documents."
+
+msgid "La tarifa IVA 0 % solo aplica cuando la empresa no es responsable de IVA."
+msgstr "The 0%% VAT rate only applies when the company is not VAT-registered."
+
+msgid "Seleccione otra tarifa o indique que no es responsable de IVA."
+msgstr "Select another rate or mark the company as not VAT-registered."
+
+msgid "Tarifa no permitida para el régimen actual."
+msgstr "Rate not allowed for the current tax regime."
+
+msgid "Revise la tarifa de IVA seleccionada."
+msgstr "Review the selected VAT rate."
+
+msgid "No se crearon recibos"
+msgstr "No receipts were created"
+
+msgid "Ningún recibo se guardó en este intento (%(n)s línea(s) con error). Revise los avisos en pantalla."
+msgstr "No receipt was saved in this attempt (%(n)s line(s) with errors). See the notices on screen."
+
+msgid "Aprobación incompleta"
+msgstr "Incomplete approval"
+
+msgid "Se crearon %(creados)s recibo(s). %(fallidos)s línea(s) no se pudieron convertir en recibo. Quedan %(pendientes)s pendiente(s)."
+msgstr "%(creados)s receipt(s) were created. %(fallidos)s line(s) could not be turned into receipts. %(pendientes)s still pending."
+
+msgid "Recibos guardados"
+msgstr "Receipts saved"
+
+msgid "Se crearon %(creados)s recibo(s) de caja. Aún quedan %(pendientes)s línea(s) del extracto por revisar o aprobar."
+msgstr "%(creados)s cash receipt(s) were created. %(pendientes)s statement line(s) still need review or approval."
+
+msgid "Extracto conciliado"
+msgstr "Statement reconciled"
+
+msgid "Listo: %(n)s recibo(s) de caja en total en este extracto."
+msgstr "Done: %(n)s cash receipt(s) in total for this statement."
+
+msgid "%(mov)s: el abono del extracto no coincide con lo aplicado a la factura menos las retenciones."
+msgstr "%(mov)s: the statement deposit does not match the amount applied to the invoice minus withholdings."
+
+msgid "El valor del extracto debe ser igual a (valor aplicado a la factura − retefuente − reteICA). Si el dinero en banco supera el saldo de la factura, cree el recibo manual en cartera."
+msgstr "The statement amount must equal (amount applied to the invoice − withholding tax − ReteICA). If the bank deposit exceeds the invoice balance, create the receipt manually in receivables."
+
+msgid "Factura %(factura)s: %(msg)s"
+msgstr "Invoice %(factura)s: %(msg)s"
+
+msgid "%(mov)s: %(msg)s"
+msgstr "%(mov)s: %(msg)s"
+
+msgid "Aplique a la factura como máximo su saldo pendiente (más el ajuste al peso permitido en CxC). Si el abono en el extracto es mayor, cree el recibo manual en cartera para aplicar el excedente o a otras facturas."
+msgstr "Apply at most the invoice's outstanding balance (plus the allowed rounding adjustment in receivables). If the statement deposit is larger, create the receipt manually to apply the excess or other invoices."
+
+msgid "%(bodega)s, fecha %(fecha)s"
+msgstr "%(bodega)s, date %(fecha)s"
+
+msgid "Hay un día de caja abierto: %(detalle)s."
+msgstr "There is an open cash day: %(detalle)s."
+
+msgid "Hay días de caja abiertos: %(detalle)s."
+msgstr "There are open cash days: %(detalle)s."
+
+msgid "Vaya a Facturación → Proceso diario → Cerrar día en cada caja indicada (usuario con esa caja asignada o un administrador). Después podrá cambiar el proceso diario o el modo tienda/restaurante."
+msgstr "Go to Billing → Daily process → Close day for each register listed (user assigned to that register or an administrator). Then you can change the daily process or store/restaurant mode."
+
+msgid "Hay un día de caja abierto y el proceso diario está desactivado: %(detalle)s."
+msgstr "There is an open cash day and the daily process is disabled: %(detalle)s."
+
+msgid "Hay días de caja abiertos y el proceso diario está desactivado: %(detalle)s."
+msgstr "There are open cash days and the daily process is disabled: %(detalle)s."
+
+msgid "Active el proceso diario para ver Facturación → Proceso diario → Cerrar día en cada caja indicada."
+msgstr "Enable the daily process, then go to Billing → Daily process → Close day for each register listed."
+
+msgid "%(n)s mesa(s) con pedido abierto"
+msgstr "%(n)s table(s) with an open order"
+
+msgid "En POS Restaurante, cobre o anule cada pedido de mesa abierto"
+msgstr "In Restaurant POS, collect or void each open table order"
+
+msgid "%(n)s precuenta(s) sin cerrar el pedido"
+msgstr "%(n)s pre-bill(s) without closing the order"
+
+msgid "Cobre o anule los pedidos con precuenta impresa"
+msgstr "Collect or void orders with a printed pre-bill"
+
+msgid "%(n)s línea(s) en cocina (KDS) sin marcar como preparadas"
+msgstr "%(n)s kitchen (KDS) line(s) not marked prepared"
+
+msgid "En Cocina (KDS), marque como preparadas las comandas de los pedidos que siguen abiertos; el cobro no actualiza el KDS"
+msgstr "In Kitchen (KDS), mark tickets prepared for orders that are still open; checkout does not update KDS"
+
+msgid "No puede pasar a modo tienda: %(razones)s."
+msgstr "Cannot switch to store mode: %(razones)s."
+
+msgid "No puede pasar a modo retail con mesas, precuentas o comandas de cocina pendientes."
+msgstr "Cannot switch to retail mode while tables, open pre-bills, or kitchen tickets are pending."
+
+msgid "Cierre o pague los pedidos abiertos y complete las comandas en cocina antes de cambiar a retail."
+msgstr "Close or collect open orders and complete kitchen tickets before switching to retail."
+
+msgid "Hay un día de caja abierto."
+msgstr "There is an open cash day."
+
+msgid "Reservada"
+msgstr ""
+
+msgid "En atención"
+msgstr ""
+
+#, fuzzy
+#| msgid "Pagado"
+msgid "Pagada"
+msgstr "Paid"
+
+msgid "Atendida"
+msgstr ""
+
+msgid "No asistió"
+msgstr ""
+
+msgid "Cancelada"
+msgstr ""
+
+#, fuzzy
+#| msgid "Agenda"
+msgid "Agenda interna"
+msgstr "Schedule"
+
+msgid "Link público"
+msgstr ""
+
+#, fuzzy
+#| msgid "Seleccione un vendedor"
+msgid "Seleccione otro vendedor"
+msgstr "Select a seller"
+
+#, fuzzy
+#| msgid "No se pudo determinar la bodega del separado."
+msgid "No se puede quitar la bodega de agenda"
+msgstr "Could not determine the layaway warehouse."
+
+msgid "Hay citas asociadas a esta bodega"
+msgstr ""
+
+msgid "Cancele o mueva las citas antes de desvincular"
+msgstr ""
+
+#, fuzzy
+#| msgid "La bodega no está activa."
+msgid "La bodega ya está en agenda"
+msgstr "The warehouse is not active."
+
+#, fuzzy
+#| msgid "La forma de pago no está habilitada para ventas."
+msgid "Bodega ya habilitada para agendar"
+msgstr "The payment method is not enabled for sales."
+
+#, fuzzy
+#| msgid "Usuario ya existente"
+msgid "Edite el horario existente"
+msgstr "User already exists"
+
+msgid "cita"
+msgstr ""
+
+msgid "citas"
+msgstr ""
+
+#, fuzzy
+#| msgid "Factura de Venta"
+msgid "facturar desde agenda"
+msgstr "Sales invoice"
+
+#, fuzzy
+#| msgid "Debe elegir un profesional"
+msgid "pedir profesional"
+msgstr "You must select a professional"
+
+msgid "cupos simultáneos por sede"
+msgstr ""
+
+msgid "token link reservas"
+msgstr ""
+
+#, fuzzy
+#| msgid "Configuración inactiva o ausente."
+msgid "configuración agenda"
+msgstr "Configuration inactive or missing."
+
+msgid "duración minutos"
+msgstr ""
+
+#, fuzzy
+#| msgid "Agenda"
+msgid "agendable"
+msgstr "Schedule"
+
+#, fuzzy
+#| msgid "Configure el servicio en Agenda"
+msgid "servicio agenda"
+msgstr "Configure the service under Schedule settings"
+
+msgid "servicios agenda"
+msgstr ""
+
+#, fuzzy
+#| msgid "Error en agenda"
+msgid "bodega agenda"
+msgstr "Scheduling error"
+
+#, fuzzy
+#| msgid "Error en agenda"
+msgid "bodegas agenda"
+msgstr "Scheduling error"
+
+msgid "índice token agenda"
+msgstr ""
+
+msgid "delete"
+msgstr ""
+
+msgid "update"
+msgstr ""
+
+msgid "create"
+msgstr ""
+
+msgid "custom"
+msgstr ""
+
+msgid "action"
+msgstr ""
+
+msgid "change message"
+msgstr ""
+
+msgid "actor"
+msgstr ""
+
+msgid "remote address"
+msgstr ""
+
+msgid "timestamp"
+msgstr ""
+
+msgid "additional data"
+msgstr ""
+
+#, fuzzy
+#| msgid "Identificación"
+msgid "human identification"
+msgstr "Tax ID"
+
+msgid "tabla"
+msgstr ""
+
+msgid "content type"
+msgstr ""
+
+msgid "object id"
+msgstr ""
+
+msgid "object pk"
+msgstr ""
+
+msgid "object representation"
+msgstr ""
+
+msgid "log entry"
+msgstr ""
+
+msgid "log entries"
+msgstr ""
+
+msgid "Renta grandes contribuyentes"
+msgstr ""
+
+msgid "Renta personas jurídicas"
+msgstr ""
+
+msgid "Renta personas naturales"
+msgstr ""
+
+msgid "IVA bimestral"
+msgstr ""
+
+msgid "IVA cuatrimestral"
+msgstr ""
+
+msgid "Retefuente declaración"
+msgstr ""
+
+msgid "Exógena grandes contribuyentes"
+msgstr ""
+
+msgid "Exógena jurídicas y naturales"
+msgstr ""
+
+msgid "Nómina electrónica"
+msgstr ""
+
+msgid "Último dígito"
+msgstr ""
+
+msgid "Rango últimos dos dígitos"
+msgstr ""
+
+msgid "Ninguno"
+msgstr ""
+
+msgid "año"
+msgstr ""
+
+msgid "país"
+msgstr ""
+
+msgid "fuente"
+msgstr ""
+
+msgid "publicado"
+msgstr ""
+
+msgid "calendario tributario (año)"
+msgstr ""
+
+msgid "calendarios tributarios por año"
+msgstr ""
+
+msgid "código"
+msgstr ""
+
+msgid "descripción"
+msgstr ""
+
+msgid "actividad económica"
+msgstr ""
+
+msgid "actividades económicas"
+msgstr ""
+
+msgid "centro de costos"
+msgstr ""
+
+msgid "centros de costos"
+msgstr ""
+
+msgid "nombre"
+msgstr ""
+
+msgid "telefono"
+msgstr ""
+
+#, fuzzy
+#| msgid "Identificación"
+msgid "identificacion"
+msgstr "Tax ID"
+
+msgid "domiciliario"
+msgstr ""
+
+msgid "domiciliarios"
+msgstr ""
+
+msgid "Inventario"
+msgstr ""
+
+#, fuzzy
+#| msgid "CxC"
+msgid "CxP"
+msgstr "A/R"
+
+msgid "POS"
+msgstr ""
+
+#, fuzzy
+#| msgid "Contabilizada"
+msgid "Contabilidad"
+msgstr "Posted"
+
+msgid "Nómina"
+msgstr ""
+
+msgid "origen"
+msgstr ""
+
+msgid "id referencia"
+msgstr ""
+
+#, fuzzy
+#| msgid "gestionar"
+msgid "destinatarios"
+msgstr "manage"
+
+msgid "éxito"
+msgstr ""
+
+msgid "fecha"
+msgstr ""
+
+msgid "envío correo documento"
+msgstr ""
+
+msgid "envíos correo documento"
+msgstr ""
+
+msgid "código DANE"
+msgstr ""
+
+msgid "código ISO"
+msgstr ""
+
+msgid "ID Faclatam"
+msgstr ""
+
+msgid "UUID de sincronización"
+msgstr ""
+
+msgid "paises"
+msgstr ""
+
+msgid "pais"
+msgstr ""
+
+msgid "Region"
+msgstr ""
+
+msgid "Regiones"
+msgstr ""
+
+msgid "ciudad"
+msgstr ""
+
+msgid "ciudades"
+msgstr ""
+
+msgid "código widget"
+msgstr ""
+
+msgid "visualizar"
+msgstr ""
+
+msgid "activo"
+msgstr ""
+
+msgid "parametrización dashboard"
+msgstr ""
+
+msgid "parametrizaciones dashboard"
+msgstr ""
+
+msgid "Cerrado"
+msgstr ""
+
+msgid "Abierto"
+msgstr ""
+
+msgid "mes"
+msgstr ""
+
+#, fuzzy
+#| msgid "Estado"
+msgid "estado"
+msgstr "Status"
+
+#, fuzzy
+#| msgid "Periodo"
+msgid "periodo"
+msgstr "Period"
+
+#, fuzzy
+#| msgid "Periodo"
+msgid "periodos"
+msgstr "Period"
+
+msgid "regimen"
+msgstr ""
+
+msgid "regimenes"
+msgstr ""
+
+msgid "código dian"
+msgstr ""
+
+msgid "requiere nombre completo"
+msgstr ""
+
+msgid "reportar dirección"
+msgstr ""
+
+#, fuzzy
+#| msgid "El tipo de identificación no existe."
+msgid "tipo de identificación"
+msgstr "The identification type does not exist."
+
+#, fuzzy
+#| msgid "El tipo de identificación no existe."
+msgid "tipos de identificación"
+msgstr "The identification type does not exist."
+
+msgid "tipo de tercero"
+msgstr ""
+
+msgid "tipos de tercero"
+msgstr ""
+
+msgid "Natural"
+msgstr ""
+
+msgid "Jurídica"
+msgstr ""
+
+msgid "Sí"
+msgstr ""
+
+msgid "No"
+msgstr ""
+
+msgid "etiqueta"
+msgstr ""
+
+msgid "etiquetas"
+msgstr ""
+
+msgid "digito verificacion"
+msgstr ""
+
+msgid "nombre 1"
+msgstr ""
+
+msgid "nombre 2"
+msgstr ""
+
+msgid "apellido 1"
+msgstr ""
+
+msgid "apellido 2"
+msgstr ""
+
+msgid "centro de costo"
+msgstr ""
+
+msgid "vendedor"
+msgstr ""
+
+#, fuzzy
+#| msgid "Falta forma de pago predeterminada del tipo documento."
+msgid "forma de pago predeterminada"
+msgstr "Default payment method missing on document type."
+
+#, fuzzy
+#| msgid "La forma de pago es obligatoria."
+msgid "forma de pago proveedor"
+msgstr "Payment method is required."
+
+msgid "responsable de IVA"
+msgstr ""
+
+msgid "es cliente"
+msgstr ""
+
+msgid "es proveedor"
+msgstr ""
+
+msgid "es declarante"
+msgstr ""
+
+msgid "pagina web"
+msgstr ""
+
+msgid "naturaleza juridica"
+msgstr ""
+
+msgid "autoretenedor en compra"
+msgstr ""
+
+#, fuzzy
+#| msgid "agente no encontrado"
+msgid "agente retenedor en venta"
+msgstr "Agent not found"
+
+msgid "observaciones"
+msgstr ""
+
+msgid "direccion"
+msgstr ""
+
+msgid "contacto"
+msgstr ""
+
+msgid "fecha de nacimiento"
+msgstr ""
+
+#, fuzzy
+#| msgid "Tercero"
+msgid "tercero"
+msgstr "Third party"
+
+#, fuzzy
+#| msgid "Tercero"
+msgid "terceros"
+msgstr "Third party"
+
+msgid "nombre completo"
+msgstr ""
+
+msgid "teléfono"
+msgstr ""
+
+msgid "es whatsapp"
+msgstr ""
+
+msgid "teléfono tercero"
+msgstr ""
+
+msgid "teléfonos tercero"
+msgstr ""
+
+msgid "email"
+msgstr ""
+
+msgid "envío informes"
+msgstr ""
+
+#, fuzzy
+#| msgid "Factura Electrónica de Venta"
+msgid "envío factura electrónica"
+msgstr "Electronic sales invoice"
+
+#, fuzzy
+#| msgid "Identificación obligatoria."
+msgid "notificación resolución"
+msgstr "Identification is required."
+
+msgid "notificación certificado digital"
+msgstr ""
+
+#, fuzzy
+#| msgid "Identificación obligatoria."
+msgid "notificación folio"
+msgstr "Identification is required."
+
+#, fuzzy
+#| msgid "Identificación obligatoria."
+msgid "notificación cartera"
+msgstr "Identification is required."
+
+#, fuzzy
+#| msgid "Tercero"
+msgid "email tercero"
+msgstr "Third party"
+
+msgid "emails tercero"
+msgstr ""
+
+msgid "es operador crediticio"
+msgstr ""
+
+msgid "es operador crediticio predeterminado"
+msgstr ""
+
+msgid "operador crediticio asociado al tercero"
+msgstr ""
+
+msgid "operador crediticio tercero"
+msgstr ""
+
+msgid "operadores crediticios tercero"
+msgstr ""
+
+msgid "dato"
+msgstr ""
+
+#, fuzzy
+#| msgid "valor base"
+msgid "valor texto"
+msgstr "base amount"
+
+msgid "valor numérico"
+msgstr ""
+
+#, fuzzy
+#| msgid "valor base"
+msgid "valor booleano"
+msgstr "base amount"
+
+#, fuzzy
+#| msgid "Tercero"
+msgid "dato tercero"
+msgstr "Third party"
+
+#, fuzzy
+#| msgid "Tercero"
+msgid "datos tercero"
+msgstr "Third party"
+
+msgid "número dirección"
+msgstr ""
+
+#, fuzzy
+#| msgid "Identificación"
+msgid "dirección"
+msgstr "Tax ID"
+
+msgid "dirección despacho tercero"
+msgstr ""
+
+msgid "direcciones despacho tercero"
+msgstr ""
+
+#, fuzzy
+#| msgid "El valor del abono debe ser mayor a cero."
+msgid "El número de dirección debe ser mayor a 0."
+msgstr "The payment amount must be greater than zero."
+
+#, python-format
+msgid "Ya existe una dirección con el número %(numero)s para este tercero."
+msgstr ""
+
+msgid "id faclatam"
+msgstr ""
+
+#, fuzzy
+#| msgid "Contabilizada"
+msgid "responsabilidad dian"
+msgstr "Posted"
+
+msgid "responsabilidades dian"
+msgstr ""
+
+#, fuzzy
+#| msgid "Contabilizada"
+msgid "responsabilidad"
+msgstr "Posted"
+
+#, fuzzy
+#| msgid "Contabilidad en proceso"
+msgid "responsabilidad dian tercero"
+msgstr "Accounting in progress"
+
+#, fuzzy
+#| msgid "Contabilidad en proceso"
+msgid "responsabilidades dian tercero"
+msgstr "Accounting in progress"
+
+msgid "tipo de impuesto dian"
+msgstr ""
+
+msgid "tipos de impuesto dian"
+msgstr ""
+
+msgid "tipo de impuesto dian tercero"
+msgstr ""
+
+msgid "tipos de impuesto dian tercero"
+msgstr ""
+
+msgid "contrato"
+msgstr ""
+
+msgid "pactado con aiu"
+msgstr ""
+
+msgid "porcentaje administración"
+msgstr ""
+
+msgid "porcentaje imprevistos"
+msgstr ""
+
+msgid "porcentaje utilidad"
+msgstr ""
+
+#, fuzzy
+#| msgid "Contrato no encontrado"
+msgid "contrato tercero"
+msgstr "Contract not found"
+
+#, fuzzy
+#| msgid "Contrato no encontrado"
+msgid "contratos tercero"
+msgstr "Contract not found"
+
+#, fuzzy
+#| msgid "Fecha ejecución"
+msgid "fecha eliminación"
+msgstr "Run date"
+
+msgid "eliminado por"
+msgstr ""
+
+#, fuzzy
+#| msgid "Tercero"
+msgid "tercero id"
+msgstr "Third party"
+
+msgid "papelera tercero"
+msgstr ""
+
+msgid "papelera terceros"
+msgstr ""
+
+msgid "tercero teléfono id"
+msgstr ""
+
+msgid "papelera tercero teléfono"
+msgstr ""
+
+msgid "papelera tercero teléfonos"
+msgstr ""
+
+msgid "tercero email id"
+msgstr ""
+
+msgid "papelera tercero email"
+msgstr ""
+
+msgid "papelera tercero emails"
+msgstr ""
+
+msgid "tercero dirección id"
+msgstr ""
+
+msgid "papelera tercero dirección despacho"
+msgstr ""
+
+msgid "papelera tercero direcciones despacho"
+msgstr ""
+
+msgid "tercero dato id"
+msgstr ""
+
+msgid "papelera tercero dato"
+msgstr ""
+
+msgid "papelera tercero datos"
+msgstr ""
+
+msgid "tercero responsabilidad id"
+msgstr ""
+
+msgid "papelera tercero responsabilidad dian"
+msgstr ""
+
+msgid "papelera tercero responsabilidades dian"
+msgstr ""
+
+msgid "tercero tipo impuesto id"
+msgstr ""
+
+msgid "tipo de impuesto"
+msgstr ""
+
+msgid "papelera tercero tipo de impuesto dian"
+msgstr ""
+
+msgid "papelera tercero tipos de impuesto dian"
+msgstr ""
+
+#, fuzzy
+#| msgid "Tercero no encontrado o inactivo."
+msgid "tercero contrato id"
+msgstr "Third party not found or inactive."
+
+msgid "pactado con AIU"
+msgstr ""
+
+msgid "papelera tercero contrato"
+msgstr ""
+
+msgid "papelera tercero contratos"
+msgstr ""
+
+msgid "nomenclatura dirección dian"
+msgstr ""
+
+msgid "nomenclaturas direcciones dian"
+msgstr ""
+
+msgid "porcentaje comision"
+msgstr ""
+
+msgid "codigo externo"
+msgstr ""
+
+msgid "contraseña (hash)"
+msgstr ""
+
+msgid "Almacenar siempre como hash (make_password); no en texto plano."
+msgstr ""
+
+msgid "vendedores"
+msgstr ""
+
+msgid "Provisiones"
+msgstr "Provisions"
+
+msgid "Parafiscales"
+msgstr "Parafiscal taxes"
+
+msgid "consultar reglas de contabilización de nómina"
+msgstr "view payroll accounting rules"
+
+msgid "configurar reglas de contabilización de nómina"
+msgstr "configure payroll accounting rules"
+
+msgid "contabilizar nóminas"
+msgstr "post payroll to accounting"
+
+msgid "realizar esta operación"
+msgstr "perform this operation"
+
+#, python-format
+msgid "No tiene permiso para %(accion)s."
+msgstr "You do not have permission to %(accion)s."
+
+msgid "Solicite permisos en Contabilidad → Nómina o contacte al administrador del tenant."
+msgstr "Request access under Accounting → Payroll or contact your tenant administrator."
+
+msgid "Regla de contabilización de nómina no encontrada."
+msgstr "Payroll accounting rule not found."
+
+msgid "Actualice la lista y vuelva a intentar."
+msgstr "Refresh the list and try again."
+
+#, python-format
+msgid "Falta el campo obligatorio «%(campo)s»."
+msgstr "Required field \"%(campo)s\" is missing."
+
+msgid "Complete el campo e intente de nuevo."
+msgstr "Fill in the field and try again."
+
+msgid "Solo puede contabilizar nóminas en estado liquidada y sin contabilizar, con parametrización completa."
+msgstr "You can only post payroll that is liquidated, not yet posted, and fully configured."
+
+#, python-format
+msgid "Hay %(n)s combinaciones concepto × centro de costo sin parametrizar."
+msgstr "%(n)s concept × cost center combinations are not configured."
+
+msgid "Complete las reglas en Contabilización de nómina y vuelva a contabilizar."
+msgstr "Complete the rules under Payroll accounting and post again."
+
+msgid "Parametrización incompleta para contabilizar la nómina."
+msgstr "Payroll posting setup is incomplete."
+
+msgid "El asiento de nómina no cuadra; revise contrapartidas."
+msgstr "Payroll journal entry is out of balance; check offsetting accounts."
+
+msgid "Falta fecha contable para la nómina."
+msgstr "Accounting date is missing for payroll posting."
+
+msgid "No hay tipo de comprobante contable activo para contabilizar nómina."
+msgstr "No active journal type is available for payroll posting."
+
+msgid "No hay bodega activa con prefijo para numerar comprobantes."
+msgstr "No active warehouse with prefix is available to number journals."
+
+msgid "Ya existe una regla para ese centro de costo, bloque, concepto y tipo."
+msgstr "A rule already exists for that cost center, block, concept, and type."
+
+msgid "Edite la regla existente o use otro centro de costo."
+msgstr "Edit the existing rule or use another cost center."
+
+msgid "Indique una fecha contable válida (AAAA-MM-DD)."
+msgstr "Provide a valid accounting date (YYYY-MM-DD)."
+
+msgid "Revise los datos enviados e intente de nuevo."
+msgstr "Check the submitted data and try again."
+
+msgid "«encabezado_ids» debe ser una lista de IDs."
+msgstr "\"encabezado_ids\" must be a list of IDs."
+
+#, python-format
+msgid "ID de nómina inválido: %(valor)s"
+msgstr "Invalid payroll ID: %(valor)s"
+
+msgid "Fecha contable inválida."
+msgstr "Invalid accounting date."
+
+#, python-format
+msgid "No hay tipo de comprobante contable activo para el bloque «%(bloque)s»."
+msgstr "No active journal type for block \"%(bloque)s\"."
+
+msgid "tipo de activo"
+msgstr ""
+
+msgid "vida útil (meses)"
+msgstr ""
+
+msgid "Opcional. Si se omite al crear, se toma de la regla/tipo."
+msgstr ""
+
+msgid "foto"
+msgstr ""
+
+msgid "Key S3 de la imagen (igual que productos). El front envía base64 y el servicio la sube a AWS."
+msgstr ""
+
+msgid "usuario creación"
+msgstr ""
+
+#, fuzzy
+#| msgid "Identificación"
+msgid "usuario modificación"
+msgstr "Tax ID"
+
+msgid "activo fijo"
+msgstr ""
+
+msgid "activos fijos"
+msgstr ""
+
+msgid "Exportar activos fijos"
+msgstr ""
+
+msgid "Imprimir activos fijos"
+msgstr ""
+
+msgid "Maestro operativo. Un activo solo puede tener una configuración de depreciación vigente."
+msgstr ""
+
+#, fuzzy
+#| msgid "Fecha ejecución"
+msgid "fecha adquisición"
+msgstr "Run date"
+
+#, fuzzy
+#| msgid "valor base"
+msgid "valor inicial"
+msgstr "base amount"
+
+msgid "valor residual"
+msgstr ""
+
+msgid "método depreciación"
+msgstr ""
+
+msgid "cuenta gasto"
+msgstr ""
+
+msgid "cuenta acumulada"
+msgstr ""
+
+#, fuzzy
+#| msgid "valor base"
+msgid "valor en libros"
+msgstr "base amount"
+
+msgid "meses depreciados"
+msgstr ""
+
+msgid "creado por"
+msgstr ""
+
+msgid "creado en"
+msgstr ""
+
+#, fuzzy
+#| msgid "Factura de Venta"
+msgid "actualizado en"
+msgstr "Sales invoice"
+
+msgid "activo fijo depreciación"
+msgstr ""
+
+msgid "activos fijos depreciación"
+msgstr ""
+
+msgid "Calcular/guardar depreciaciones"
+msgstr ""
+
+#, fuzzy
+#| msgid "Contabilidad en proceso"
+msgid "Contabilizar depreciaciones"
+msgstr "Accounting in progress"
+
+msgid "bodega"
+msgstr ""
+
+msgid "Heredada de la cabecera FC (RN-09); no impacta kardex."
+msgstr ""
+
+msgid "cantidad"
+msgstr ""
+
+msgid "valor unitario"
+msgstr ""
+
+msgid "tarifa IVA"
+msgstr ""
+
+msgid "porcentaje IVA"
+msgstr ""
+
+#, fuzzy
+#| msgid "valor base"
+msgid "valor IVA"
+msgstr "base amount"
+
+msgid "Calculado: cantidad × valor_unitario × (% IVA / 100)"
+msgstr ""
+
+#, fuzzy
+#| msgid "documento"
+msgid "descuento %"
+msgstr "document"
+
+msgid "descuento valor"
+msgstr ""
+
+msgid "descuento total"
+msgstr ""
+
+#, python-format
+msgid "((cantidad × valor_unitario) × %descuento / 100) + descuento_valor"
+msgstr ""
+
+#, fuzzy
+#| msgid "valor base"
+msgid "valor total"
+msgstr "base amount"
+
+msgid "(cantidad × valor_unitario) + valor_iva − descuento_total"
+msgstr ""
+
+#, fuzzy
+#| msgid "documento"
+msgid "activo fijo documento"
+msgstr "document"
+
+msgid "activos fijos documento"
+msgstr ""
+
+#, fuzzy
+#| msgid "Número de factura vacío"
+msgid "número de casilla"
+msgstr "Invoice number is empty"
+
+msgid "concepto"
+msgstr ""
+
+#, fuzzy
+#| msgid "Identificación"
+msgid "sección"
+msgstr "Tax ID"
+
+msgid "orden"
+msgstr ""
+
+msgid "es parametrizable"
+msgstr ""
+
+msgid "False para totales calculados por la DIAN."
+msgstr ""
+
+msgid "grupo concepto"
+msgstr ""
+
+msgid "Agrupa pares base/retención en el formulario 350."
+msgstr ""
+
+msgid "tipo par"
+msgstr ""
+
+msgid "base | retencion en formulario 350."
+msgstr ""
+
+msgid "casilla borrador impuesto"
+msgstr ""
+
+msgid "casillas borrador impuesto"
+msgstr ""
+
+msgid "casilla"
+msgstr ""
+
+msgid "fórmula"
+msgstr ""
+
+msgid "Expresión con cuentas PUC y operadores +, −, ×, /. Vacío = manual."
+msgstr ""
+
+msgid "parametrización borrador impuesto"
+msgstr ""
+
+msgid "parametrizaciones borrador impuesto"
+msgstr ""
+
+msgid "Configurar borrador de impuestos"
+msgstr ""
+
+msgid "calculado en"
+msgstr ""
+
+msgid "marcado definitivo en"
+msgstr ""
+
+msgid "marcado definitivo por"
+msgstr ""
+
+msgid "declaración borrador impuesto"
+msgstr ""
+
+msgid "declaraciones borrador impuesto"
+msgstr ""
+
+msgid "Generar previsualización borrador de impuestos"
+msgstr ""
+
+msgid "Marcar borrador de impuestos como definitivo"
+msgstr ""
+
+msgid "declaración ICA"
+msgstr ""
+
+msgid "municipio"
+msgstr ""
+
+msgid "código actividad"
+msgstr ""
+
+msgid "actividad ICA borrador impuesto"
+msgstr ""
+
+msgid "actividades ICA borrador impuesto"
+msgstr ""
+
+#, fuzzy
+#| msgid "Identificación"
+msgid "declaración"
+msgstr "Tax ID"
+
+msgid "actividad ICA"
+msgstr ""
+
+#, fuzzy
+#| msgid "Valor facturado"
+msgid "valor calculado"
+msgstr "Billed amount"
+
+#, fuzzy
+#| msgid "Valor factura"
+msgid "valor manual"
+msgstr "Invoice amount"
+
+msgid "es manual"
+msgstr ""
+
+msgid "valor declaración borrador impuesto"
+msgstr ""
+
+msgid "valores declaración borrador impuesto"
+msgstr ""
+
+msgid "cuenta de cierre"
+msgstr ""
+
+msgid "tercero de cierre"
+msgstr ""
+
+msgid "Vacío: generar un movimiento por cada NIT al ejecutar el cierre."
+msgstr ""
+
+msgid "centro de costo de cierre"
+msgstr ""
+
+msgid "Vacío: generar un movimiento por cada centro de costo al ejecutar el cierre."
+msgstr ""
+
+msgid "tipo de comprobante"
+msgstr ""
+
+msgid "cierre contable"
+msgstr ""
+
+msgid "cierres contables"
+msgstr ""
+
+msgid "Generar cierre contable"
+msgstr ""
+
+msgid "cuenta contable a cerrar"
+msgstr ""
+
+msgid "cierre contable cuenta a cerrar"
+msgstr ""
+
+msgid "cierres contables cuentas a cerrar"
+msgstr ""
+
+#, fuzzy
+#| msgid "Pendiente DIAN"
+msgid "Pendiente"
+msgstr "DIAN pending"
+
+#, fuzzy
+#| msgid "Fecha ejecución"
+msgid "En ejecución"
+msgstr "Run date"
+
+#, fuzzy
+#| msgid "Completada"
+msgid "Completado"
+msgstr "Completed"
+
+msgid "Error"
+msgstr ""
+
+#, fuzzy
+#| msgid "Usuario"
+msgid "usuario"
+msgstr "User"
+
+#, fuzzy
+#| msgid "documento"
+msgid "documento contable"
+msgstr "document"
+
+msgid "código de error"
+msgstr ""
+
+msgid "mensaje de error"
+msgstr ""
+
+#, fuzzy
+#| msgid "En proceso"
+msgid "procesado en"
+msgstr "In progress"
+
+msgid "generación cierre contable"
+msgstr ""
+
+msgid "generaciones cierres contables"
+msgstr ""
+
+msgid "uuid"
+msgstr ""
+
+msgid "año vigencia"
+msgstr ""
+
+msgid "valor base mínimo (UVT)"
+msgstr ""
+
+#, python-format
+msgid "% declarante"
+msgstr ""
+
+msgid "% no declarante"
+msgstr ""
+
+msgid "concepto de retención"
+msgstr ""
+
+msgid "conceptos de retención"
+msgstr ""
+
+msgid "Exportar conceptos de retención"
+msgstr ""
+
+msgid "Imprimir conceptos de retención"
+msgstr ""
+
+msgid "registro único"
+msgstr ""
+
+msgid "cuenta ajuste al peso (CxP)"
+msgstr ""
+
+msgid "cuenta anticipo proveedor (CxP)"
+msgstr ""
+
+msgid "config conceptos CxP empresa"
+msgstr ""
+
+msgid "Exportar config conceptos CxP"
+msgstr ""
+
+msgid "Imprimir config conceptos CxP"
+msgstr ""
+
+msgid "cuenta propina"
+msgstr ""
+
+msgid "cuenta bolsa"
+msgstr ""
+
+msgid "cuenta domicilio"
+msgstr ""
+
+msgid "cuenta flete"
+msgstr ""
+
+msgid "cuenta ajuste al peso (cartera)"
+msgstr ""
+
+msgid "cuenta anticipo cliente (cartera)"
+msgstr ""
+
+msgid "config conceptos venta empresa"
+msgstr ""
+
+msgid "Exportar config conceptos venta"
+msgstr ""
+
+msgid "Imprimir config conceptos venta"
+msgstr ""
+
+#, fuzzy
+#| msgid "gasto"
+msgid "Gasto"
+msgstr "expense"
+
+msgid "Tipo de inventario"
+msgstr ""
+
+msgid "% ICA"
+msgstr ""
+
+msgid "Porcentaje (1.000000 = 1%). Default 1% si no hay override."
+msgstr ""
+
+msgid "valor por cada 1.000"
+msgstr ""
+
+msgid "Tarifa municipal: retención = base × valor_por_1000 / 1000. Default 10 (= 1%). Se mantiene alineado con pct_ica."
+msgstr ""
+
+msgid "monto mínimo base ICA"
+msgstr ""
+
+msgid "Base sin IVA mínima para aplicar ReteICA. 0 = sin mínimo."
+msgstr ""
+
+#, fuzzy
+#| msgid "Verificar datos del usuario"
+msgid "modificado por el usuario"
+msgstr "Check the user details"
+
+msgid "Si es True, un cambio del default en Admin no actualiza este valor."
+msgstr ""
+
+msgid "cuenta reteICA compra (FC/DS)"
+msgstr ""
+
+msgid "cuenta reteICA venta (FV)"
+msgstr ""
+
+msgid "config reteICA empresa"
+msgstr ""
+
+msgid "Exportar config reteICA empresa"
+msgstr ""
+
+msgid "Imprimir config reteICA empresa"
+msgstr ""
+
+msgid "tipo"
+msgstr ""
+
+msgid "referencia"
+msgstr ""
+
+msgid "ID de gasto o tipo de inventario según ``tipo``."
+msgstr ""
+
+msgid "Porcentaje (1.000000 = 1%)."
+msgstr ""
+
+msgid "config reteICA"
+msgstr ""
+
+msgid "configs reteICA"
+msgstr ""
+
+msgid "Exportar configs reteICA"
+msgstr ""
+
+msgid "Imprimir configs reteICA"
+msgstr ""
+
+msgid "tipo de consulta"
+msgstr ""
+
+msgid "ID empresa"
+msgstr ""
+
+#, fuzzy
+#| msgid "Usuario"
+msgid "ID usuario"
+msgstr "User"
+
+msgid "tiempo de respuesta (ms)"
+msgstr ""
+
+msgid "auditoría consulta DIAN"
+msgstr ""
+
+msgid "auditorías consultas DIAN"
+msgstr ""
+
+msgid "cédula del representante"
+msgstr ""
+
+#, fuzzy
+#| msgid "Tercero"
+msgid "NIT del tercero"
+msgstr "Third party"
+
+msgid "NIT para consultas a nombre de tercero. Vacío = NIT de la empresa."
+msgstr ""
+
+#, fuzzy
+#| msgid "Error al enviar correo electrónico"
+msgid "correo electrónico"
+msgstr "Error sending email"
+
+msgid "contraseña cifrada"
+msgstr ""
+
+msgid "Contraseña DIAN cifrada con Fernet. No exponer en API."
+msgstr ""
+
+#, fuzzy
+#| msgid "Verificar datos del correo"
+msgid "enviar por correo"
+msgstr "Check the email"
+
+msgid "Preferencia por defecto: enviar archivo al correo tras consultar."
+msgstr ""
+
+msgid "configuración consultas DIAN"
+msgstr ""
+
+msgid "configuraciones consultas DIAN"
+msgstr ""
+
+msgid "auditoría contabilidad IA"
+msgstr ""
+
+msgid "auditorías contabilidad IA"
+msgstr ""
+
+msgid "Por revisar"
+msgstr ""
+
+msgid "Descuadrado"
+msgstr ""
+
+#, fuzzy
+#| msgid "Contabilidad en proceso"
+msgid "contabilidad IA por revisar"
+msgstr "Accounting in progress"
+
+msgid "Parametrización"
+msgstr ""
+
+msgid "Inteligencia artificial"
+msgstr ""
+
+msgid "Cuenta comodín"
+msgstr ""
+
+msgid "método contabilización IA"
+msgstr ""
+
+msgid "Debe coincidir con el concepto enviado por el portal de conciliación."
+msgstr ""
+
+msgid "bodega / centro de costo"
+msgstr ""
+
+msgid "observación"
+msgstr ""
+
+msgid "contabilización automática"
+msgstr ""
+
+msgid "contabilizaciones automáticas"
+msgstr ""
+
+msgid "Exportar contabilización automática"
+msgstr ""
+
+msgid "cuenta bancaria / caja"
+msgstr ""
+
+msgid "cuenta contable"
+msgstr ""
+
+msgid "cuenta bancaria caja cuenta contable"
+msgstr ""
+
+msgid "cuentas bancarias caja cuentas contables"
+msgstr ""
+
+msgid "Exportar cuentas bancarias caja contables"
+msgstr ""
+
+msgid "Imprimir cuentas bancarias caja contables"
+msgstr ""
+
+msgid "Retención en la fuente"
+msgstr ""
+
+msgid "ReteIVA"
+msgstr ""
+
+msgid "IVA descontable"
+msgstr ""
+
+msgid "IVA por pagar"
+msgstr ""
+
+msgid "monto mínimo"
+msgstr ""
+
+msgid "porcentaje"
+msgstr ""
+
+msgid "cuenta con base"
+msgstr ""
+
+msgid "cuentas con base"
+msgstr ""
+
+msgid "Exportar cuentas con base"
+msgstr ""
+
+msgid "Imprimir cuentas con base"
+msgstr ""
+
+#, fuzzy
+#| msgid "Fecha ejecución"
+msgid "cuota depreciación"
+msgstr "Run date"
+
+msgid "valor libros inicial"
+msgstr ""
+
+msgid "valor libros final"
+msgstr ""
+
+msgid "calculado por"
+msgstr ""
+
+msgid "fecha cálculo"
+msgstr ""
+
+msgid "depreciación periodo"
+msgstr ""
+
+msgid "depreciaciones periodo"
+msgstr ""
+
+msgid "formato"
+msgstr ""
+
+msgid "versión"
+msgstr ""
+
+msgid "cuantía mínima UVTs"
+msgstr ""
+
+msgid "formato exógena DIAN"
+msgstr ""
+
+msgid "formatos exógena DIAN"
+msgstr ""
+
+msgid "Exportar formatos exógena"
+msgstr ""
+
+msgid "Imprimir formatos exógena"
+msgstr ""
+
+msgid "Generar formatos exógena"
+msgstr ""
+
+msgid "tercero presentación"
+msgstr ""
+
+msgid "aplica cuantía mínima"
+msgstr ""
+
+msgid "concepto exógena DIAN"
+msgstr ""
+
+msgid "conceptos exógena DIAN"
+msgstr ""
+
+msgid "Exportar conceptos exógena"
+msgstr ""
+
+msgid "Imprimir conceptos exógena"
+msgstr ""
+
+msgid "Interno"
+msgstr ""
+
+msgid "Débitos"
+msgstr ""
+
+msgid "Créditos"
+msgstr ""
+
+msgid "Débitos - Créditos"
+msgstr ""
+
+msgid "Créditos - Débitos"
+msgstr ""
+
+msgid "concepto exógena cuenta devolución"
+msgstr ""
+
+msgid "conceptos exógena cuentas devolución"
+msgstr ""
+
+msgid "tipo comprobante"
+msgstr ""
+
+msgid "concepto exógena comprobante excluir"
+msgstr ""
+
+msgid "conceptos exógena comprobantes excluir"
+msgstr ""
+
+msgid "columna destino"
+msgstr ""
+
+msgid "modo cálculo valor"
+msgstr ""
+
+msgid "cuenta contable exógena"
+msgstr ""
+
+msgid "cuentas contables exógena"
+msgstr ""
+
+msgid "Exportar cuentas concepto exógena"
+msgstr ""
+
+msgid "Imprimir cuentas concepto exógena"
+msgstr ""
+
+msgid "columna"
+msgstr ""
+
+msgid "columna destino exógena"
+msgstr ""
+
+msgid "columnas destino exógena"
+msgstr ""
+
+msgid "Exportar columnas destino exógena"
+msgstr ""
+
+msgid "Imprimir columnas destino exógena"
+msgstr ""
+
+#, fuzzy
+#| msgid "Fecha ejecución"
+msgid "ejecución"
+msgstr "Run date"
+
+msgid "concepto DIAN"
+msgstr ""
+
+msgid "NIT"
+msgstr ""
+
+#, fuzzy
+#| msgid "valor base"
+msgid "valor"
+msgstr "base amount"
+
+msgid "valor devolución"
+msgstr ""
+
+msgid "bandera cuantía"
+msgstr ""
+
+msgid "temporal exógena NIT cuenta"
+msgstr ""
+
+msgid "temporales exógena NIT cuenta"
+msgstr ""
+
+msgid "temporal exógena NIT"
+msgstr ""
+
+msgid "temporales exógena NIT"
+msgstr ""
+
+msgid "NIT origen"
+msgstr ""
+
+msgid "DV origen"
+msgstr ""
+
+msgid "tipo ident. origen"
+msgstr ""
+
+msgid "NIT destino"
+msgstr ""
+
+msgid "temporal exógena formato 1647"
+msgstr ""
+
+msgid "temporales exógena formato 1647"
+msgstr ""
+
+msgid "En edición"
+msgstr ""
+
+msgid "prefijo"
+msgstr ""
+
+#, fuzzy
+#| msgid "documento"
+msgid "número de documento"
+msgstr "document"
+
+msgid "día"
+msgstr ""
+
+msgid "fecha (texto)"
+msgstr ""
+
+msgid "Formato YYYY-MM-DD derivado de año, mes y día."
+msgstr ""
+
+#, fuzzy
+#| msgid "documento"
+msgid "documento externo"
+msgstr "document"
+
+msgid "anulado"
+msgstr ""
+
+msgid "estado de edición"
+msgstr ""
+
+msgid "total débitos"
+msgstr ""
+
+msgid "total créditos"
+msgstr ""
+
+msgid "documento inventario origen"
+msgstr ""
+
+msgid "recibo caja origen"
+msgstr ""
+
+msgid "comprobante egreso origen"
+msgstr ""
+
+msgid "recibo ingreso POS origen"
+msgstr ""
+
+msgid "recibo egreso POS origen"
+msgstr ""
+
+#, fuzzy
+#| msgid "documento"
+msgid "documentos contables"
+msgstr "document"
+
+msgid "Generar certificado de retención en la fuente"
+msgstr ""
+
+msgid "Generar certificado de ReteICA"
+msgstr ""
+
+msgid "id ítem origen"
+msgstr ""
+
+msgid "Identificador del registro en ctm_documento_item antes de anular."
+msgstr ""
+
+msgid "número de ítem"
+msgstr ""
+
+msgid "valor movimiento"
+msgstr ""
+
+msgid "débito / crédito"
+msgstr ""
+
+msgid "tarifa origen"
+msgstr ""
+
+msgid "valor tarifa origen"
+msgstr ""
+
+msgid "base tarifa origen"
+msgstr ""
+
+#, fuzzy
+#| msgid "La tarifa de IVA no existe."
+msgid "tarifa IVA origen"
+msgstr "The VAT rate does not exist."
+
+msgid "regla motor"
+msgstr ""
+
+msgid "Copia de regla_motor del ítem original al anular."
+msgstr ""
+
+msgid "creado en (ítem original)"
+msgstr ""
+
+msgid "actualizado en (ítem original)"
+msgstr ""
+
+msgid "archivado en"
+msgstr ""
+
+msgid "ítem anulado documento contable"
+msgstr ""
+
+msgid "ítems anulados documentos contables"
+msgstr ""
+
+msgid "Débito"
+msgstr ""
+
+msgid "Crédito"
+msgstr ""
+
+msgid "Usado en movimientos de tipo reteiva."
+msgstr ""
+
+msgid "Metadatos estructurados del motor de reglas (capa forma_pago / retencion / tipo_inventario / gasto / …). Sustituye el parseo de observaciones."
+msgstr ""
+
+msgid "ítem documento contable"
+msgstr ""
+
+msgid "ítems documentos contables"
+msgstr ""
+
+#, fuzzy
+#| msgid "documento"
+msgid "ID documento origen"
+msgstr "document"
+
+#, fuzzy
+#| msgid "documento"
+msgid "número documento"
+msgstr "document"
+
+msgid "código tipo documento"
+msgstr ""
+
+msgid "descripción tipo documento"
+msgstr ""
+
+msgid "estado envío"
+msgstr ""
+
+msgid "UUID pasarela ERP Pyme"
+msgstr ""
+
+msgid "número documento Oceanic"
+msgstr ""
+
+#, fuzzy
+#| msgid "documento"
+msgid "ID documento Oceanic"
+msgstr "document"
+
+msgid "resultado o error"
+msgstr ""
+
+msgid "body enviado a Oceanic"
+msgstr ""
+
+#, fuzzy
+#| msgid "Respuesta sin UUID"
+msgid "respuesta API"
+msgstr "Response has no UUID"
+
+msgid "fecha/hora envío"
+msgstr ""
+
+msgid "envío ERP Pyme"
+msgstr ""
+
+msgid "envíos ERP Pyme"
+msgstr ""
+
+#, fuzzy
+#| msgid "Configuración inactiva o ausente."
+msgid "integración activa"
+msgstr "Configuration inactive or missing."
+
+msgid "URL API ERP Pyme"
+msgstr ""
+
+#, fuzzy
+#| msgid "Identificación"
+msgid "URL webhook notificación"
+msgstr "Tax ID"
+
+msgid "URL donde ERP Pyme notifica el resultado de la pasarela."
+msgstr ""
+
+msgid "token cifrado"
+msgstr ""
+
+msgid "token IPC webhook cifrado"
+msgstr ""
+
+msgid "Reservado — autenticación adicional IPC (opcional)."
+msgstr ""
+
+msgid "token URL webhook"
+msgstr ""
+
+msgid "Identificador en la URL pública del webhook (patrón Wompi/QR)."
+msgstr ""
+
+msgid "trasladar recibos de caja"
+msgstr ""
+
+msgid "código documento Oceanic"
+msgstr ""
+
+msgid "Transacción Oceanic (ej. FV). Si vacío, usa código del tipo documento ERP Web."
+msgstr ""
+
+msgid "patrón contable Oceanic"
+msgstr ""
+
+#, fuzzy
+#| msgid "Configuración inactiva o ausente."
+msgid "configuración integración ERP Pyme"
+msgstr "Configuration inactive or missing."
+
+msgid "configuraciones integración ERP Pyme"
+msgstr ""
+
+msgid "Transacción Oceanic si difiere del código del tipo ERP Web."
+msgstr ""
+
+msgid "tipo documento ERP Pyme habilitado"
+msgstr ""
+
+msgid "tipos documento ERP Pyme habilitados"
+msgstr ""
+
+msgid "empresa"
+msgstr ""
+
+msgid "token webhook"
+msgstr ""
+
+msgid "índice webhook ERP Pyme"
+msgstr ""
+
+msgid "índices webhook ERP Pyme"
+msgstr ""
+
+msgid "forma de pago"
+msgstr ""
+
+#, fuzzy
+#| msgid "documento"
+msgid "clase de documento"
+msgstr "document"
+
+#, fuzzy
+#| msgid "La forma de pago es obligatoria."
+msgid "forma de pago cuenta contable"
+msgstr "Payment method is required."
+
+#, fuzzy
+#| msgid "La forma de pago es obligatoria."
+msgid "formas de pago cuentas contables"
+msgstr "Payment method is required."
+
+msgid "Exportar formas pago cuentas"
+msgstr ""
+
+msgid "Imprimir formas pago cuentas"
+msgstr ""
+
+msgid "Configurado"
+msgstr ""
+
+msgid "cuenta contable de gasto"
+msgstr ""
+
+msgid "cuenta contable de IVA"
+msgstr ""
+
+msgid "gasto cuenta contable"
+msgstr ""
+
+msgid "gastos cuentas contables"
+msgstr ""
+
+msgid "Exportar gastos cuentas contables"
+msgstr ""
+
+msgid "Imprimir gastos cuentas contables"
+msgstr ""
+
+msgid "cuenta contable impuesto al consumo"
+msgstr ""
+
+msgid "gasto impuesto consumo cuenta contable"
+msgstr ""
+
+msgid "gasto impuesto consumo cuentas contables"
+msgstr ""
+
+msgid "cuenta contable ICUI"
+msgstr ""
+
+msgid "gasto impuesto ICUI cuenta contable"
+msgstr ""
+
+msgid "gasto impuesto ICUI cuentas contables"
+msgstr ""
+
+msgid "cuenta contable IBUA"
+msgstr ""
+
+msgid "gasto impuesto IBUA cuenta contable"
+msgstr ""
+
+msgid "gasto impuesto IBUA cuentas contables"
+msgstr ""
+
+#, python-format
+msgid "Catálogo admin (réplica). Las tarifas % se leen del concepto; no son editables en esta parametrización."
+msgstr ""
+
+msgid "cuenta retefuente declarante"
+msgstr ""
+
+msgid "cuenta retefuente no declarante"
+msgstr ""
+
+msgid "cuenta reteica declarante"
+msgstr ""
+
+msgid "cuenta reteica no declarante"
+msgstr ""
+
+msgid "gasto retención cuenta contable"
+msgstr ""
+
+msgid "gastos retenciones cuentas contables"
+msgstr ""
+
+msgid "Exportar gastos retenciones cuentas"
+msgstr ""
+
+msgid "Imprimir gastos retenciones cuentas"
+msgstr ""
+
+msgid "importación saldos contables"
+msgstr ""
+
+msgid "importaciones saldos contables"
+msgstr ""
+
+msgid "IVA proyectado a pagar"
+msgstr ""
+
+msgid "Retención fuente por pagar"
+msgstr ""
+
+msgid "Impuesto de renta proyectado"
+msgstr ""
+
+msgid "impuesto"
+msgstr ""
+
+msgid "cuenta proyección impuesto indicadores"
+msgstr ""
+
+msgid "cuentas proyección impuesto indicadores"
+msgstr ""
+
+#, fuzzy
+#| msgid "documento"
+msgid "bloque documento"
+msgstr "document"
+
+msgid "código concepto"
+msgstr ""
+
+msgid "concepto de nómina"
+msgstr ""
+
+msgid "tipo de regla"
+msgstr ""
+
+msgid "naturaleza"
+msgstr ""
+
+msgid "regla contable de nómina"
+msgstr ""
+
+msgid "reglas contables de nómina"
+msgstr ""
+
+msgid "Exportar reglas contables de nómina"
+msgstr ""
+
+#, python-format
+msgid "100 % de la cuota"
+msgstr ""
+
+msgid "Porcentaje de la cuota"
+msgstr ""
+
+msgid "tipo de activo fijo"
+msgstr ""
+
+msgid "parametrización asiento depreciación"
+msgstr ""
+
+msgid "parametrizaciones asiento depreciación"
+msgstr ""
+
+msgid "Exportar parametrización asiento depreciación"
+msgstr ""
+
+msgid "Imprimir parametrización asiento depreciación"
+msgstr ""
+
+msgid "parametrización"
+msgstr ""
+
+msgid "tipo de valor"
+msgstr ""
+
+msgid "Obligatorio si tipo_valor = PORCENTAJE (0 < % ≤ 100)."
+msgstr ""
+
+msgid "línea parametrización asiento depreciación"
+msgstr ""
+
+msgid "líneas parametrización asiento depreciación"
+msgstr ""
+
+msgid "Mayor"
+msgstr ""
+
+#, fuzzy
+#| msgid "Factura de Venta"
+msgid "tipo de cuenta"
+msgstr "Sales invoice"
+
+msgid "requiere NIT"
+msgstr ""
+
+msgid "requiere centro de costo"
+msgstr ""
+
+msgid "cuenta padre"
+msgstr ""
+
+msgid "plan de cuentas"
+msgstr ""
+
+msgid "Ver indicadores contables"
+msgstr ""
+
+msgid "No se puede tener una cuenta de tipo Detalle si tiene subcuentas."
+msgstr ""
+
+msgid "Ingreso"
+msgstr ""
+
+msgid "Egreso"
+msgstr ""
+
+msgid "tipo de recibo"
+msgstr ""
+
+msgid "POS recibo cuenta contable"
+msgstr ""
+
+msgid "POS recibos cuentas contables"
+msgstr ""
+
+msgid "coeficiente anual (%)"
+msgstr ""
+
+msgid "permite línea recta"
+msgstr ""
+
+msgid "permite saldos decrecientes"
+msgstr ""
+
+msgid "tipos de activo fijo"
+msgstr ""
+
+msgid "Exportar tipos de activo"
+msgstr ""
+
+msgid "Imprimir tipos de activo"
+msgstr ""
+
+msgid "Mes 1-12 operativo; 13 = período de cierre contable."
+msgstr ""
+
+msgid "saldo anterior"
+msgstr ""
+
+msgid "saldo contable"
+msgstr ""
+
+msgid "saldos contables"
+msgstr ""
+
+msgid "cuenta contable activo"
+msgstr ""
+
+msgid "cuenta contable IVA"
+msgstr ""
+
+msgid "parametrización contable tipo activo fijo"
+msgstr ""
+
+msgid "parametrizaciones contables tipo activo fijo"
+msgstr ""
+
+msgid "Exportar parametrización contable tipo activo fijo"
+msgstr ""
+
+msgid "Imprimir parametrización contable tipo activo fijo"
+msgstr ""
+
+msgid "Saldos Iniciales"
+msgstr ""
+
+msgid "Cierre de año"
+msgstr ""
+
+msgid "Nota Contable"
+msgstr ""
+
+msgid "Gastos Bancarios"
+msgstr ""
+
+msgid "Notas Bancarias"
+msgstr ""
+
+msgid "Reembolsos Caja Menor"
+msgstr ""
+
+msgid "Depreciación"
+msgstr ""
+
+msgid "Origen Inventarios"
+msgstr ""
+
+#, fuzzy
+#| msgid "El tipo de documento no está activo."
+msgid "tipo de documento inventario"
+msgstr "The document type is not active."
+
+msgid "CxC recibo de caja"
+msgstr ""
+
+msgid "CxP comprobante de egreso"
+msgstr ""
+
+msgid "POS recibo de ingreso"
+msgstr ""
+
+msgid "POS recibo de egreso"
+msgstr ""
+
+#, fuzzy
+#| msgid "El tipo de documento no está activo."
+msgid "tipo de documento contabilidad"
+msgstr "The document type is not active."
+
+#, fuzzy
+#| msgid "El tipo de documento no está activo."
+msgid "tipos de documento contabilidad"
+msgstr "The document type is not active."
+
+msgid "consecutivo"
+msgstr ""
+
+msgid "consecutivo tipo de comprobante"
+msgstr ""
+
+msgid "consecutivos tipos de comprobante"
+msgstr ""
+
+msgid "tipo de inventario"
+msgstr ""
+
+#, fuzzy
+#| msgid "Contabilidad en proceso"
+msgid "cuenta contable proceso"
+msgstr "Accounting in progress"
+
+msgid "cuenta contable devoluciones"
+msgstr ""
+
+msgid "Cuenta puente para Notas Crédito de venta (devoluciones): el ingreso (proceso/ventas) nunca se asienta directo en NC."
+msgstr ""
+
+msgid "cuenta contable descuentos"
+msgstr ""
+
+msgid "Cuenta puente para Notas Débito de venta (descuentos). Parametrización individual; no se siembra en BD en blanco. Si está vacía, la ND usa la cuenta de devoluciones por compatibilidad."
+msgstr ""
+
+msgid "cuenta contable licor"
+msgstr ""
+
+msgid "cuenta contable cigarrillo"
+msgstr ""
+
+msgid "tipo inventario cuenta contable"
+msgstr ""
+
+msgid "tipos inventario cuentas contables"
+msgstr ""
+
+msgid "Exportar tipos inventario cuentas"
+msgstr ""
+
+msgid "Imprimir tipos inventario cuentas"
+msgstr ""
+
+msgid "cuenta contable inventario"
+msgstr ""
+
+msgid "cuenta contable costo"
+msgstr ""
+
+msgid "tipo inventario tarifa IVA cuenta contable"
+msgstr ""
+
+msgid "tipos inventario tarifas IVA cuentas contables"
+msgstr ""
+
+msgid "tarifa INC"
+msgstr ""
+
+msgid "tipo inventario tarifa INC cuenta contable"
+msgstr ""
+
+msgid "tipos inventario tarifas INC cuentas contables"
+msgstr ""
+
+#, fuzzy
+#| msgid "Factura de Venta"
+msgid "Factura venta"
+msgstr "Sales invoice"
+
+#, fuzzy
+#| msgid "Factura de Venta"
+msgid "Factura compra"
+msgstr "Sales invoice"
+
+msgid "grupo de producto"
+msgstr ""
+
+msgid "grupo producto retención cuenta contable"
+msgstr ""
+
+msgid "Grupos de producto - Retenciones"
+msgstr ""
+
+msgid "Exportar tipos inventario retenciones cuentas"
+msgstr ""
+
+msgid "Imprimir tipos inventario retenciones cuentas"
+msgstr ""
+
+#, fuzzy
+#| msgid "Verifique el identificador"
+msgid "identificador"
+msgstr "Check the identifier"
+
+msgid "saldo anterior sistema"
+msgstr ""
+
+msgid "total débitos sistema"
+msgstr ""
+
+msgid "total créditos sistema"
+msgstr ""
+
+msgid "saldo anterior calculado"
+msgstr ""
+
+msgid "total débitos calculado"
+msgstr ""
+
+msgid "total créditos calculado"
+msgstr ""
+
+msgid "saldo anterior ajuste"
+msgstr ""
+
+msgid "total débitos ajuste"
+msgstr ""
+
+msgid "total créditos ajuste"
+msgstr ""
+
+msgid "tmp saldo contabilidad verificación"
+msgstr ""
+
+msgid "tmp saldos contabilidad verificación"
+msgstr ""
+
+msgid "UVT"
+msgstr ""
+
+msgid "UVTs"
+msgstr ""
+
+msgid "Exportar UVT"
+msgstr ""
+
+msgid "Imprimir UVT"
+msgstr ""
+
+msgid "IVA — Formulario 300"
+msgstr ""
+
+msgid "Retención en la fuente — Formulario 350"
+msgstr ""
+
+msgid "Industria y Comercio — Autorretención ICA"
+msgstr ""
+
+msgid "Borrador"
+msgstr ""
+
+msgid "Definitivo"
+msgstr ""
+
+msgid "Línea recta"
+msgstr ""
+
+msgid "Saldos decrecientes"
+msgstr ""
+
+msgid "Activo"
+msgstr ""
+
+#, fuzzy
+#| msgid "Contabilizada"
+msgid "Finalizado"
+msgstr "Posted"
+
+msgid "Guardado"
+msgstr ""
+
+#, fuzzy
+#| msgid "Contabilizada"
+msgid "Contabilizado"
+msgstr "Posted"
+
+msgid "Empleado sin centro de costo en liquidación."
+msgstr ""
+
+msgid "Contrapartida diferencia nómina"
+msgstr ""
+
+msgid "Contrapartida de la diferencia"
+msgstr ""
+
+#, fuzzy, python-format
+#| msgid "Cita no encontrada"
+msgid "Nómina %(id)s no encontrada."
+msgstr "Appointment not found"
+
+#, fuzzy, python-format
+#| msgid "La nómina enviada a la DIAN no se puede reliquidar."
+msgid "La nómina %(id)s no está liquidada."
+msgstr "A payroll sent to DIAN cannot be recalculated."
+
+msgid "El asiento propuesto no cuadra."
+msgstr ""
+
+msgid "conceptos"
+msgstr ""
+
+msgid "días"
+msgstr ""
+
+msgid "condición de pago"
+msgstr ""
+
+msgid "condiciones de pago"
+msgstr ""
+
+#, fuzzy
+#| msgid "Identificación"
+msgid "configuración"
+msgstr "Tax ID"
+
+msgid "valor de texto"
+msgstr ""
+
+#, fuzzy
+#| msgid "Configuración inactiva o ausente."
+msgid "configuración general"
+msgstr "Configuration inactive or missing."
+
+msgid "configuraciones generales"
+msgstr ""
+
+msgid "denominaciones"
+msgstr ""
+
+msgid "A nombre de un tercero"
+msgstr ""
+
+msgid "A nombre propio"
+msgstr ""
+
+msgid "modo de login"
+msgstr ""
+
+msgid "documento del representante"
+msgstr ""
+
+msgid "NIT de la empresa"
+msgstr ""
+
+msgid "Contraseña MUISCA cifrada con Fernet. No exponer en logs."
+msgstr ""
+
+msgid "credencial DIAN de habilitación"
+msgstr ""
+
+msgid "credenciales DIAN de habilitación"
+msgstr ""
+
+msgid "diseño"
+msgstr ""
+
+msgid "diseños"
+msgstr ""
+
+msgid "Control de acceso plataforma ERP"
+msgstr ""
+
+#, fuzzy
+#| msgid "Pendiente de contabilizar"
+msgid "Pendiente publicar"
+msgstr "Pending accounting"
+
+msgid "Publicado en cola"
+msgstr ""
+
+#, fuzzy
+#| msgid "En proceso"
+msgid "Procesando"
+msgstr "In progress"
+
+msgid "Fallo publicación Redis"
+msgstr ""
+
+msgid "dominio"
+msgstr ""
+
+msgid "Área de negocio: contabilidad, notificaciones, etc."
+msgstr ""
+
+msgid "tipo de evento"
+msgstr ""
+
+msgid "empresa (id)"
+msgstr ""
+
+msgid "id correlación"
+msgstr ""
+
+msgid "stream Redis"
+msgstr ""
+
+msgid "payload mínimo"
+msgstr ""
+
+msgid "Módulo emisor: inventory, cxc, cxp, pos, …"
+msgstr ""
+
+msgid "Id del agregado origen (ej. documento_id)."
+msgstr ""
+
+msgid "intentos consumo"
+msgstr ""
+
+msgid "id mensaje Redis"
+msgstr ""
+
+msgid "último error"
+msgstr ""
+
+msgid "publicado en"
+msgstr ""
+
+#, fuzzy
+#| msgid "Pendiente de contabilizar"
+msgid "evento de cola"
+msgstr "Pending accounting"
+
+#, fuzzy
+#| msgid "Pendiente de contabilizar"
+msgid "eventos de cola"
+msgstr "Pending accounting"
+
+msgid "folios adquiridos"
+msgstr ""
+
+#, fuzzy
+#| msgid "Factura de Venta"
+msgid "factura de venta"
+msgstr "Sales invoice"
+
+#, fuzzy
+#| msgid "Fecha ejecución"
+msgid "fecha de creación"
+msgstr "Run date"
+
+msgid "inc folio"
+msgstr ""
+
+msgid "inc folios"
+msgstr ""
+
+#, fuzzy
+#| msgid "El contrato no está activo."
+msgid "no está activo"
+msgstr "The contract is not active."
+
+msgid "En curso"
+msgstr ""
+
+#, fuzzy
+#| msgid "Contabilizada"
+msgid "Finalizada"
+msgstr "Posted"
+
+msgid "Asistente"
+msgstr ""
+
+msgid "slots"
+msgstr ""
+
+msgid "interacciones usadas"
+msgstr ""
+
+#, fuzzy
+#| msgid "Creada"
+msgid "creado"
+msgstr "Created"
+
+msgid "actualizado"
+msgstr ""
+
+msgid "sesión agente parametrización"
+msgstr ""
+
+msgid "sesiones agente parametrización"
+msgstr ""
+
+msgid "sesión"
+msgstr ""
+
+msgid "rol"
+msgstr ""
+
+msgid "contenido"
+msgstr ""
+
+#, fuzzy
+#| msgid "Completada"
+msgid "metadata"
+msgstr "Completed"
+
+msgid "mensaje agente parametrización"
+msgstr ""
+
+msgid "mensajes agente parametrización"
+msgstr ""
+
+msgid "name"
+msgstr ""
+
+msgid "descripcion"
+msgstr ""
+
+msgid "es selección múltiple"
+msgstr ""
+
+msgid "grupo de opciones de propiedad genérica"
+msgstr ""
+
+msgid "grupos de opciones de propiedades genéricas"
+msgstr ""
+
+msgid "grupo"
+msgstr ""
+
+msgid "opción de propiedad genérica"
+msgstr ""
+
+msgid "opciones de propiedades genéricas"
+msgstr ""
+
+msgid "True / False"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Integer"
+msgstr ""
+
+msgid "Decimal"
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "List"
+msgstr ""
+
+msgid "slug"
+msgstr ""
+
+msgid "etiqueta corta única"
+msgstr ""
+
+msgid "tipo de campo"
+msgstr ""
+
+msgid "grupo de opciones"
+msgstr ""
+
+#, fuzzy
+#| msgid "CUFE es requerido"
+msgid "requerido"
+msgstr "CUFE is required"
+
+msgid "propiedad genérica"
+msgstr ""
+
+msgid "propiedades genéricas"
+msgstr ""
+
+msgid "Debes configurar el grupo de opciones para los atributos de opción múltiple"
+msgstr ""
+
+msgid "Solo puedes asignar un grupo de opciones a atributos de opción múltiple"
+msgstr ""
+
+#, fuzzy
+#| msgid "La tarifa debe ser mayor o igual a cero"
+msgid "El valor debe ser mayor o igual a 0.01 o puede ser nulo."
+msgstr "The rate must be greater than or equal to zero"
+
+msgid "ruta"
+msgstr ""
+
+msgid "método"
+msgstr ""
+
+msgid "query"
+msgstr ""
+
+msgid "IP"
+msgstr ""
+
+#, fuzzy
+#| msgid "Usuario"
+msgid "usuario (id)"
+msgstr "User"
+
+msgid "tipo de excepción"
+msgstr ""
+
+msgid "mensaje"
+msgstr ""
+
+msgid "traceback"
+msgstr ""
+
+msgid "registro de error de servidor"
+msgstr ""
+
+msgid "registros de error de servidor"
+msgstr ""
+
+msgid "Persona natural"
+msgstr ""
+
+msgid "Persona jurídica"
+msgstr ""
+
+msgid "subdominio"
+msgstr ""
+
+msgid "host de la base de datos"
+msgstr ""
+
+msgid "esquema de la base de datos"
+msgstr ""
+
+msgid "contraseña de la base de datos"
+msgstr ""
+
+msgid "puerto de la base de datos"
+msgstr ""
+
+msgid "usuario de la base de datos"
+msgstr ""
+
+#, fuzzy
+#| msgid "Identificación"
+msgid "identificación"
+msgstr "Tax ID"
+
+msgid "código postal"
+msgstr ""
+
+msgid "fecha de registro"
+msgstr ""
+
+msgid "demo activo"
+msgstr ""
+
+msgid "demo fecha inicio"
+msgstr ""
+
+msgid "demo fecha fin"
+msgstr ""
+
+msgid "suscriptor"
+msgstr ""
+
+msgid "suscriptores"
+msgstr ""
+
+msgid "es empresa principal"
+msgstr ""
+
+msgid "nit"
+msgstr ""
+
+msgid "razón social"
+msgstr ""
+
+msgid "tipo de persona"
+msgstr ""
+
+msgid "Natural o jurídica según el registro. Usado en retenciones y DIAN."
+msgstr ""
+
+msgid "es agente retenedor"
+msgstr ""
+
+msgid "Si la empresa practica retención en la fuente en compras (FC/Doc soporte)."
+msgstr ""
+
+#, fuzzy
+#| msgid "Fuera del horario de atención"
+msgid "exenta de retención"
+msgstr "Outside business hours"
+
+msgid "Si es True, en ventas (FV) no se calcula retención automática (no le practican)."
+msgstr ""
+
+msgid "practicar retención a régimen simple"
+msgstr ""
+
+msgid "Si es False (default), no se retiene a terceros O-47 / régimen simple."
+msgstr ""
+
+msgid "consultas IA activas"
+msgstr ""
+
+msgid "Habilita OceanicIA para la empresa."
+msgstr ""
+
+msgid "límite consultas IA por periodo"
+msgstr ""
+
+msgid "Máximo de consultas IA ejecutables en el periodo de vigencia."
+msgstr ""
+
+msgid "vigencia consultas IA hasta"
+msgstr ""
+
+#, fuzzy
+#| msgid "Contacte a comercial para ampliar el cupo de consultas IA."
+msgid "Fecha fin del periodo de cupo de consultas IA."
+msgstr "Contact sales to increase your AI query quota."
+
+msgid "buzón correo FC activo"
+msgstr ""
+
+msgid "Espejo de catálogo (core_suscriptorempresa). Índice para cron; se actualiza al activar el buzón en inventory del tenant."
+msgstr ""
+
+msgid "recordatorios agenda cron activo"
+msgstr ""
+
+msgid "Espejo de catálogo (core_suscriptorempresa). Cron enviar_recordatorios_agenda."
+msgstr ""
+
+msgid "conexiones integraciones programadas activas"
+msgstr ""
+
+msgid "Índice catálogo: job pull/envío programado solo revisa empresas con este flag (se sincroniza desde integraciones en el tenant)."
+msgstr ""
+
+msgid "suscriptor empresa"
+msgstr ""
+
+#, fuzzy
+#| msgid "Usuario sin empresa asociada"
+msgid "suscriptores empresas"
+msgstr "User has no associated company"
+
+msgid "cargo"
+msgstr ""
+
+msgid "suscriptor contacto"
+msgstr ""
+
+msgid "suscriptores contactos"
+msgstr ""
+
+#, fuzzy
+#| msgid "Empresa no encontrada."
+msgid "empresas contratadas"
+msgstr "Company not found."
+
+msgid "usuarios contratados"
+msgstr ""
+
+msgid "bodegas contratadas"
+msgstr ""
+
+#, fuzzy
+#| msgid "Empresa no encontrada."
+msgid "empleados contratados"
+msgstr "Company not found."
+
+#, fuzzy
+#| msgid "Factura de Venta"
+msgid "factura mensual"
+msgstr "Sales invoice"
+
+msgid "suscriptor restricción"
+msgstr ""
+
+msgid "suscriptores restricciones"
+msgstr ""
+
+#, fuzzy
+#| msgid "Completada"
+msgid "Compra"
+msgstr "Completed"
+
+#, fuzzy
+#| msgid "Identificación"
+msgid "Renovación"
+msgstr "Tax ID"
+
+msgid "tipo de compra"
+msgstr ""
+
+msgid "clave"
+msgstr ""
+
+msgid "vigencia desde"
+msgstr ""
+
+msgid "vigencia hasta"
+msgstr ""
+
+msgid "archivo"
+msgstr ""
+
+msgid "Archivo .p12 del certificado digital"
+msgstr ""
+
+msgid "emitido por NIT"
+msgstr ""
+
+msgid "emitido por nombre"
+msgstr ""
+
+msgid "emitido por serial"
+msgstr ""
+
+#, fuzzy
+#| msgid "Fecha ejecución"
+msgid "fecha de actualización"
+msgstr "Run date"
+
+msgid "certificado digital de empresa"
+msgstr ""
+
+msgid "certificados digitales de empresa"
+msgstr ""
+
+msgid "unidad de medida"
+msgstr ""
+
+msgid "unidades de medida"
+msgstr ""
+
+msgid "unidad de negocio"
+msgstr ""
+
+msgid "unidades de negocio"
+msgstr ""
+
+#, fuzzy
+#| msgid "Usuario sin empresa asociada"
+msgid "El usuario no tiene una empresa asignada."
+msgstr "User has no associated company"
+
+msgid "La empresa no tiene un plan activo."
+msgstr ""
+
+#, fuzzy
+#| msgid "El contrato no está activo."
+msgid "El plan no está activo."
+msgstr "The contract is not active."
+
+msgid "banco / caja"
+msgstr ""
+
+msgid "bancos / cajas"
+msgstr ""
+
+msgid "número cuenta"
+msgstr ""
+
+msgid "cuentas bancarias / caja"
+msgstr ""
+
+msgid "consecutivo nota crédito CxC"
+msgstr ""
+
+msgid "consecutivos nota crédito CxC"
+msgstr ""
+
+msgid "consecutivo recibo CxC"
+msgstr ""
+
+msgid "consecutivos recibo CxC"
+msgstr ""
+
+msgid "fecha vencimiento"
+msgstr ""
+
+#, fuzzy
+#| msgid "Valor factura"
+msgid "valor factura"
+msgstr "Invoice amount"
+
+msgid "valor notas débito"
+msgstr ""
+
+msgid "valor notas crédito"
+msgstr ""
+
+msgid "saldo"
+msgstr ""
+
+#, fuzzy
+#| msgid "documento"
+msgid "documento CxC"
+msgstr "document"
+
+#, fuzzy
+#| msgid "documento"
+msgid "documentos CxC"
+msgstr "document"
+
+msgid "saldo CxC"
+msgstr ""
+
+msgid "saldos CxC"
+msgstr ""
+
+msgid "saldo anticipo tercero"
+msgstr ""
+
+msgid "saldos anticipo tercero"
+msgstr ""
+
+msgid "Listo"
+msgstr ""
+
+msgid "fecha registro"
+msgstr ""
+
+msgid "nombre archivo"
+msgstr ""
+
+msgid "tipo archivo"
+msgstr ""
+
+msgid "mensaje error"
+msgstr ""
+
+msgid "cuenta bancaria"
+msgstr ""
+
+msgid "total movimientos"
+msgstr ""
+
+msgid "total propuestas"
+msgstr ""
+
+msgid "total sin coincidencia"
+msgstr ""
+
+msgid "total ambiguas"
+msgstr ""
+
+msgid "total aprobadas"
+msgstr ""
+
+msgid "total rechazadas"
+msgstr ""
+
+msgid "extracto bancario CxC"
+msgstr ""
+
+msgid "extractos bancarios CxC"
+msgstr ""
+
+#, fuzzy
+#| msgid "Incidencias"
+msgid "Sin coincidencia"
+msgstr "Issues"
+
+msgid "Propuesta"
+msgstr ""
+
+msgid "Ambigua"
+msgstr ""
+
+msgid "Aprobada"
+msgstr ""
+
+msgid "Rechazada"
+msgstr ""
+
+msgid "Asignada manual"
+msgstr ""
+
+msgid "línea"
+msgstr ""
+
+msgid "fecha movimiento"
+msgstr ""
+
+#, fuzzy
+#| msgid "Valor facturado"
+msgid "valor crédito"
+msgstr "Billed amount"
+
+msgid "factura CxC"
+msgstr ""
+
+msgid "candidatos"
+msgstr ""
+
+msgid "recibo de caja"
+msgstr ""
+
+msgid "movimiento extracto bancario CxC"
+msgstr ""
+
+msgid "movimientos extracto bancario CxC"
+msgstr ""
+
+msgid "importación cartera"
+msgstr ""
+
+msgid "importaciones cartera"
+msgstr ""
+
+msgid "recibo"
+msgstr ""
+
+msgid "nota crédito"
+msgstr ""
+
+msgid "nota débito"
+msgstr ""
+
+msgid "Sin interfazar"
+msgstr ""
+
+msgid "Interfazado"
+msgstr ""
+
+#, fuzzy
+#| msgid "Pendiente de contabilizar"
+msgid "Pendiente contabilidad"
+msgstr "Pending accounting"
+
+#, fuzzy
+#| msgid "En proceso"
+msgid "En proceso interfaz"
+msgstr "In progress"
+
+#, fuzzy
+#| msgid "Nota sin documento referenciado"
+msgid "tipo documento recibo"
+msgstr "Note without referenced document"
+
+msgid "número recibo"
+msgstr ""
+
+msgid "valor excedente"
+msgstr ""
+
+msgid "valor anticipo aplicado"
+msgstr ""
+
+msgid "saldo cartera"
+msgstr ""
+
+msgid "ajuste al peso"
+msgstr ""
+
+#, fuzzy
+#| msgid "Pendiente de contabilizar"
+msgid "estado interfaz contabilidad"
+msgstr "Pending accounting"
+
+msgid "recibos de caja"
+msgstr ""
+
+msgid "valor recibido"
+msgstr ""
+
+msgid "recibo cuenta bancaria"
+msgstr ""
+
+msgid "recibos cuenta bancaria"
+msgstr ""
+
+#, fuzzy
+#| msgid "Valor facturado"
+msgid "valor pagado"
+msgstr "Billed amount"
+
+#, fuzzy
+#| msgid "valor base"
+msgid "valor descuento"
+msgstr "base amount"
+
+msgid "valor retefuente"
+msgstr ""
+
+#, fuzzy
+#| msgid "valor base"
+msgid "valor reteica"
+msgstr "base amount"
+
+msgid "recibo factura pagada"
+msgstr ""
+
+msgid "recibos facturas pagadas"
+msgstr ""
+
+msgid "año período"
+msgstr ""
+
+msgid "mes período"
+msgstr ""
+
+msgid "modo corregir"
+msgstr ""
+
+#, fuzzy
+#| msgid "El documento está anulado."
+msgid "documentos revisados"
+msgstr "The document is voided."
+
+msgid "documentos corregidos o con diferencia"
+msgstr ""
+
+#, fuzzy
+#| msgid "documento"
+msgid "filtro ids documento"
+msgstr "document"
+
+msgid "detalle diferencias"
+msgstr ""
+
+msgid "detalle persistido truncado"
+msgstr ""
+
+msgid "Si True, detalle solo incluye las primeras filas; ver detalle_cantidad_total."
+msgstr ""
+
+msgid "total de filas de detalle (si se truncó)"
+msgstr ""
+
+msgid "verificación saldo CxC"
+msgstr ""
+
+msgid "verificaciones saldo CxC"
+msgstr ""
+
+#, fuzzy
+#| msgid "Correcto"
+msgid "Corrección"
+msgstr "OK"
+
+#, fuzzy
+#| msgid "Identificación"
+msgid "Verificación"
+msgstr "Tax ID"
+
+msgid "consecutivo egreso CxP"
+msgstr ""
+
+msgid "consecutivos egreso CxP"
+msgstr ""
+
+msgid "consecutivo nota crédito CxP"
+msgstr ""
+
+msgid "consecutivos nota crédito CxP"
+msgstr ""
+
+msgid "valor obligación"
+msgstr ""
+
+#, fuzzy
+#| msgid "documento"
+msgid "documento CxP"
+msgstr "document"
+
+#, fuzzy
+#| msgid "documento"
+msgid "documentos CxP"
+msgstr "document"
+
+msgid "saldo CxP"
+msgstr ""
+
+msgid "saldos CxP"
+msgstr ""
+
+msgid "saldo anticipo tercero CxP"
+msgstr ""
+
+msgid "saldos anticipo tercero CxP"
+msgstr ""
+
+msgid "pago/egreso"
+msgstr ""
+
+#, fuzzy
+#| msgid "Nota sin documento referenciado"
+msgid "tipo documento egreso"
+msgstr "Note without referenced document"
+
+msgid "número egreso"
+msgstr ""
+
+msgid "excedente es anticipo"
+msgstr ""
+
+msgid "egreso pago CxP"
+msgstr ""
+
+msgid "egresos pago CxP"
+msgstr ""
+
+msgid "egreso pago"
+msgstr ""
+
+msgid "egreso cuenta bancaria CxP"
+msgstr ""
+
+msgid "egresos cuenta bancaria CxP"
+msgstr ""
+
+msgid "egreso obligación pagada CxP"
+msgstr ""
+
+msgid "egresos obligación pagada CxP"
+msgstr ""
+
+msgid "admin"
+msgstr ""
+
+msgid "core"
+msgstr ""
+
+msgid "modo de publicación"
+msgstr ""
+
+#, fuzzy
+#| msgid "El tipo de documento está inactivo."
+msgid "tipo de documento venta"
+msgstr "The document type is inactive."
+
+#, fuzzy
+#| msgid "Elija una forma de pago para ventas."
+msgid "forma de pago al registrar venta"
+msgstr "Choose a payment method for sales."
+
+msgid "domiciliario por defecto"
+msgstr ""
+
+msgid "publicar todos los productos activos"
+msgstr ""
+
+msgid "campos opcionales del checkout"
+msgstr ""
+
+#, fuzzy
+#| msgid "Configuración inactiva o ausente."
+msgid "configuración tienda virtual"
+msgstr "Configuration inactive or missing."
+
+msgid "configuraciones tienda virtual"
+msgstr ""
+
+#, fuzzy
+#| msgid "Producto duplicado en la lista del tercero."
+msgid "producto publicado tienda virtual"
+msgstr "Duplicate product in the third party list."
+
+#, fuzzy
+#| msgid "Producto duplicado en la lista del tercero."
+msgid "productos publicados tienda virtual"
+msgstr "Duplicate product in the third party list."
+
+msgid "token"
+msgstr ""
+
+#, fuzzy
+#| msgid "generar"
+msgid "regenerado"
+msgstr "generate"
+
+msgid "token público tienda virtual"
+msgstr ""
+
+msgid "tokens públicos tienda virtual"
+msgstr ""
+
+msgid "índice token tienda virtual"
+msgstr ""
+
+msgid "índices token tienda virtual"
+msgstr ""
+
+msgid "ERP"
+msgstr ""
+
+msgid "WhatsApp"
+msgstr ""
+
+#, fuzzy
+#| msgid "Correcto"
+msgid "Correo"
+msgstr "OK"
+
+#, fuzzy
+#| msgid "Consulte otra cita"
+msgid "Consulta SQL"
+msgstr "Open another appointment"
+
+msgid "Dashboard"
+msgstr ""
+
+msgid "Informe"
+msgstr ""
+
+#, fuzzy
+#| msgid "Fecha ejecución"
+msgid "Chat sin ejecución"
+msgstr "Run date"
+
+msgid "Aclaración"
+msgstr ""
+
+msgid "Lectura factura OCR"
+msgstr ""
+
+msgid "Lectura extracto bancario"
+msgstr ""
+
+msgid "Análisis IA sobre informe"
+msgstr ""
+
+msgid "conversación"
+msgstr ""
+
+msgid "canal"
+msgstr ""
+
+msgid "tipo de acción"
+msgstr ""
+
+msgid "pregunta"
+msgstr ""
+
+msgid "SQL ejecutado"
+msgstr ""
+
+msgid "filas devueltas"
+msgstr ""
+
+msgid "resumen resultado"
+msgstr ""
+
+msgid "error"
+msgstr ""
+
+msgid "auditoría consulta IA"
+msgstr ""
+
+msgid "auditorías consultas IA"
+msgstr ""
+
+msgid "contexto de negocio"
+msgstr ""
+
+msgid "Descripción del negocio para contextualizar preguntas (máx. 750 caracteres)."
+msgstr ""
+
+#, fuzzy
+#| msgid "Contabilidad en proceso"
+msgid "IA habilitada en la empresa"
+msgstr "Accounting in progress"
+
+msgid "Debe activarse desde soporte/admin cuando el plan lo incluye."
+msgstr ""
+
+msgid "IDs de usuarios con acceso"
+msgstr ""
+
+msgid "Lista de IDs de usuario con permiso de uso. Vacía = nadie (HU-007)."
+msgstr ""
+
+msgid "configuración IA empresa"
+msgstr ""
+
+msgid "configuraciones IA empresa"
+msgstr ""
+
+msgid "Puede gestionar la configuración de OceanicIA de la empresa"
+msgstr ""
+
+#, fuzzy
+#| msgid "generar"
+msgid "General"
+msgstr "generate"
+
+#, fuzzy
+#| msgid "Fecha ejecución"
+msgid "Facturación"
+msgstr "Run date"
+
+msgid "Reportes"
+msgstr ""
+
+msgid "Sistema"
+msgstr ""
+
+msgid "módulo activo"
+msgstr ""
+
+msgid "título"
+msgstr ""
+
+msgid "conversación IA"
+msgstr ""
+
+msgid "conversaciones IA"
+msgstr ""
+
+msgid "SQL propuesto, acción, parámetros de informe, etc."
+msgstr ""
+
+msgid "mensaje IA"
+msgstr ""
+
+msgid "mensajes IA"
+msgstr ""
+
+msgid "código informe"
+msgstr ""
+
+msgid "título informe"
+msgstr ""
+
+msgid "resumen filtros"
+msgstr ""
+
+msgid "retroalimentación"
+msgstr ""
+
+msgid "acciones recomendadas"
+msgstr ""
+
+msgid "resumen para copiar"
+msgstr ""
+
+msgid "insight informe IA"
+msgstr ""
+
+msgid "insights informes IA"
+msgstr ""
+
+msgid "es exento"
+msgstr ""
+
+msgid "es excluido"
+msgstr ""
+
+msgid "anio"
+msgstr ""
+
+msgid "tarifa"
+msgstr ""
+
+msgid "nombre comercial"
+msgstr ""
+
+msgid "nombre legal"
+msgstr ""
+
+msgid "primer nombre"
+msgstr ""
+
+msgid "segundo nombre"
+msgstr ""
+
+msgid "primer apellido"
+msgstr ""
+
+msgid "segundo apellido"
+msgstr ""
+
+msgid "nombres"
+msgstr ""
+
+msgid "apellidos"
+msgstr ""
+
+msgid "descripción (legado)"
+msgstr ""
+
+msgid "Prioridad"
+msgstr ""
+
+msgid "lista de descuento"
+msgstr ""
+
+msgid "imported"
+msgstr ""
+
+#, fuzzy
+#| msgid "Tercero"
+msgid "Terceros"
+msgstr "Third party"
+
+msgid "Productos"
+msgstr ""
+
+msgid "Formas de pago"
+msgstr ""
+
+#, fuzzy
+#| msgid "Factura de Venta"
+msgid "Facturas de venta"
+msgstr "Sales invoice"
+
+#, fuzzy
+#| msgid "Factura de Venta"
+msgid "Facturas de compra"
+msgstr "Sales invoice"
+
+#, fuzzy
+#| msgid "valor base"
+msgid "tabla base"
+msgstr "base amount"
+
+msgid "campos"
+msgstr ""
+
+msgid "filtros habilitados"
+msgstr ""
+
+msgid "filtros por defecto"
+msgstr ""
+
+msgid "layout PDF"
+msgstr ""
+
+#, fuzzy
+#| msgid "Fecha ejecución"
+msgid "última ejecución"
+msgstr "Run date"
+
+msgid "estructura de informe"
+msgstr ""
+
+msgid "estructuras de informe"
+msgstr ""
+
+msgid "Compras"
+msgstr ""
+
+msgid "Servicios"
+msgstr ""
+
+msgid "Honorarios"
+msgstr ""
+
+msgid "Arrendamientos"
+msgstr ""
+
+#, fuzzy
+#| msgid "Valor facturado"
+msgid "Facturado"
+msgstr "Billed amount"
+
+msgid "Cancelado"
+msgstr ""
+
+msgid "Vencido"
+msgstr ""
+
+msgid "Liberado"
+msgstr ""
+
+#, fuzzy
+#| msgid "Valor facturado"
+msgid "Consumido (facturado)"
+msgstr "Billed amount"
+
+msgid "Anulación del separado"
+msgstr ""
+
+#, fuzzy
+#| msgid "documento"
+msgid "Vencimiento"
+msgstr "document"
+
+msgid "Cancelación"
+msgstr ""
+
+#, fuzzy
+#| msgid "El documento no es factura de venta."
+msgid "Conversión a factura de venta"
+msgstr "The document is not a sales invoice."
+
+msgid "El tipo de documento exige descuento en valor en cada línea."
+msgstr ""
+
+msgid "El tipo de documento exige descuento porcentaje en cada línea."
+msgstr ""
+
+msgid "Datos de línea incompletos"
+msgstr ""
+
+msgid "Indique el descuento requerido en la línea antes de continuar."
+msgstr ""
+
+msgid "producto"
+msgstr ""
+
+msgid "contador de avisos"
+msgstr ""
+
+msgid "estaba bajo umbral"
+msgstr ""
+
+msgid "estado alerta inventario"
+msgstr ""
+
+msgid "estados alerta inventario"
+msgstr ""
+
+msgid "maneja existencias"
+msgstr ""
+
+msgid "bodegas"
+msgstr ""
+
+msgid "cartera"
+msgstr ""
+
+msgid "carteras"
+msgstr ""
+
+msgid "cartera CxC"
+msgstr ""
+
+msgid "carteras CxC"
+msgstr ""
+
+msgid "cartera CxP"
+msgstr ""
+
+msgid "carteras CxP"
+msgstr ""
+
+msgid "certificado digital"
+msgstr ""
+
+msgid "certificados digitales"
+msgstr ""
+
+msgid "IMAP"
+msgstr ""
+
+msgid "Gmail (OAuth)"
+msgstr ""
+
+msgid "Outlook (OAuth)"
+msgstr ""
+
+msgid "Desconectado"
+msgstr ""
+
+msgid "Conectado"
+msgstr ""
+
+#, fuzzy
+#| msgid "Estado"
+msgid "Descartado"
+msgstr "Status"
+
+#, fuzzy
+#| msgid "En proceso"
+msgid "Procesado"
+msgstr "In progress"
+
+msgid "Revisión manual"
+msgstr ""
+
+#, fuzzy
+#| msgid "Configuración inactiva o ausente."
+msgid "configuración correo factura compra"
+msgstr "Configuration inactive or missing."
+
+msgid "configuraciones correo factura compra"
+msgstr ""
+
+#, fuzzy
+#| msgid "Valor facturado"
+msgid "log correo factura compra"
+msgstr "Billed amount"
+
+msgid "logs correo factura compra"
+msgstr ""
+
+msgid "Retención ICA"
+msgstr ""
+
+msgid "Grupo de producto"
+msgstr ""
+
+msgid "Configuración empresa (ICA global)"
+msgstr ""
+
+msgid "Captura manual"
+msgstr ""
+
+msgid "Cálculo automático"
+msgstr ""
+
+msgid "base"
+msgstr ""
+
+msgid "Tarifa aplicada (p. ej. 2.500000 = 2.5%)."
+msgstr ""
+
+msgid "tercero declarante al calcular"
+msgstr ""
+
+msgid "impuesto / retención de documento"
+msgstr ""
+
+msgid "impuestos / retenciones de documento"
+msgstr ""
+
+msgid "ítem origen"
+msgstr ""
+
+msgid "ítem destino"
+msgstr ""
+
+msgid "cantidad generada"
+msgstr ""
+
+#, fuzzy
+#| msgid "Antelación mínima no cumplida"
+msgid "relación ítem documento"
+msgstr "Minimum lead time not met"
+
+msgid "relaciones ítem documento"
+msgstr ""
+
+msgid "Sin clasificar"
+msgstr ""
+
+msgid "Confirmada"
+msgstr ""
+
+msgid "Listos"
+msgstr ""
+
+msgid "Mesa"
+msgstr ""
+
+msgid "Para llevar"
+msgstr ""
+
+msgid "Domicilio"
+msgstr ""
+
+msgid "operador crediticio"
+msgstr ""
+
+#, fuzzy
+#| msgid "Detalle"
+msgid "modo detalle"
+msgstr "Detail"
+
+msgid "HU-02: PRODUCTO o GASTO. Interno para motor contable e informes; inmutable una vez contabilizado (RN-06)."
+msgstr ""
+
+msgid "pedido QR pendiente de revisión"
+msgstr ""
+
+msgid "pedido QR pendiente de pago"
+msgstr ""
+
+msgid "pedido QR pagado (Wompi)"
+msgstr ""
+
+msgid "último pedido QR"
+msgstr ""
+
+msgid "requiere revisión por correo"
+msgstr ""
+
+msgid "True cuando la factura llegó por correo pero la lectura IA falló o quedó incompleta."
+msgstr ""
+
+msgid "estado clasificación compra"
+msgstr ""
+
+msgid "Message-ID correo origen"
+msgstr ""
+
+msgid "número de grupo (importación Excel)"
+msgstr ""
+
+msgid "Valor de la columna NUMERO del Excel al importar movimientos; no es el consecutivo del documento."
+msgstr ""
+
+msgid "Token del enlace público al crear el pedido tienda virtual. Uso interno de autorización; no mostrar al usuario final."
+msgstr ""
+
+msgid "domicilio activo"
+msgstr ""
+
+msgid "domicilio nombre"
+msgstr ""
+
+msgid "domicilio teléfono"
+msgstr ""
+
+msgid "domicilio dirección"
+msgstr ""
+
+msgid "domicilio observación"
+msgstr ""
+
+msgid "domicilio monto"
+msgstr ""
+
+#, fuzzy
+#| msgid "valor base"
+msgid "valor flete"
+msgstr "base amount"
+
+msgid "Cargo de flete en cabecera (mismo modelo que bolsas: suma a tot_gran_total)."
+msgstr ""
+
+msgid "total valor retefuente"
+msgstr ""
+
+msgid "total valor reteICA"
+msgstr ""
+
+msgid "retención manual"
+msgstr ""
+
+msgid "Si es True, el orquestador no recalcula ni sobrescribe tot_valor_retefuente / tot_valor_reteica."
+msgstr ""
+
+#, fuzzy
+#| msgid "No tiene permiso para esta operación."
+msgid "tipo de operación"
+msgstr "You do not have permission for this operation."
+
+msgid "Tipo de operación para retenciones (compras, servicios, honorarios, arrendamiento)."
+msgstr ""
+
+msgid "Estado del separado; solo para clase Separado."
+msgstr ""
+
+#, fuzzy
+#| msgid "Verifique el estado del separado."
+msgid "Fecha límite de pago del separado."
+msgstr "Check the layaway status."
+
+#, fuzzy
+#| msgid "Tipos de factura de venta permitidos para cerrar el separado"
+msgid "Factura de venta generada al cerrar el separado."
+msgstr "Sales invoice types allowed to close the layaway"
+
+#, fuzzy
+#| msgid "Estado terminal"
+msgid "Estado interfaz CxP"
+msgstr "Final status"
+
+#, fuzzy
+#| msgid "Factura de Venta"
+msgid "factura origen"
+msgstr "Sales invoice"
+
+#, fuzzy
+#| msgid "documento"
+msgid "documento consumo kit"
+msgstr "document"
+
+#, fuzzy
+#| msgid "documento"
+msgid "documento origen"
+msgstr "document"
+
+msgid "estado ítems KDS"
+msgstr ""
+
+msgid "pedido KDS completado"
+msgstr ""
+
+#, fuzzy
+#| msgid "Completada"
+msgid "hora completada"
+msgstr "Completed"
+
+msgid "modo de servicio KDS"
+msgstr ""
+
+#, fuzzy
+#| msgid "documento"
+msgid "documento KDS"
+msgstr "document"
+
+#, fuzzy
+#| msgid "documento"
+msgid "documentos KDS"
+msgstr "document"
+
+msgid "origen movimiento"
+msgstr ""
+
+msgid "item origen"
+msgstr ""
+
+#, fuzzy
+#| msgid "Contabilidad en proceso"
+msgid "cantidad procesada"
+msgstr "Accounting in progress"
+
+msgid "Suma de cantidades generadas hacia documentos destino."
+msgstr ""
+
+#, fuzzy
+#| msgid "CxC pendiente"
+msgid "cantidad pendiente"
+msgstr "A/R pending"
+
+msgid "cantidad - cantidad_procesada."
+msgstr ""
+
+msgid "estado procesamiento"
+msgstr ""
+
+msgid "envío WhatsApp documento electrónico"
+msgstr ""
+
+msgid "envíos WhatsApp documento electrónico"
+msgstr ""
+
+msgid "Es pago de domicilio"
+msgstr ""
+
+msgid "Es aplicación de abono de separado (no es cobro nuevo)"
+msgstr ""
+
+#, fuzzy
+#| msgid "documento"
+msgid "item de documento"
+msgstr "document"
+
+msgid "bodega destino"
+msgstr ""
+
+#, fuzzy
+#| msgid "Fecha ejecución"
+msgid "acción"
+msgstr "Run date"
+
+msgid "ADICIONAR, MODIFICAR, ELIMINAR, REVERSO_MODIFICACION"
+msgstr ""
+
+msgid "contexto"
+msgstr ""
+
+msgid "Insert, Update-old, Update-new, Delete, Traslado-origen, Traslado-destino"
+msgstr ""
+
+msgid "delta cantidad"
+msgstr ""
+
+msgid "Cambio en la cantidad (positivo para entrada, negativo para salida)"
+msgstr ""
+
+msgid "delta costo"
+msgstr ""
+
+msgid "Cambio en el costo total"
+msgstr ""
+
+#, fuzzy
+#| msgid "Estado terminal"
+msgid "saldo final"
+msgstr "Final status"
+
+#, fuzzy
+#| msgid "Solo después del inicio de la cita"
+msgid "Saldo total después del movimiento"
+msgstr "Only after the appointment start time"
+
+#, fuzzy
+#| msgid "Estado terminal"
+msgid "costo final"
+msgstr "Final status"
+
+msgid "Costo total después del movimiento"
+msgstr ""
+
+msgid "Mensaje descriptivo del movimiento"
+msgstr ""
+
+msgid "fecha y hora"
+msgstr ""
+
+msgid "log de saldo"
+msgstr ""
+
+msgid "logs de saldos"
+msgstr ""
+
+msgid "Acuse Recibido"
+msgstr ""
+
+msgid "Reclamo"
+msgstr ""
+
+msgid "Recibo Bien"
+msgstr ""
+
+msgid "Aceptación Expresa"
+msgstr ""
+
+#, fuzzy
+#| msgid "Acción no válida"
+msgid "Aceptación Tácita"
+msgstr "Invalid action"
+
+msgid "Tipo rechazo evento DIAN"
+msgstr ""
+
+msgid "Tipos rechazo evento DIAN"
+msgstr ""
+
+#, fuzzy
+#| msgid "Error al enviar correo electrónico"
+msgid "Evento documento electrónico"
+msgstr "Error sending email"
+
+#, fuzzy
+#| msgid "Nota sin documento referenciado"
+msgid "Eventos documento electrónico"
+msgstr "Note without referenced document"
+
+#, fuzzy
+#| msgid "Nota sin documento referenciado"
+msgid "Log evento documento electrónico"
+msgstr "Note without referenced document"
+
+#, fuzzy
+#| msgid "Nota sin documento referenciado"
+msgid "Logs eventos documento electrónico"
+msgstr "Note without referenced document"
+
+msgid "Timeout"
+msgstr ""
+
+msgid "Obligatorio para peticiones de documento; null para certificados u otros"
+msgstr ""
+
+msgid "ID de la empresa"
+msgstr ""
+
+msgid "ID de SuscriptorEmpresa en la base de datos de Admin"
+msgstr ""
+
+msgid "Payload enviado"
+msgstr ""
+
+msgid "Datos enviados a Faclatam/DIAN"
+msgstr ""
+
+#, fuzzy
+#| msgid "Respuesta sin UUID"
+msgid "Respuesta recibida"
+msgstr "Response has no UUID"
+
+msgid "Respuesta de Faclatam/DIAN"
+msgstr ""
+
+msgid "Intentos"
+msgstr ""
+
+msgid "Máximo de intentos"
+msgstr ""
+
+msgid "Mensaje de error"
+msgstr ""
+
+msgid "Fecha de procesamiento"
+msgstr ""
+
+msgid "SQS Message ID"
+msgstr ""
+
+msgid "ID del mensaje en SQS (usado para identificar la petición en callbacks)"
+msgstr ""
+
+msgid "Endpoint API"
+msgstr ""
+
+msgid "Ruta usada en la API Faclatam, ej. /api/ubl2.1/invoice o /api/ubl2.1/numbering-range"
+msgstr ""
+
+msgid "Eventos siguientes"
+msgstr ""
+
+msgid "Lista de eventos DIAN a encolar tras el callback de este (cada uno {tipo, tipo_rechazo?}). Se usa para enviar eventos uno por uno a SQS tras confirmar cada callback."
+msgstr ""
+
+msgid "Petición Faclatam"
+msgstr ""
+
+msgid "Peticiones Faclatam"
+msgstr ""
+
+#, fuzzy
+#| msgid "Identificación"
+msgid "Petición"
+msgstr "Tax ID"
+
+msgid "Petición asociada (puede ser null si se registra antes de resolverla)"
+msgstr ""
+
+#, fuzzy
+#| msgid "documento"
+msgid "ID del documento"
+msgstr "document"
+
+msgid "Estado recibido en callback"
+msgstr ""
+
+msgid "Payload del callback"
+msgstr ""
+
+msgid "Copia del body recibido en el callback (request.data)"
+msgstr ""
+
+msgid "Log de callback Faclatam"
+msgstr ""
+
+msgid "Logs de callbacks Faclatam"
+msgstr ""
+
+#, fuzzy
+#| msgid "Estado ejecución facturación masiva"
+msgid "Parámetro facturación masiva"
+msgstr "Mass billing run status"
+
+#, fuzzy
+#| msgid "Estado ejecución facturación masiva"
+msgid "Parámetros facturación masiva"
+msgstr "Mass billing run status"
+
+#, fuzzy
+#| msgid "Generación de facturación masiva en cola"
+msgid "Gestionar configuración de facturación masiva"
+msgstr "Mass billing generation queued"
+
+#, fuzzy
+#| msgid "Generación de facturación masiva en cola"
+msgid "Generar facturación masiva"
+msgstr "Mass billing generation queued"
+
+msgid "Sin Definir"
+msgstr ""
+
+#, fuzzy
+#| msgid "Estado"
+msgid "Contado"
+msgstr "Status"
+
+#, fuzzy
+#| msgid "Contrato sin medio de pago DIAN"
+msgid "medio de pago Dian"
+msgstr "Contract has no DIAN payment method"
+
+#, fuzzy
+#| msgid "Contrato sin medio de pago DIAN"
+msgid "medios de pago Dian"
+msgstr "Contract has no DIAN payment method"
+
+msgid "solicitar número de autorización"
+msgstr ""
+
+msgid "para compras"
+msgstr ""
+
+msgid "para ventas"
+msgstr ""
+
+msgid "es efectivo"
+msgstr ""
+
+msgid "código externo"
+msgstr ""
+
+msgid "formas de pago"
+msgstr ""
+
+msgid "plazo"
+msgstr ""
+
+msgid "porcentaje valor"
+msgstr ""
+
+msgid "porcentaje iva"
+msgstr ""
+
+#, fuzzy
+#| msgid "La forma de pago es obligatoria."
+msgid "forma de pago plazo"
+msgstr "Payment method is required."
+
+#, fuzzy
+#| msgid "La forma de pago es obligatoria."
+msgid "formas de pago plazo"
+msgstr "Payment method is required."
+
+msgid "categoría de gasto"
+msgstr ""
+
+msgid "categorías de gasto"
+msgstr ""
+
+msgid "categoría"
+msgstr ""
+
+msgid "Key S3 de la imagen del gasto (misma estrategia que productos)."
+msgstr ""
+
+#, fuzzy
+#| msgid "gasto"
+msgid "gastos"
+msgstr "expense"
+
+msgid "Opcional (RN-08). Digitación manual."
+msgstr ""
+
+msgid "Calculado: valor_base × % IVA / 100"
+msgstr ""
+
+msgid "porcentaje impuesto al consumo"
+msgstr ""
+
+msgid "valor impuesto al consumo"
+msgstr ""
+
+#, python-format
+msgid "Calculado: valor_base × % consumo / 100"
+msgstr ""
+
+msgid "porcentaje ICUI"
+msgstr ""
+
+msgid "Opcional. Digitación manual."
+msgstr ""
+
+#, fuzzy
+#| msgid "valor base"
+msgid "valor ICUI"
+msgstr "base amount"
+
+msgid "Calculado: valor_base × % ICUI / 100"
+msgstr ""
+
+#, fuzzy
+#| msgid "valor base"
+msgid "valor IBUA"
+msgstr "base amount"
+
+msgid "Digitación manual (no es porcentaje)."
+msgstr ""
+
+msgid "valor_base + valor_iva + valor_consumo + valor_icui + valor_ibua"
+msgstr ""
+
+#, fuzzy
+#| msgid "documento"
+msgid "gasto documento"
+msgstr "document"
+
+#, fuzzy
+#| msgid "documento"
+msgid "gastos documento"
+msgstr "document"
+
+msgid "No sincronizar"
+msgstr ""
+
+msgid "Publicar en tienda"
+msgstr ""
+
+msgid "Sincronizar como borrador"
+msgstr ""
+
+msgid "ID categoría WooCommerce"
+msgstr ""
+
+msgid "Identificador de la categoría en WooCommerce tras la sincronización."
+msgstr ""
+
+#, fuzzy
+#| msgid "Estado ejecución facturación masiva"
+msgid "usar en facturación"
+msgstr "Mass billing run status"
+
+msgid "grupos"
+msgstr ""
+
+msgid "subgrupo"
+msgstr ""
+
+msgid "subgrupos"
+msgstr ""
+
+#, fuzzy
+#| msgid "documento"
+msgid "tipo de documento"
+msgstr "document"
+
+#, fuzzy
+#| msgid "Fecha ejecución"
+msgid "fecha ejecución"
+msgstr "Run date"
+
+msgid "CASCADE intencional: los logs viven con el documento. No usar como archivo permanente post-borrado."
+msgstr ""
+
+#, fuzzy
+#| msgid "Fecha ejecución"
+msgid "id ejecución"
+msgstr "Run date"
+
+msgid "Agrupa todos los logs de una corrida del orquestador."
+msgstr ""
+
+msgid "regla ejecutada"
+msgstr ""
+
+msgid "aplicó"
+msgstr ""
+
+msgid "motivo"
+msgstr ""
+
+#, fuzzy
+#| msgid "Detalle"
+msgid "detalle"
+msgstr "Detail"
+
+msgid "log retención aplicada"
+msgstr ""
+
+msgid "logs retención aplicada"
+msgstr ""
+
+#, fuzzy
+#| msgid "Estado"
+msgid "es contado"
+msgstr "Status"
+
+msgid "medio de pago"
+msgstr ""
+
+msgid "medios de pago"
+msgstr ""
+
+msgid "tercero (proveedor)"
+msgstr ""
+
+#, fuzzy
+#| msgid "Código de producto obligatorio."
+msgid "código producto proveedor"
+msgstr "Product code is required."
+
+msgid "producto ERP"
+msgstr ""
+
+msgid "mapeo producto tercero"
+msgstr ""
+
+msgid "mapeos producto tercero"
+msgstr ""
+
+msgid "Administracion"
+msgstr ""
+
+msgid "Imprevisto"
+msgstr ""
+
+msgid "Utilidad"
+msgstr ""
+
+msgid "producto etiqueta"
+msgstr ""
+
+msgid "productos etiquetados"
+msgstr ""
+
+msgid "tarifa de iva"
+msgstr ""
+
+msgid "tarifa de inc"
+msgstr ""
+
+msgid "tarifa de ibua"
+msgstr ""
+
+#, fuzzy
+#| msgid "Detalle"
+msgid "detalles"
+msgstr "Detail"
+
+msgid "Breve descripción de qué es el producto"
+msgstr ""
+
+msgid "costo ultimo"
+msgstr ""
+
+msgid "contenido en mililitros"
+msgstr ""
+
+msgid "icui aplica"
+msgstr ""
+
+msgid "icui valor"
+msgstr ""
+
+msgid "aiu suma"
+msgstr ""
+
+msgid "es kit"
+msgstr ""
+
+msgid "costo adicional kit"
+msgstr ""
+
+msgid "Valor fijo por unidad del kit (empaque, mano de obra, etc.) sumado al costo de los componentes."
+msgstr ""
+
+msgid "con impuesto licor"
+msgstr ""
+
+msgid "tipo de impuesto licor"
+msgstr ""
+
+msgid "grado de alcohol"
+msgstr ""
+
+msgid "con impuesto cigarrillo"
+msgstr ""
+
+#, fuzzy
+#| msgid "Cantidad no válida."
+msgid "cantidad de unidades"
+msgstr "Invalid quantity."
+
+msgid "visibilidad e-commerce"
+msgstr ""
+
+msgid "1=publicar en WooCommerce, 2=sincronizar como borrador, vacío/null=no aplica."
+msgstr ""
+
+msgid "peso (kg)"
+msgstr ""
+
+msgid "Peso para envío a WooCommerce (campo weight)."
+msgstr ""
+
+msgid "productos"
+msgstr ""
+
+msgid "Puede ver y editar precios de productos"
+msgstr ""
+
+msgid "Puede ver costos de productos"
+msgstr ""
+
+msgid "Puede ver balance ¿Cómo va mi negocio? en dashboard"
+msgstr ""
+
+#, fuzzy
+#| msgid "La forma de pago es obligatoria."
+msgid "La tarifa de IVA es obligatoria."
+msgstr "Payment method is required."
+
+msgid "El tipo de impuesto licor es obligatorio cuando 'Con impuesto licor' está activo."
+msgstr ""
+
+msgid "codigo de barra"
+msgstr ""
+
+msgid "producto codigo barra"
+msgstr ""
+
+msgid "productos codigo barra"
+msgstr ""
+
+msgid "numero de precio"
+msgstr ""
+
+msgid "precio"
+msgstr ""
+
+msgid "producto precio"
+msgstr ""
+
+msgid "productos precio"
+msgstr ""
+
+msgid "precio etiqueta"
+msgstr ""
+
+msgid "precios etiquetados"
+msgstr ""
+
+#, fuzzy
+#| msgid "Fecha ejecución"
+msgid "fecha creación"
+msgstr "Run date"
+
+msgid "costo último"
+msgstr ""
+
+msgid "contenido mililitros"
+msgstr ""
+
+msgid "ICUI aplica"
+msgstr ""
+
+msgid "AIU componente"
+msgstr ""
+
+msgid "AIU suma"
+msgstr ""
+
+#, fuzzy
+#| msgid "Fecha ejecución"
+msgid "fecha actualización"
+msgstr "Run date"
+
+msgid "papelera producto"
+msgstr ""
+
+msgid "papeleras productos"
+msgstr ""
+
+msgid "papelera producto codigo barra"
+msgstr ""
+
+msgid "papeleras productos codigo barra"
+msgstr ""
+
+msgid "papelera producto precio"
+msgstr ""
+
+msgid "papeleras productos precio"
+msgstr ""
+
+msgid "papelera precio etiqueta"
+msgstr ""
+
+msgid "papeleras precios etiquetados"
+msgstr ""
+
+msgid "papelera producto etiqueta"
+msgstr ""
+
+msgid "papeleras productos etiquetados"
+msgstr ""
+
+#, fuzzy
+#| msgid "Producto inactivo o inexistente."
+msgid "producto componente"
+msgstr "Product is inactive or does not exist."
+
+msgid "producto kit"
+msgstr ""
+
+msgid "productos kit"
+msgstr ""
+
+msgid "numero de resolución"
+msgstr ""
+
+#, fuzzy
+#| msgid "Fecha ejecución"
+msgid "fecha de expedición"
+msgstr "Run date"
+
+msgid "vigencia de la resolución"
+msgstr ""
+
+msgid "factura inicial"
+msgstr ""
+
+#, fuzzy
+#| msgid "Factura de Venta"
+msgid "factura final"
+msgstr "Sales invoice"
+
+#, fuzzy
+#| msgid "Número de factura vacío"
+msgid "prefijo de facturación"
+msgstr "Invoice number is empty"
+
+msgid "clave técnica"
+msgstr ""
+
+#, fuzzy
+#| msgid "La fecha hasta no es válida"
+msgid "fecha hasta (fin vigencia)"
+msgstr "The end date is not valid."
+
+#, fuzzy
+#| msgid "Estado ejecución facturación masiva"
+msgid "resolución de facturación"
+msgstr "Mass billing run status"
+
+#, fuzzy
+#| msgid "Historial de ejecuciones — facturación masiva"
+msgid "resoluciones de facturación"
+msgstr "Execution history — mass billing"
+
+msgid "compromiso de inventario (separado)"
+msgstr ""
+
+msgid "compromisos de inventario (separado)"
+msgstr ""
+
+#, fuzzy
+#| msgid "El tipo de documento está inactivo."
+msgid "tipo documento destino de generación"
+msgstr "The document type is inactive."
+
+#, fuzzy
+#| msgid "El tipo de documento está inactivo."
+msgid "tipos documento destino de generación"
+msgstr "The document type is inactive."
+
+msgid "Fecha operativa del abono"
+msgstr ""
+
+#, fuzzy
+#| msgid "Sin permiso para abonos de separado"
+msgid "abono de separado"
+msgstr "No permission for layaway payments"
+
+#, fuzzy
+#| msgid "Sin permiso para abonos de separado"
+msgid "abonos de separado"
+msgstr "No permission for layaway payments"
+
+msgid "Tarifa de impuesto al valor agregado Dian"
+msgstr ""
+
+msgid "Tarifas de impuesto al valor agregado Dian"
+msgstr ""
+
+msgid "tarifa de impuesto nacional al consumo Dian"
+msgstr ""
+
+msgid "tarifas de impuesto nacional al consumo Dian"
+msgstr ""
+
+msgid "tarifa de Impuesto a las bebidas azucaradas Dian"
+msgstr ""
+
+msgid "tarifas de Impuesto a las bebidas azucaradas Dian"
+msgstr ""
+
+msgid "rango de gramos"
+msgstr ""
+
+msgid "tarifa de Impuesto a los Productos Comestibles Ultraprocesados Dian"
+msgstr ""
+
+msgid "tarifas de Impuesto a los Productos Comestibles Ultraprocesados Dian"
+msgstr ""
+
+msgid "tipo de nota"
+msgstr ""
+
+msgid "motivo de nota de crédito Dian"
+msgstr ""
+
+msgid "motivos de nota de crédito Dian"
+msgstr ""
+
+msgid "tipo de operación Dian"
+msgstr ""
+
+msgid "tipos de operación Dian"
+msgstr ""
+
+#, fuzzy
+#| msgid "Solo se reajusta un documento soporte aceptado"
+msgid "motivo de nota de ajuste de documento de soporte Dian"
+msgstr "Only an accepted payment support document can be adjusted"
+
+#, fuzzy
+#| msgid "Solo se reajusta un documento soporte aceptado"
+msgid "motivos de nota de ajuste de documento de soporte Dian"
+msgstr "Only an accepted payment support document can be adjusted"
+
+msgid "tipo de impuesto licor tipo Dian"
+msgstr ""
+
+msgid "tipos de impuesto licor tipo Dian"
+msgstr ""
+
+msgid "tarifa de impuesto licor Dian"
+msgstr ""
+
+msgid "tarifas de impuesto licor Dian"
+msgstr ""
+
+msgid "tarifa de impuesto cigarrillo Dian"
+msgstr ""
+
+msgid "tarifas de impuesto cigarrillo Dian"
+msgstr ""
+
+msgid "Si opcional"
+msgstr ""
+
+msgid "Interfaz a CxC"
+msgstr ""
+
+msgid "Interfaz a CxP"
+msgstr ""
+
+#, fuzzy
+#| msgid "Contabilizada"
+msgid "Interfaz a Contabilidad"
+msgstr "Posted"
+
+msgid "Naturaleza"
+msgstr ""
+
+#, fuzzy
+#| msgid "documento"
+msgid "Clase de documento"
+msgstr "document"
+
+msgid "Compromete inventario"
+msgstr ""
+
+#, fuzzy
+#| msgid "No hay existencia disponible para separar (disponible = físico − comprometido: %(disponible)s)."
+msgid "Aparta existencias (disponible = físico − comprometido) sin salida física."
+msgstr "No stock available to lay away (available = on hand − committed: %(disponible)s)."
+
+msgid "Si No (0), no se muestra propina al pagar en Facturación ni POS. Por defecto No (apagado)."
+msgstr ""
+
+msgid "Inc. bolsa cantidad sugerida"
+msgstr ""
+
+msgid "Tipo de operación Dian predeterminado"
+msgstr ""
+
+msgid "Mostrar tipo de operación DIAN en movimientos"
+msgstr ""
+
+msgid "Si está desactivado, el movimiento no muestra el campo pero usa el tipo de operación DIAN configurado en este tipo de documento."
+msgstr ""
+
+msgid "Mostrar en accesos rápidos de facturación"
+msgstr ""
+
+msgid "Si está activo, el tipo aparece al final de accesos rápidos del submenú Facturación."
+msgstr ""
+
+#, fuzzy
+#| msgid "Historial de ejecuciones — facturación masiva"
+msgid "Mostrar en transacciones de facturación"
+msgstr "Execution history — mass billing"
+
+msgid "Si está activo, el tipo aparece en el submenú Transacciones de Facturación."
+msgstr ""
+
+msgid "Motivo nota Dian predeterminado"
+msgstr ""
+
+msgid "Kit generar consumo"
+msgstr ""
+
+#, fuzzy
+#| msgid "documento"
+msgid "Kit tipo documento"
+msgstr "document"
+
+#, fuzzy
+#| msgid "El tipo de documento está inactivo."
+msgid "tipos de documentos"
+msgstr "The document type is inactive."
+
+#, fuzzy
+#| msgid "El tipo de documento está inactivo."
+msgid "tipo de documento configuración"
+msgstr "The document type is inactive."
+
+#, fuzzy
+#| msgid "El tipo de documento está inactivo."
+msgid "tipos de documentos configuración"
+msgstr "The document type is inactive."
+
+#, fuzzy
+#| msgid "El tipo de documento está inactivo."
+msgid "tipo de documento valor predeterminado"
+msgstr "The document type is inactive."
+
+#, fuzzy
+#| msgid "El tipo de documento está inactivo."
+msgid "tipos de documentos valores predeterminados"
+msgstr "The document type is inactive."
+
+#, fuzzy
+#| msgid "El tipo de documento no está activo."
+msgid "tipo de documento consecutivo"
+msgstr "The document type is not active."
+
+#, fuzzy
+#| msgid "El tipo de documento está inactivo."
+msgid "tipos de documentos consecutivos"
+msgstr "The document type is inactive."
+
+msgid "No definido"
+msgstr ""
+
+msgid "Mercancía"
+msgstr ""
+
+msgid "Servicio"
+msgstr ""
+
+msgid "Materia prima"
+msgstr ""
+
+msgid "Activo fijo"
+msgstr ""
+
+msgid "controla inventario"
+msgstr ""
+
+msgid "es servicio"
+msgstr ""
+
+msgid "es activo fijo"
+msgstr ""
+
+msgid "es insumo"
+msgstr ""
+
+msgid "es producto final"
+msgstr ""
+
+msgid "es combo"
+msgstr ""
+
+msgid "concepto compra"
+msgstr ""
+
+msgid "tipo inventario"
+msgstr ""
+
+#, fuzzy
+#| msgid "Solicite permisos de pago en inventario."
+msgid "tipos de inventario"
+msgstr "Request inventory payment permissions."
+
+msgid "Callback NEL inválido: falta o es inválido nel_nomina_electronica_id en el payload."
+msgstr ""
+
+msgid "Cumpleaños"
+msgstr ""
+
+msgid "Te extrañamos"
+msgstr ""
+
+#, fuzzy
+#| msgid "Fecha ejecución"
+msgid "Fecha especial"
+msgstr "Run date"
+
+msgid "Cupones por visitas"
+msgstr ""
+
+#, fuzzy
+#| msgid "En proceso"
+msgid "En progreso"
+msgstr "In progress"
+
+msgid "Porcentaje"
+msgstr ""
+
+#, fuzzy
+#| msgid "Valor facturado"
+msgid "Valor fijo"
+msgstr "Billed amount"
+
+#, fuzzy
+#| msgid "Omitido"
+msgid "Emitido"
+msgstr "Skipped"
+
+msgid "Redimido"
+msgstr ""
+
+msgid "Anulado"
+msgstr ""
+
+#, fuzzy
+#| msgid "Factura de Venta"
+msgid "Factura o ticket"
+msgstr "Sales invoice"
+
+msgid "Registro manual"
+msgstr ""
+
+#, fuzzy
+#| msgid "Error al enviar correo electrónico"
+msgid "Correo electrónico"
+msgstr "Error sending email"
+
+msgid "SMS (fase 2)"
+msgstr ""
+
+msgid "Básico (1.000/mes)"
+msgstr ""
+
+msgid "Profesional (5.000/mes)"
+msgstr ""
+
+msgid "Avanzado (20.000/mes)"
+msgstr ""
+
+msgid "Empresarial (a convenir)"
+msgstr ""
+
+msgid "Envío"
+msgstr ""
+
+msgid "Entrega"
+msgstr ""
+
+msgid "Apertura"
+msgstr ""
+
+msgid "Clic"
+msgstr ""
+
+msgid "Cupón emitido"
+msgstr ""
+
+msgid "Cupón redimido"
+msgstr ""
+
+msgid "Visita registrada"
+msgstr ""
+
+msgid "Baja comercial"
+msgstr ""
+
+msgid "correo remitente"
+msgstr ""
+
+msgid "Debe estar verificado en el proveedor de correo."
+msgstr ""
+
+msgid "nombre del remitente"
+msgstr ""
+
+msgid "hora de envío"
+msgstr ""
+
+msgid "Hora local en la que se despachan las campañas del día."
+msgstr ""
+
+#, fuzzy
+#| msgid "Verificar datos del correo"
+msgid "tope diario de correos"
+msgstr "Check the email"
+
+msgid "Freno propio de la empresa. Vacío = aplica el tope diario del sistema."
+msgstr ""
+
+msgid "texto legal de baja"
+msgstr ""
+
+msgid "Aparece en el pie de todos los correos de campaña."
+msgstr ""
+
+#, fuzzy
+#| msgid "Configuración inactiva o ausente."
+msgid "configuración de servicio al cliente"
+msgstr "Configuration inactive or missing."
+
+#, fuzzy
+#| msgid "Configure el servicio en Agenda"
+msgid "configuraciones de servicio al cliente"
+msgstr "Configure the service under Schedule settings"
+
+msgid "cliente"
+msgstr ""
+
+msgid "regla"
+msgstr ""
+
+msgid "tipo de descuento"
+msgstr ""
+
+msgid "valor del descuento"
+msgstr ""
+
+msgid "vigente desde"
+msgstr ""
+
+msgid "vigente hasta"
+msgstr ""
+
+msgid "documento de redención"
+msgstr ""
+
+#, fuzzy
+#| msgid "Fecha ejecución"
+msgid "fecha de redención"
+msgstr "Run date"
+
+msgid "cupón"
+msgstr ""
+
+msgid "cupones"
+msgstr ""
+
+msgid "correo destino"
+msgstr ""
+
+msgid "asunto"
+msgstr ""
+
+msgid "clave de periodo"
+msgstr ""
+
+msgid "Identifica el ciclo de la campaña para evitar envíos duplicados."
+msgstr ""
+
+msgid "enviado con éxito"
+msgstr ""
+
+msgid "id del mensaje"
+msgstr ""
+
+msgid "entregado en"
+msgstr ""
+
+msgid "abierto en"
+msgstr ""
+
+msgid "aperturas"
+msgstr ""
+
+msgid "clic en"
+msgstr ""
+
+msgid "clics"
+msgstr ""
+
+msgid "envío excedente"
+msgstr ""
+
+msgid "Correo enviado por encima del cupo incluido en el plan."
+msgstr ""
+
+msgid "token de seguimiento"
+msgstr ""
+
+msgid "envío de campaña"
+msgstr ""
+
+msgid "envíos de campaña"
+msgstr ""
+
+msgid "envío"
+msgstr ""
+
+msgid "evento de campaña"
+msgstr ""
+
+msgid "eventos de campaña"
+msgstr ""
+
+#, fuzzy
+#| msgid "Correcto"
+msgid "correo"
+msgstr "OK"
+
+msgid "baja de comunicaciones"
+msgstr ""
+
+msgid "bajas de comunicaciones"
+msgstr ""
+
+msgid "tipo de campaña"
+msgstr ""
+
+msgid "cuerpo"
+msgstr ""
+
+msgid "Texto del correo. Variables disponibles: , "
+msgstr ""
+
+msgid "activa"
+msgstr ""
+
+msgid "color primario"
+msgstr ""
+
+msgid "Color hexadecimal de la plantilla (ej: #FF6F28)."
+msgstr ""
+
+msgid "plantilla de mensaje"
+msgstr ""
+
+msgid "plantillas de mensaje"
+msgstr ""
+
+msgid "visitas requeridas"
+msgstr ""
+
+msgid "beneficio"
+msgstr ""
+
+#, python-format
+msgid "Descripción legible del beneficio, ej.: 15% de descuento."
+msgstr ""
+
+msgid "registro automático"
+msgstr ""
+
+msgid "Automático: cada venta registra visita. Manual: el equipo la registra."
+msgstr ""
+
+msgid "vigencia del cupón en días"
+msgstr ""
+
+msgid "plantilla de correo"
+msgstr ""
+
+msgid "programa de cupón por visitas"
+msgstr ""
+
+msgid "programas de cupones por visitas"
+msgstr ""
+
+msgid "programa"
+msgstr ""
+
+msgid "visitas acumuladas"
+msgstr ""
+
+msgid "último cupón emitido"
+msgstr ""
+
+msgid "progreso de cupón por visitas"
+msgstr ""
+
+msgid "progresos de cupones por visitas"
+msgstr ""
+
+msgid "plantilla"
+msgstr ""
+
+msgid "días de inactividad"
+msgstr ""
+
+msgid "Solo para campañas de tipo Te extrañamos."
+msgstr ""
+
+msgid "Solo para campañas de tipo Cupones por visitas."
+msgstr ""
+
+msgid "frecuencia máxima en días"
+msgstr ""
+
+msgid "Mínimo de días entre dos envíos de esta campaña al mismo cliente."
+msgstr ""
+
+msgid "límite de redenciones por cliente"
+msgstr ""
+
+msgid "Máximo de cupones de esta campaña que un cliente puede redimir. Vacío = sin límite."
+msgstr ""
+
+msgid "segmento"
+msgstr ""
+
+msgid "Si se define, solo aplica a clientes del segmento."
+msgstr ""
+
+msgid "regla de campaña"
+msgstr ""
+
+msgid "reglas de campaña"
+msgstr ""
+
+msgid "compras mínimas"
+msgstr ""
+
+#, fuzzy
+#| msgid "Bodega no encontrada para el prefijo indicado."
+msgid "Mínimo de compras en el periodo indicado."
+msgstr "Warehouse not found for the given prefix."
+
+msgid "días del periodo de compras"
+msgstr ""
+
+msgid "Ventana hacia atrás para contar compras mínimas."
+msgstr ""
+
+msgid "monto mínimo última compra"
+msgstr ""
+
+msgid "segmento de marketing"
+msgstr ""
+
+msgid "segmentos de marketing"
+msgstr ""
+
+msgid "consumida en cupón"
+msgstr ""
+
+msgid "visita de cliente"
+msgstr ""
+
+msgid "visitas de clientes"
+msgstr ""
+
+msgid "número de períodos por mes"
+msgstr ""
+
+msgid "1=mensual, 2=quincenal, 3=catorcenal, 4=semanal"
+msgstr ""
+
+msgid "tipo de nómina"
+msgstr ""
+
+msgid "tipos de nómina"
+msgstr ""
+
+msgid "Fijo"
+msgstr ""
+
+msgid "Indefinido"
+msgstr ""
+
+msgid "Obra o labor"
+msgstr ""
+
+msgid "Ocasional"
+msgstr ""
+
+msgid "Aprendizaje"
+msgstr ""
+
+msgid "Práctica / Pasantía"
+msgstr ""
+
+msgid "tipo de duración"
+msgstr ""
+
+#, fuzzy
+#| msgid "agente no encontrado"
+msgid "tipo de contrato"
+msgstr "Agent not found"
+
+msgid "tipos de contrato"
+msgstr ""
+
+msgid "tipo cotizante"
+msgstr ""
+
+msgid "tipos cotizante"
+msgstr ""
+
+msgid "subtipo cotizante"
+msgstr ""
+
+msgid "subtipos cotizante"
+msgstr ""
+
+msgid "es EPS"
+msgstr ""
+
+msgid "es AFP"
+msgstr ""
+
+msgid "es cesantías"
+msgstr ""
+
+msgid "es ARL"
+msgstr ""
+
+msgid "es CCF"
+msgstr ""
+
+msgid "código PILA"
+msgstr ""
+
+#, fuzzy
+#| msgid "Cantidad no válida."
+msgid "entidad nómina"
+msgstr "Invalid quantity."
+
+msgid "entidades nómina"
+msgstr ""
+
+msgid "riesgo ARL"
+msgstr ""
+
+msgid "riesgos ARL"
+msgstr ""
+
+#, fuzzy
+#| msgid "El motivo de retiro no está activo"
+msgid "motivo de retiro"
+msgstr "The termination reason is not active"
+
+#, fuzzy
+#| msgid "El motivo de retiro no está activo"
+msgid "motivos de retiro"
+msgstr "The termination reason is not active"
+
+msgid "cargos"
+msgstr ""
+
+msgid "tipo de novedad PILA"
+msgstr ""
+
+msgid "tipos de novedad PILA"
+msgstr ""
+
+msgid "Devengo"
+msgstr ""
+
+#, fuzzy
+#| msgid "Deducción por subsanar"
+msgid "Deducción"
+msgstr "Deduction to make up"
+
+msgid "Aporte"
+msgstr ""
+
+msgid "Provisión"
+msgstr ""
+
+#, fuzzy
+#| msgid "Completada"
+msgid "Empleado"
+msgstr "Completed"
+
+#, fuzzy
+#| msgid "Completada"
+msgid "Empleador"
+msgstr "Completed"
+
+msgid "Automático"
+msgstr ""
+
+msgid "Manual"
+msgstr ""
+
+msgid "Cantidad"
+msgstr ""
+
+msgid "clase"
+msgstr ""
+
+msgid "salarial"
+msgstr ""
+
+msgid "afecta IBC"
+msgstr ""
+
+msgid "afecta cesantías"
+msgstr ""
+
+msgid "afecta prima"
+msgstr ""
+
+msgid "afecta vacaciones"
+msgstr ""
+
+msgid "recargo %"
+msgstr ""
+
+#, fuzzy
+#| msgid "valor base"
+msgid "valor fijo"
+msgstr "base amount"
+
+#, fuzzy
+#| msgid "No puede eliminar un concepto de sistema"
+msgid "concepto de sistema"
+msgstr "You cannot delete a system concept"
+
+msgid "emite en D2"
+msgstr ""
+
+msgid "conceptos de nómina"
+msgstr ""
+
+msgid "exoneración art. 114-1"
+msgstr ""
+
+msgid "formato Bancolombia"
+msgstr ""
+
+msgid "cuenta pagadora"
+msgstr ""
+
+msgid "tipo de cuenta pagadora"
+msgstr ""
+
+#, fuzzy
+#| msgid "La quincena de intereses debe ser 1 o 2."
+msgid "quincena de intereses de cesantías"
+msgstr "The severance-interest period must be 1 or 2."
+
+msgid "plantilla del certificado laboral"
+msgstr ""
+
+#, fuzzy
+#| msgid "La ARL por defecto no existe"
+msgid "ARL por defecto"
+msgstr "The default ARL does not exist"
+
+msgid "configuración de nómina"
+msgstr ""
+
+msgid "Variable"
+msgstr ""
+
+msgid "Integral"
+msgstr ""
+
+msgid "Ahorros"
+msgstr ""
+
+#, fuzzy
+#| msgid "Correcto"
+msgid "Corriente"
+msgstr "OK"
+
+msgid "Retirado"
+msgstr ""
+
+msgid "Suspendido"
+msgstr ""
+
+#, fuzzy
+#| msgid "Número de factura vacío"
+msgid "número de contrato"
+msgstr "Invoice number is empty"
+
+#, fuzzy
+#| msgid "Completada"
+msgid "empleado"
+msgstr "Completed"
+
+msgid "fecha de ingreso"
+msgstr ""
+
+msgid "fecha de vencimiento"
+msgstr ""
+
+msgid "fecha de retiro"
+msgstr ""
+
+msgid "ciudad laboral"
+msgstr ""
+
+msgid "tipo de salario"
+msgstr ""
+
+msgid "salario básico"
+msgstr ""
+
+#, fuzzy
+#| msgid "No ha establecido el salario mínimo."
+msgid "posee salario mínimo"
+msgstr "The minimum wage has not been set."
+
+msgid "modalidad remoto"
+msgstr ""
+
+msgid "banco"
+msgstr ""
+
+#, fuzzy
+#| msgid "Contrato sin medio de pago DIAN"
+msgid "medio de pago DIAN"
+msgstr "Contract has no DIAN payment method"
+
+msgid "EPS"
+msgstr ""
+
+msgid "AFP"
+msgstr ""
+
+msgid "fondo de cesantías"
+msgstr ""
+
+msgid "caja de compensación"
+msgstr ""
+
+msgid "ARL"
+msgstr ""
+
+msgid "sábado hábil"
+msgstr ""
+
+#, fuzzy
+#| msgid "agente no encontrado"
+msgid "estado del contrato"
+msgstr "Agent not found"
+
+msgid "contrato PDF"
+msgstr ""
+
+#, fuzzy
+#| msgid "Contrato no encontrado"
+msgid "contrato de empleado"
+msgstr "Contract not found"
+
+#, fuzzy
+#| msgid "Contrato no encontrado"
+msgid "contratos de empleado"
+msgstr "Contract not found"
+
+msgid "No descontar"
+msgstr ""
+
+#, fuzzy
+#| msgid "Abono no encontrado"
+msgid "Abono en prima"
+msgstr "Payment not found"
+
+#, fuzzy
+#| msgid "Abono no encontrado"
+msgid "Abono en cesantías"
+msgstr "Payment not found"
+
+msgid "monto"
+msgstr ""
+
+msgid "cuota"
+msgstr ""
+
+msgid "fecha de inicio"
+msgstr ""
+
+msgid "préstamo"
+msgstr ""
+
+msgid "préstamos"
+msgstr ""
+
+msgid "excepción de préstamo"
+msgstr ""
+
+msgid "excepciones de préstamo"
+msgstr ""
+
+msgid "modo"
+msgstr ""
+
+msgid "prioridad"
+msgstr ""
+
+msgid "beneficiario"
+msgstr ""
+
+#, fuzzy
+#| msgid "CxC pendiente"
+msgid "saldo pendiente"
+msgstr "A/R pending"
+
+msgid "embargo"
+msgstr ""
+
+msgid "embargos"
+msgstr ""
+
+#, fuzzy
+#| msgid "Valor facturado"
+msgid "valor descontado"
+msgstr "Billed amount"
+
+msgid "saldo antes"
+msgstr ""
+
+msgid "saldo después"
+msgstr ""
+
+#, fuzzy
+#| msgid "Deducción por subsanar"
+msgid "deducción aplicada"
+msgstr "Deduction to make up"
+
+msgid "deducciones aplicadas"
+msgstr ""
+
+msgid "entrega de dotación"
+msgstr ""
+
+msgid "entregas de dotación"
+msgstr ""
+
+msgid "Masculino"
+msgstr ""
+
+msgid "Femenino"
+msgstr ""
+
+msgid "Prefiere no decir"
+msgstr ""
+
+msgid "No binario"
+msgstr ""
+
+msgid "Transgénero"
+msgstr ""
+
+msgid "Soltero(a)"
+msgstr ""
+
+msgid "Casado(a)"
+msgstr ""
+
+msgid "Unión libre"
+msgstr ""
+
+msgid "Divorciado/Separado(a)"
+msgstr ""
+
+msgid "Viudo(a)"
+msgstr ""
+
+msgid "Anual"
+msgstr ""
+
+msgid "Semestral"
+msgstr ""
+
+msgid "No aplica"
+msgstr ""
+
+msgid "ciudad de residencia"
+msgstr ""
+
+msgid "ciudad de nacimiento"
+msgstr ""
+
+msgid "ciudad de expedición del documento"
+msgstr ""
+
+msgid "fecha de expedición del documento"
+msgstr ""
+
+msgid "sexo"
+msgstr ""
+
+msgid "grupo sanguíneo"
+msgstr ""
+
+msgid "RH"
+msgstr ""
+
+msgid "estado civil"
+msgstr ""
+
+msgid "tipo de revisión salarial"
+msgstr ""
+
+msgid "fecha de revisión de cesantías"
+msgstr ""
+
+#, fuzzy
+#| msgid "Completada"
+msgid "empleados"
+msgstr "Completed"
+
+msgid "día festivo"
+msgstr ""
+
+msgid "días festivos"
+msgstr ""
+
+msgid "Liquidada parcial"
+msgstr ""
+
+msgid "Liquidada"
+msgstr ""
+
+msgid "Enviada DIAN"
+msgstr ""
+
+msgid "fecha de pago"
+msgstr ""
+
+msgid "fecha inicio"
+msgstr ""
+
+msgid "fecha fin"
+msgstr ""
+
+msgid "liquidado por"
+msgstr ""
+
+msgid "liquidado en"
+msgstr ""
+
+msgid "versión motor"
+msgstr ""
+
+msgid "comprobante nómina"
+msgstr ""
+
+msgid "comprobante provisiones"
+msgstr ""
+
+msgid "comprobante parafiscales"
+msgstr ""
+
+msgid "nómina encabezado"
+msgstr ""
+
+msgid "nóminas encabezado"
+msgstr ""
+
+msgid "encabezado"
+msgstr ""
+
+msgid "error liquidación"
+msgstr ""
+
+msgid "días netos"
+msgstr ""
+
+msgid "salario base período"
+msgstr ""
+
+msgid "devengado salarial"
+msgstr ""
+
+#, fuzzy
+#| msgid "Completada"
+msgid "IBC empleado"
+msgstr "Completed"
+
+#, fuzzy
+#| msgid "Completada"
+msgid "IBC empleador"
+msgstr "Completed"
+
+msgid "neto"
+msgstr ""
+
+msgid "desprendible enviado en"
+msgstr ""
+
+msgid "bases liquidación"
+msgstr ""
+
+msgid "centro de costo al liquidar"
+msgstr ""
+
+msgid "nómina detalle"
+msgstr ""
+
+msgid "nóminas detalle"
+msgstr ""
+
+msgid "originada en novedad"
+msgstr ""
+
+msgid "novedad"
+msgstr ""
+
+msgid "excluir plano banco"
+msgstr ""
+
+msgid "concepto calculado"
+msgstr ""
+
+msgid "conceptos calculados"
+msgstr ""
+
+#, fuzzy
+#| msgid "CxC pendiente"
+msgid "neto pendiente"
+msgstr "A/R pending"
+
+msgid "provisión pagada"
+msgstr ""
+
+msgid "liquidar indemnización"
+msgstr ""
+
+msgid "detalles generados"
+msgstr ""
+
+msgid "detalles reliquidados"
+msgstr ""
+
+msgid "valor indemnización"
+msgstr ""
+
+#, fuzzy
+#| msgid "Liquidación no encontrada"
+msgid "liquidación de contrato"
+msgstr "Settlement not found."
+
+#, fuzzy
+#| msgid "Liquidación de contrato no encontrada"
+msgid "liquidaciones de contrato"
+msgstr "Contract settlement not found"
+
+msgid "Sin enviar"
+msgstr ""
+
+msgid "Enviado OK"
+msgstr ""
+
+#, fuzzy
+#| msgid "Pendiente DIAN"
+msgid "Pendiente autorización DIAN"
+msgstr "DIAN pending"
+
+msgid "Enviado error"
+msgstr ""
+
+#, fuzzy
+#| msgid "Documentos"
+msgid "Documento soporte"
+msgstr "Documents"
+
+msgid "Nota de ajuste reemplazo"
+msgstr ""
+
+msgid "Nota de eliminación"
+msgstr ""
+
+msgid "detalle de nómina"
+msgstr ""
+
+#, fuzzy
+#| msgid "Nota sin documento referenciado"
+msgid "documento referenciado"
+msgstr "Note without referenced document"
+
+#, fuzzy
+#| msgid "En proceso"
+msgid "proceso UUID"
+msgstr "In progress"
+
+#, fuzzy
+#| msgid "documento"
+msgid "tipo documento"
+msgstr "document"
+
+msgid "número"
+msgstr ""
+
+msgid "CUNE"
+msgstr ""
+
+msgid "track ID"
+msgstr ""
+
+msgid "petición Faclatam"
+msgstr ""
+
+msgid "folio DIAN"
+msgstr ""
+
+msgid "nómina electrónica"
+msgstr ""
+
+msgid "nóminas electrónicas"
+msgstr ""
+
+#, fuzzy
+#| msgid "Documento de nómina electrónica no encontrado"
+msgid "log nómina electrónica"
+msgstr "Electronic payroll document not found"
+
+#, fuzzy
+#| msgid "Documento de nómina electrónica no encontrado"
+msgid "logs nómina electrónica"
+msgstr "Electronic payroll document not found"
+
+msgid "generada por el detalle"
+msgstr ""
+
+msgid "novedad de origen"
+msgstr ""
+
+msgid "nómina novedad"
+msgstr ""
+
+msgid "nómina novedades"
+msgstr ""
+
+msgid "Obsoleta"
+msgstr ""
+
+msgid "operador"
+msgstr ""
+
+msgid "tipo de planilla"
+msgstr ""
+
+msgid "advertencia"
+msgstr ""
+
+msgid "nóminas incluidas"
+msgstr ""
+
+msgid "planilla PILA"
+msgstr ""
+
+msgid "planillas PILA"
+msgstr ""
+
+msgid "planilla"
+msgstr ""
+
+#, fuzzy
+#| msgid "Incidencias"
+msgid "secuencia"
+msgstr "Issues"
+
+msgid "línea base"
+msgstr ""
+
+msgid "IBC calculado"
+msgstr ""
+
+msgid "días pensión"
+msgstr ""
+
+msgid "días salud"
+msgstr ""
+
+msgid "días riesgos"
+msgstr ""
+
+msgid "días CCF"
+msgstr ""
+
+msgid "fondo de solidaridad"
+msgstr ""
+
+msgid "ingreso"
+msgstr ""
+
+msgid "retiro"
+msgstr ""
+
+msgid "incapacidad"
+msgstr ""
+
+msgid "incapacidad laboral"
+msgstr ""
+
+msgid "SLN"
+msgstr ""
+
+msgid "variación de salario"
+msgstr ""
+
+msgid "vacaciones"
+msgstr ""
+
+msgid "licencia de maternidad"
+msgstr ""
+
+msgid "marca VAC/LR"
+msgstr ""
+
+#, fuzzy
+#| msgid "Detalle"
+msgid "detalle PILA"
+msgstr "Detail"
+
+#, fuzzy
+#| msgid "Detalle"
+msgid "detalles PILA"
+msgstr "Detail"
+
+msgid "prórroga de"
+msgstr ""
+
+msgid "novedad PILA"
+msgstr ""
+
+msgid "novedades PILA"
+msgstr ""
+
+msgid "Causación"
+msgstr ""
+
+msgid "Pago"
+msgstr ""
+
+msgid "movimiento de provisión"
+msgstr ""
+
+msgid "movimientos de provisión"
+msgstr ""
+
+msgid "básico"
+msgstr ""
+
+msgid "sueldo de empleado"
+msgstr ""
+
+msgid "sueldos de empleado"
+msgstr ""
+
+msgid "Fondo de solidaridad pensional"
+msgstr ""
+
+msgid "Retención en la fuente art. 383"
+msgstr ""
+
+msgid "Salud del cotizante pensionado"
+msgstr ""
+
+msgid "fecha de vigencia"
+msgstr ""
+
+msgid "desde (SMMLV)"
+msgstr ""
+
+msgid "rango de ley"
+msgstr ""
+
+msgid "rangos de ley"
+msgstr ""
+
+msgid "Disfrute"
+msgstr ""
+
+msgid "Dinero"
+msgstr ""
+
+msgid "Cierre"
+msgstr ""
+
+msgid "días hábiles"
+msgstr ""
+
+msgid "días calendario"
+msgstr ""
+
+#, fuzzy
+#| msgid "El movimiento de vacaciones no existe."
+msgid "movimiento de vacaciones"
+msgstr "The vacation movement does not exist."
+
+#, fuzzy
+#| msgid "El movimiento de vacaciones no existe."
+msgid "movimientos de vacaciones"
+msgstr "The vacation movement does not exist."
+
+msgid "Salario mínimo legal vigente"
+msgstr ""
+
+msgid "% Salud empleado"
+msgstr ""
+
+msgid "% Salud empleador"
+msgstr ""
+
+msgid "% Pensión empleado"
+msgstr ""
+
+msgid "% Pensión empleador"
+msgstr ""
+
+msgid "Auxilio de transporte"
+msgstr ""
+
+msgid "Recargo HE diurna"
+msgstr ""
+
+msgid "Recargo HE nocturna"
+msgstr ""
+
+msgid "Recargo dominical / festivo"
+msgstr ""
+
+msgid "Tope IBC mínimo (SMMLV)"
+msgstr ""
+
+msgid "Tope IBC máximo (SMMLV)"
+msgstr ""
+
+msgid "Tope auxilio transporte (SMMLV)"
+msgstr ""
+
+msgid "% IBC salario integral"
+msgstr ""
+
+msgid "Jornada semanal (horas)"
+msgstr ""
+
+msgid "% SENA"
+msgstr ""
+
+msgid "% ICBF"
+msgstr ""
+
+msgid "% Caja de compensación"
+msgstr ""
+
+msgid "Tope embargo (fracción)"
+msgstr ""
+
+msgid "% Cesantías"
+msgstr ""
+
+msgid "% Intereses de cesantías"
+msgstr ""
+
+msgid "% Prima"
+msgstr ""
+
+msgid "% Vacaciones"
+msgstr ""
+
+msgid "% Apoyo de sostenimiento lectiva"
+msgstr ""
+
+#, fuzzy
+#| msgid "valor base"
+msgid "valor de ley"
+msgstr "base amount"
+
+msgid "valores de ley"
+msgstr ""
+
+#, fuzzy
+#| msgid "No se pudo registrar la ejecución en la base de datos de la empresa."
+msgid "No se pudo registrar la resolución de nómina en FacLatam"
+msgstr "Could not register the run in the company database."
+
+msgid "Verifique token, software y cola FacLatam; reintente el envío"
+msgstr ""
+
+#, python-format
+msgid "Listado limitado: se muestran %(mostradas)s de %(total)s filas. Acorte fechas o filtre por tipo de documento para ver el detalle completo."
+msgstr ""
+
+#, fuzzy
+#| msgid "Acción no válida"
+msgid "sección bodega"
+msgstr "Invalid action"
+
+msgid "ID impresora PrintNode (monedero)"
+msgstr ""
+
+msgid "nombre impresora PrintNode"
+msgstr ""
+
+msgid "pin cajón monedero"
+msgstr ""
+
+msgid "0 = conector pin 2, 1 = conector pin 5 (comando ESC p)."
+msgstr ""
+
+msgid "bodega configuración POS"
+msgstr ""
+
+msgid "bodegas configuración POS"
+msgstr ""
+
+#, fuzzy
+#| msgid "Identificación"
+msgid "ubicación"
+msgstr "Tax ID"
+
+msgid "capacidad mesas"
+msgstr ""
+
+msgid "sección bodega POS"
+msgstr ""
+
+msgid "secciones bodega POS"
+msgstr ""
+
+msgid "capacidad"
+msgstr ""
+
+msgid "sección mesa POS"
+msgstr ""
+
+msgid "secciones mesa POS"
+msgstr ""
+
+msgid "cantidades último lote impreso"
+msgstr ""
+
+msgid "Mapa item_id → cantidad incluida en la última impresión de comanda."
+msgstr ""
+
+msgid "cantidades acumuladas impresas"
+msgstr ""
+
+msgid "Mapa item_id → cantidad total ya enviada a cocina por impresión."
+msgstr ""
+
+msgid "estado impresión comanda"
+msgstr ""
+
+msgid "estados impresión comanda"
+msgstr ""
+
+msgid "está aperturado"
+msgstr ""
+
+msgid "fecha y hora aperturado"
+msgstr ""
+
+msgid "fecha y hora cerrado"
+msgstr ""
+
+msgid "usuario aperturó"
+msgstr ""
+
+msgid "usuario cerró"
+msgstr ""
+
+msgid "base inicial"
+msgstr ""
+
+msgid "efectivo contado al cierre"
+msgstr ""
+
+msgid "conteo por denominación al cierre"
+msgstr ""
+
+msgid "control diario POS"
+msgstr ""
+
+msgid "controles diarios POS"
+msgstr ""
+
+msgid "Puede aperturar día operativo POS"
+msgstr ""
+
+msgid "Puede cerrar día operativo POS"
+msgstr ""
+
+msgid "Puede reaperturar día operativo POS"
+msgstr ""
+
+msgid "Puede consultar cuadre de caja POS"
+msgstr ""
+
+msgid "Preparado/Listo"
+msgstr ""
+
+msgid "id impresora"
+msgstr ""
+
+msgid "nombre impresora"
+msgstr ""
+
+msgid "sección KDS"
+msgstr ""
+
+msgid "secciones KDS"
+msgstr ""
+
+msgid "grupo sección KDS"
+msgstr ""
+
+msgid "grupos sección KDS"
+msgstr ""
+
+#, fuzzy
+#| msgid "documento"
+msgid "documento item"
+msgstr "document"
+
+msgid "fin preparación"
+msgstr ""
+
+msgid "hora lista"
+msgstr ""
+
+msgid "información item KDS"
+msgstr ""
+
+msgid "información items KDS"
+msgstr ""
+
+msgid "grupo producto (snapshot)"
+msgstr ""
+
+msgid "ID del grupo del producto al eliminar; filtra qué sección KDS ve el aviso."
+msgstr ""
+
+#, fuzzy
+#| msgid "Código de producto obligatorio."
+msgid "código producto"
+msgstr "Product code is required."
+
+msgid "descripción producto"
+msgstr ""
+
+msgid "ítem KDS eliminado"
+msgstr ""
+
+msgid "ítems KDS eliminados"
+msgstr ""
+
+msgid "Apertura de día"
+msgstr ""
+
+msgid "Pago POS"
+msgstr ""
+
+#, fuzzy
+#| msgid "Configuración inactiva o ausente."
+msgid "Configuración impresoras"
+msgstr "Configuration inactive or missing."
+
+msgid "Pulso cajón"
+msgstr ""
+
+msgid "Ticket de prueba"
+msgstr ""
+
+msgid "control diario"
+msgstr ""
+
+#, fuzzy
+#| msgid "modo no es válido."
+msgid "modo de envío"
+msgstr "The mode is not valid."
+
+msgid "enviado a impresora"
+msgstr ""
+
+msgid "motivo / resultado"
+msgstr ""
+
+msgid "ID impresora PrintNode"
+msgstr ""
+
+msgid "pin monedero"
+msgstr ""
+
+msgid "ID trabajo PrintNode"
+msgstr ""
+
+msgid "apertura monedero POS"
+msgstr ""
+
+msgid "aperturas monedero POS"
+msgstr ""
+
+msgid "código enroll"
+msgstr ""
+
+msgid "expira"
+msgstr ""
+
+msgid "usado"
+msgstr ""
+
+msgid "índice código enroll PrintBridge"
+msgstr ""
+
+msgid "índices código enroll PrintBridge"
+msgstr ""
+
+msgid "tenant key"
+msgstr ""
+
+msgid "índice tenant key PrintBridge"
+msgstr ""
+
+msgid "índices tenant key PrintBridge"
+msgstr ""
+
+msgid "consecutivo recibo ingreso POS"
+msgstr ""
+
+msgid "consecutivos recibo ingreso POS"
+msgstr ""
+
+msgid "consecutivo recibo egreso POS"
+msgstr ""
+
+msgid "consecutivos recibo egreso POS"
+msgstr ""
+
+msgid "recibo ingreso POS"
+msgstr ""
+
+msgid "recibos ingreso POS"
+msgstr ""
+
+msgid "recibo egreso POS"
+msgstr ""
+
+msgid "recibos egreso POS"
+msgstr ""
+
+msgid "Consecutivos faltantes"
+msgstr ""
+
+msgid "Sandbox (pruebas)"
+msgstr ""
+
+msgid "Producción"
+msgstr ""
+
+msgid "ambiente"
+msgstr ""
+
+msgid "llave pública"
+msgstr ""
+
+msgid "pub_test_… / pub_prod_… (visible)."
+msgstr ""
+
+msgid "llave privada cifrada"
+msgstr ""
+
+msgid "prv_… cifrada con Fernet. No exponer en API."
+msgstr ""
+
+msgid "llave de eventos cifrada"
+msgstr ""
+
+msgid "Secret de eventos/webhook cifrado. No exponer en API."
+msgstr ""
+
+msgid "integrity secret cifrado"
+msgstr ""
+
+msgid "Secret de integridad Widget (opcional) cifrado."
+msgstr ""
+
+msgid "Identificador único en la URL pública del webhook."
+msgstr ""
+
+msgid "validado en"
+msgstr ""
+
+msgid "Última validación exitosa contra Wompi."
+msgstr ""
+
+msgid "nombre comercio Wompi"
+msgstr ""
+
+msgid "email comercio Wompi"
+msgstr ""
+
+msgid "configuración pasarela Wompi"
+msgstr ""
+
+msgid "configuraciones pasarela Wompi"
+msgstr ""
+
+msgid "índice webhook Wompi"
+msgstr ""
+
+msgid "índices webhook Wompi"
+msgstr ""
+
+msgid "Aprobado"
+msgstr ""
+
+msgid "Rechazado"
+msgstr ""
+
+msgid "referencia Wompi"
+msgstr ""
+
+msgid "mesa id"
+msgstr ""
+
+msgid "token QR de mesa"
+msgstr ""
+
+msgid "Token público usado al iniciar el checkout (liga mesa/sesión)."
+msgstr ""
+
+#, fuzzy
+#| msgid "Contrato no encontrado"
+msgid "monto en centavos"
+msgstr "Contract not found"
+
+msgid "propina (COP)"
+msgstr ""
+
+msgid "moneda"
+msgstr ""
+
+msgid "id transacción Wompi"
+msgstr ""
+
+msgid "mensaje de estado"
+msgstr ""
+
+msgid "último evento / consulta"
+msgstr ""
+
+msgid "aprobado en"
+msgstr ""
+
+msgid "pago QR Wompi"
+msgstr ""
+
+msgid "pagos QR Wompi"
+msgstr ""
+
+msgid "mesa"
+msgstr ""
+
+msgid "tokens QR de mesa"
+msgstr ""
+
+msgid "id mesa en BD tenant"
+msgstr ""
+
+msgid "índice token QR"
+msgstr ""
+
+msgid "índices token QR"
+msgstr ""
+
+msgid "Contacte a soporte comercial."
+msgstr ""
+
+msgid "Si persiste, contacte a soporte."
+msgstr ""
+
+msgid "Account Inactive"
+msgstr ""
+
+msgid "This account is inactive."
+msgstr ""
+
+msgid "Account"
+msgstr ""
+
+msgid "E-mail Addresses"
+msgstr ""
+
+msgid "The following e-mail addresses are associated with your account:"
+msgstr ""
+
+msgid "Verified"
+msgstr ""
+
+msgid "Unverified"
+msgstr ""
+
+msgid "Primary"
+msgstr ""
+
+msgid "Make Primary"
+msgstr ""
+
+msgid "Re-send Verification"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Warning:"
+msgstr ""
+
+msgid "Add E-mail Address"
+msgstr ""
+
+msgid "Add E-mail"
+msgstr ""
+
+msgid "Do you really want to remove the selected e-mail address?"
+msgstr ""
+
+msgid "Confirm E-mail Address"
+msgstr ""
+
+#, python-format
+msgid "Please confirm that <a href=\"mailto:%(email)s\">%(email)s</a> is an e-mail address for user %(user_display)s."
+msgstr ""
+
+msgid "Confirm"
+msgstr ""
+
+#, python-format
+msgid "This e-mail confirmation link expired or is invalid. Please <a href=\"%(email_url)s\">issue a new e-mail confirmation request</a>."
+msgstr ""
+
+msgid "Sign In"
+msgstr ""
+
+#, python-format
+msgid ""
+"Please sign in with one\n"
+"of your existing third party accounts. Or, <a href=\"%(signup_url)s\">sign up</a>\n"
+"for a %(site_name)s account and sign in below:"
+msgstr ""
+
+msgid "or"
+msgstr ""
+
+#, python-format
+msgid ""
+"If you have not created an account yet, then please\n"
+"<a href=\"%(signup_url)s\">sign up</a> first."
+msgstr ""
+
+msgid "Forgot Password?"
+msgstr ""
+
+msgid "Sign Out"
+msgstr ""
+
+msgid "Are you sure you want to sign out?"
+msgstr ""
+
+msgid "Change Password"
+msgstr ""
+
+msgid "Password Reset"
+msgstr ""
+
+msgid "Forgotten your password? Enter your e-mail address below, and we'll send you an e-mail allowing you to reset it."
+msgstr ""
+
+msgid "Reset My Password"
+msgstr ""
+
+msgid "Please contact us if you have any trouble resetting your password."
+msgstr ""
+
+msgid "We have sent you an e-mail. Please contact us if you do not receive it within a few minutes."
+msgstr ""
+
+msgid "Bad Token"
+msgstr ""
+
+#, python-format
+msgid "The password reset link was invalid, possibly because it has already been used.  Please request a <a href=\"%(passwd_reset_url)s\">new password reset</a>."
+msgstr ""
+
+msgid "change password"
+msgstr ""
+
+msgid "Your password is now changed."
+msgstr ""
+
+msgid "Set Password"
+msgstr ""
+
+msgid "Signup"
+msgstr ""
+
+msgid "Sign Up"
+msgstr ""
+
+#, python-format
+msgid "Already have an account? Then please <a href=\"%(login_url)s\">sign in</a>."
+msgstr ""
+
+msgid "Sign Up Closed"
+msgstr ""
+
+msgid "We are sorry, but the sign up is currently closed."
+msgstr ""
+
+msgid "Verify Your E-mail Address"
+msgstr ""
+
+msgid "We have sent an e-mail to you for verification. Follow the link provided to finalize the signup process. Please contact us if you do not receive it within a few minutes."
+msgstr ""
+
+msgid ""
+"This part of the site requires us to verify that\n"
+"you are who you claim to be. For this purpose, we require that you\n"
+"verify ownership of your e-mail address. "
+msgstr ""
+
+msgid ""
+"We have sent an e-mail to you for\n"
+"verification. Please click on the link inside this e-mail. Please\n"
+"contact us if you do not receive it within a few minutes."
+msgstr ""
+
+#, python-format
+msgid "<strong>Note:</strong> you can still <a href=\"%(email_url)s\">change your e-mail address</a>."
+msgstr ""
+
+msgid "Home"
+msgstr ""
+
+msgid "My Profile"
+msgstr ""
+
+msgid "Personal info"
+msgstr ""
+
+#, fuzzy
+#| msgid "Permiso restringido"
+msgid "Permissions"
+msgstr "Restricted permission"
+
+msgid "Important dates"
+msgstr ""
+
+msgid "Empresa"
+msgstr ""
+
+#, fuzzy
+#| msgid "Identificación"
+msgid "Configuración"
+msgstr "Tax ID"
+
+msgid "Users"
+msgstr ""
+
+msgid "Este nombre de usuario ya se encuentra en uso."
+msgstr ""
+
+msgid "Name of User"
+msgstr ""
+
+#, fuzzy
+#| msgid "Seleccione un vendedor"
+msgid "es vendedor"
+msgstr "Select a seller"
+
+#, fuzzy
+#| msgid "Seleccione un vendedor"
+msgid "código vendedor"
+msgstr "Select a seller"
+
+msgid "mostrar lista de descuentos"
+msgstr ""
+
+msgid "solo tipos factura venta y compra"
+msgstr ""
+
+msgid "limitar borrar productos en facturas"
+msgstr ""
+
+#, fuzzy
+#| msgid "No tienes permiso para aplicar descuentos en este movimiento."
+msgid "prohibir descuentos en movimientos"
+msgstr "You do not have permission to apply discounts on this movement."
+
+msgid "email address"
+msgstr ""
+
+msgid "logo"
+msgstr ""
+
+msgid "eliminado (soft delete)"
+msgstr ""
+
+msgid "acceso a todas las empresas"
+msgstr ""
+
+msgid "usuario favorito"
+msgstr ""
+
+msgid "usuarios favoritos"
+msgstr ""
+
+msgid "Onboarding"
+msgstr ""
+
+#, fuzzy
+#| msgid "Factura de Venta"
+msgid "Factura de venta"
+msgstr "Sales invoice"
+
+msgid "Informes"
+msgstr ""
+
+msgid "Constante"
+msgstr ""
+
+msgid "3 meses con Oceanic"
+msgstr ""
+
+msgid "6 meses con Oceanic"
+msgstr ""
+
+msgid "Primer año con Oceanic"
+msgstr ""
+
+msgid "Veterano Oceanic"
+msgstr ""
+
+msgid "racha de ventas Oceanic"
+msgstr ""
+
+msgid "rachas de ventas Oceanic"
+msgstr ""
+
+msgid "logro Oceanic"
+msgstr ""
+
+msgid "logros Oceanic"
+msgstr ""
+
+msgid "Tip semanal"
+msgstr ""
+
+msgid "Pregunta reflexiva"
+msgstr ""
+
+msgid "entrega proposito semanal"
+msgstr ""
+
+msgid "entregas proposito semanal"
+msgstr ""
+
+msgid "proposito visto"
+msgstr ""
+
+msgid "propositos vistos"
+msgstr ""
+
+msgid "respuesta reflexiva privada"
+msgstr ""
+
+msgid "respuestas reflexivas privadas"
+msgstr ""
+
+msgid "Oceanic Wrapped mensual"
+msgstr ""
+
+msgid "Oceanic Wrapped mensuales"
+msgstr ""
+
+msgid "Oceanic Wrapped visto"
+msgstr ""
+
+msgid "Oceanic Wrapped vistos"
+msgstr ""
+
+msgid "Diploma entregado"
+msgstr ""
+
+msgid "Reactivación sin diploma"
+msgstr ""
+
+msgid "diploma primer mes Oceanic"
+msgstr ""
+
+msgid "diplomas primer mes Oceanic"
+msgstr ""
+
+#, fuzzy
+#| msgid "Identificación obligatoria."
+msgid "notificación diploma vista"
+msgstr "Identification is required."
+
+msgid "notificaciones diploma vistas"
+msgstr ""
+
+msgid "progreso tutorial usuario"
+msgstr ""
+
+msgid "progresos tutorial usuarios"
+msgstr ""
+
+msgid "log estadistica funcionalidad"
+msgstr ""
+
+msgid "logs estadistica funcionalidad"
+msgstr ""
+
+msgid "Nombre en Español"
+msgstr ""
+
+#, fuzzy
+#| msgid "Fecha ejecución"
+msgid "Fecha de Traducción"
+msgstr "Run date"
+
+msgid "Traducción de Permiso"
+msgstr ""
+
+msgid "Traducciones de Permisos"
+msgstr ""
+
+msgid "App Label"
+msgstr ""
+
+msgid "Traducción de App Label"
+msgstr ""
+
+msgid "Traducciones de App Labels"
+msgstr ""
+
+msgid "Modelo"
+msgstr ""
+
+msgid "Traducción de Modelo"
+msgstr ""
+
+msgid "Traducciones de Modelos"
+msgstr ""
+
+#, fuzzy
+#| msgid "Usuario sin empresa asociada"
+msgid "usuario imprimir marcado"
+msgstr "User has no associated company"
+
+#, fuzzy
+#| msgid "Usuario sin empresa asociada"
+msgid "usuarios imprimir marcado"
+msgstr "User has no associated company"
+
+#, fuzzy
+#| msgid "Verificar datos del usuario"
+msgid "preferencia UI de usuario"
+msgstr "Check the user details"
+
+#, fuzzy
+#| msgid "Verificar datos del usuario"
+msgid "preferencias UI de usuario"
+msgstr "Check the user details"
+
+msgid "Infos successfully updated"
+msgstr ""
+
+msgid "WooCommerce"
+msgstr ""
+
+msgid "Shopify"
+msgstr ""
+
+msgid "Pausado"
+msgstr ""
+
+msgid "Exitoso"
+msgstr ""
+
+msgid "plataforma"
+msgstr ""
+
+msgid "URL de la tienda"
+msgstr ""
+
+#, fuzzy
+#| msgid "No hay credenciales configuradas."
+msgid "credenciales cifradas"
+msgstr "No credentials are configured."
+
+msgid "secreto webhook cifrado"
+msgstr ""
+
+msgid "sincronizar productos"
+msgstr ""
+
+msgid "sincronizar terceros"
+msgstr ""
+
+msgid "sincronizar transacciones"
+msgstr ""
+
+msgid "job programado habilitado"
+msgstr ""
+
+msgid "hora del job diario"
+msgstr ""
+
+msgid "tamaño de lote"
+msgstr ""
+
+msgid "número de precio ERP"
+msgstr ""
+
+msgid "grupos como categorías Woo"
+msgstr ""
+
+msgid "IDs bodegas para stock (coma)"
+msgstr ""
+
+#, fuzzy
+#| msgid "El tipo de documento no está activo."
+msgid "ID tipo de documento para pedidos Woo"
+msgstr "The document type is not active."
+
+msgid "ID bodega para pedidos Woo"
+msgstr ""
+
+msgid "última sincronización"
+msgstr ""
+
+msgid "estado última sync"
+msgstr ""
+
+msgid "resumen última sync"
+msgstr ""
+
+msgid "última prueba de conexión"
+msgstr ""
+
+msgid "última prueba exitosa"
+msgstr ""
+
+msgid "conectado el"
+msgstr ""
+
+msgid "pausado el"
+msgstr ""
+
+msgid "desconectado el"
+msgstr ""
+
+msgid "conexión e-commerce"
+msgstr ""
+
+msgid "conexiones e-commerce"
+msgstr ""
+
+msgid "Webhooks"
+msgstr ""
+
+msgid "Imágenes"
+msgstr ""
+
+msgid "Pedido (webhook entrante)"
+msgstr ""
+
+msgid "operación"
+msgstr ""
+
+msgid "parámetros"
+msgstr ""
+
+msgid "respuesta"
+msgstr ""
+
+msgid "duración (ms)"
+msgstr ""
+
+msgid "log sincronización WooCommerce"
+msgstr ""
+
+msgid "logs sincronización WooCommerce"
+msgstr ""
+
+#, python-format
+msgid "Please confirm that &lt;a href=\"mailto:%(email)s\">%(email)s&lt;/a> is an e-mail address for user %(user_display)s."
+msgstr ""
+
+#, python-format
+msgid "This e-mail confirmation link expired or is invalid. Please &lt;a href=\"%(email_url)s\">issue a new e-mail confirmation request&lt;/a>."
+msgstr ""
+
+#, python-format
+msgid ""
+"Please sign in with one</span>&nbsp;</span><span class=\"r\"></span></p>\n"
+"    <p class=\"mis show_mis\"><span class=\"n\"><a id=\"t17\" href=\"#t17\">17</a></span><span class=\"t\"><span class=\"txt\">of your existing third party accounts. Or, &lt;a href=\"%(signup_url)s\">sign up&lt;/a></span>&nbsp;</span><span class=\"r\"></span></p>\n"
+"    <p class=\"mis show_mis\"><span class=\"n\"><a id=\"t18\" href=\"#t18\">18</a></span><span class=\"t\"><span class=\"txt\">for a %(site_name)s account and sign in below:"
+msgstr ""
+
+#, python-format
+msgid ""
+"If you have not created an account yet, then please</span>&nbsp;</span><span class=\"r\"></span></p>\n"
+"    <p class=\"mis show_mis\"><span class=\"n\"><a id=\"t34\" href=\"#t34\">34</a></span><span class=\"t\"><span class=\"txt\">&lt;a href=\"%(signup_url)s\">sign up&lt;/a> first."
+msgstr ""
+
+#, python-format
+msgid "The password reset link was invalid, possibly because it has already been used.  Please request a &lt;a href=\"%(passwd_reset_url)s\">new password reset&lt;/a>."
+msgstr ""
+
+#, python-format
+msgid "Already have an account? Then please &lt;a href=\"%(login_url)s\">sign in&lt;/a>."
+msgstr ""
+
+msgid ""
+"This part of the site requires us to verify that</span>&nbsp;</span><span class=\"r\"></span></p>\n"
+"    <p class=\"mis show_mis\"><span class=\"n\"><a id=\"t13\" href=\"#t13\">13</a></span><span class=\"t\"><span class=\"txt\">you are who you claim to be. For this purpose, we require that you</span>&nbsp;</span><span class=\"r\"></span></p>\n"
+"    <p class=\"mis show_mis\"><span class=\"n\"><a id=\"t14\" href=\"#t14\">14</a></span><span class=\"t\"><span class=\"txt\">verify ownership of your e-mail address. "
+msgstr ""
+
+msgid ""
+"We have sent an e-mail to you for</span>&nbsp;</span><span class=\"r\"></span></p>\n"
+"    <p class=\"mis show_mis\"><span class=\"n\"><a id=\"t17\" href=\"#t17\">17</a></span><span class=\"t\"><span class=\"txt\">verification. Please click on the link inside this e-mail. Please</span>&nbsp;</span><span class=\"r\"></span></p>\n"
+"    <p class=\"mis show_mis\"><span class=\"n\"><a id=\"t18\" href=\"#t18\">18</a></span><span class=\"t\"><span class=\"txt\">contact us if you do not receive it within a few minutes."
+msgstr ""
+
+#, python-format
+msgid "&lt;strong>Note:&lt;/strong> you can still &lt;a href=\"%(email_url)s\">change your e-mail address&lt;/a>."
+msgstr ""
+
+#, python-brace-format
+msgid "{editor}: Editing failed"
+msgstr ""
+
+#, python-brace-format
+msgid "{editor}: Editing failed: {e}"
+msgstr ""
+
+#, python-brace-format
+msgid "{text} {deprecated_message}"
+msgstr ""
+
+msgid "Options"
+msgstr ""
+
+#, python-brace-format
+msgid "Got unexpected extra argument ({args})"
+msgid_plural "Got unexpected extra arguments ({args})"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "DeprecationWarning: The command {name!r} is deprecated.{extra_message}"
+msgstr ""
+
+msgid "Aborted!"
+msgstr ""
+
+msgid "Commands"
+msgstr ""
+
+msgid "Missing command."
+msgstr ""
+
+msgid "No such command {name!r}."
+msgstr ""
+
+msgid "Value must be an iterable."
+msgstr ""
+
+#, python-brace-format
+msgid "Takes {nargs} values but 1 was given."
+msgid_plural "Takes {nargs} values but {len} were given."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "DeprecationWarning: The {param_type} {name!r} is deprecated.{extra_message}"
+msgstr ""
+
+#, python-brace-format
+msgid "env var: {var}"
+msgstr ""
+
+#, python-brace-format
+msgid "default: {default}"
+msgstr ""
+
+msgid "(dynamic)"
+msgstr ""
+
+#, python-format
+msgid "%(prog)s, version %(version)s"
+msgstr ""
+
+msgid "Show the version and exit."
+msgstr ""
+
+msgid "Show this message and exit."
+msgstr ""
+
+#, fuzzy, python-brace-format
+#| msgid "Error en agenda"
+msgid "Error: {message}"
+msgstr "Scheduling error"
+
+#, python-brace-format
+msgid "Try '{command} {option}' for help."
+msgstr ""
+
+#, python-brace-format
+msgid "Invalid value: {message}"
+msgstr ""
+
+#, python-brace-format
+msgid "Invalid value for {param_hint}: {message}"
+msgstr ""
+
+msgid "Missing argument"
+msgstr ""
+
+msgid "Missing option"
+msgstr ""
+
+msgid "Missing parameter"
+msgstr ""
+
+#, python-brace-format
+msgid "Missing {param_type}"
+msgstr ""
+
+#, python-brace-format
+msgid "Missing parameter: {param_name}"
+msgstr ""
+
+#, python-brace-format
+msgid "No such option: {name}"
+msgstr ""
+
+#, python-brace-format
+msgid "Did you mean {possibility}?"
+msgid_plural "(Possible options: {possibilities})"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "unknown error"
+msgstr ""
+
+msgid "Could not open file {filename!r}: {message}"
+msgstr ""
+
+msgid "Argument {name!r} takes {nargs} values."
+msgstr ""
+
+msgid "Option {name!r} does not take a value."
+msgstr ""
+
+msgid "Option {name!r} requires an argument."
+msgid_plural "Option {name!r} requires {nargs} arguments."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Shell completion is not supported for Bash versions older than 4.4."
+msgstr ""
+
+msgid "Couldn't detect Bash version, shell completion is not supported."
+msgstr ""
+
+msgid "Repeat for confirmation"
+msgstr ""
+
+msgid "Error: The value you entered was invalid."
+msgstr ""
+
+#, fuzzy, python-brace-format
+#| msgid "Error en agenda"
+msgid "Error: {e.message}"
+msgstr "Scheduling error"
+
+msgid "Error: The two entered values do not match."
+msgstr ""
+
+msgid "Error: invalid input"
+msgstr ""
+
+msgid "Press any key to continue..."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Choose from:\n"
+"\t{choices}"
+msgstr ""
+
+msgid "{value!r} is not {choice}."
+msgid_plural "{value!r} is not one of {choices}."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{value!r} does not match the format {format}."
+msgid_plural "{value!r} does not match the formats {formats}."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{value!r} is not a valid {number_type}."
+msgstr ""
+
+#, python-brace-format
+msgid "{value} is not in the range {range}."
+msgstr ""
+
+msgid "{value!r} is not a valid boolean."
+msgstr ""
+
+msgid "{value!r} is not a valid UUID."
+msgstr ""
+
+msgid "file"
+msgstr ""
+
+msgid "directory"
+msgstr ""
+
+msgid "path"
+msgstr ""
+
+msgid "{name} {filename!r} does not exist."
+msgstr ""
+
+msgid "{name} {filename!r} is a file."
+msgstr ""
+
+msgid "{name} {filename!r} is a directory."
+msgstr ""
+
+msgid "{name} {filename!r} is not readable."
+msgstr ""
+
+msgid "{name} {filename!r} is not writable."
+msgstr ""
+
+msgid "{name} {filename!r} is not executable."
+msgstr ""
+
+#, python-brace-format
+msgid "{len_type} values are required, but {len_value} was given."
+msgid_plural "{len_type} values are required, but {len_value} were given."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "January"
+msgstr ""
+
+msgid "February"
+msgstr ""
+
+msgid "March"
+msgstr ""
+
+msgid "April"
+msgstr ""
+
+msgid "May"
+msgstr ""
+
+msgid "June"
+msgstr ""
+
+msgid "July"
+msgstr ""
+
+msgid "August"
+msgstr ""
+
+msgid "September"
+msgstr ""
+
+msgid "October"
+msgstr ""
+
+msgid "November"
+msgstr ""
+
+msgid "December"
+msgstr ""
+
+msgid "Monday"
+msgstr ""
+
+msgid "Tuesday"
+msgstr ""
+
+msgid "Wednesday"
+msgstr ""
+
+msgid "Thursday"
+msgstr ""
+
+msgid "Friday"
+msgstr ""
+
+msgid "Saturday"
+msgstr ""
+
+msgid "Sunday"
+msgstr ""
+
+msgid "1 second ago"
+msgstr ""
+
+msgid "1 minute ago"
+msgstr ""
+
+msgid "1 hour ago"
+msgstr ""
+
+#, python-format
+msgid "%(time)s"
+msgstr ""
+
+msgid "yesterday"
+msgstr ""
+
+#, python-format
+msgid "yesterday at %(time)s"
+msgstr ""
+
+#, python-format
+msgid "%(weekday)s"
+msgstr ""
+
+#, python-format
+msgid "%(weekday)s at %(time)s"
+msgstr ""
+
+#, python-format
+msgid "%(month_name)s %(day)s"
+msgstr ""
+
+#, python-format
+msgid "%(month_name)s %(day)s at %(time)s"
+msgstr ""
+
+#, python-format
+msgid "%(month_name)s %(day)s, %(year)s"
+msgstr ""
+
+#, python-format
+msgid "%(month_name)s %(day)s, %(year)s at %(time)s"
+msgstr ""
+
+#, python-format
+msgid "%(weekday)s, %(month_name)s %(day)s"
+msgstr ""
+
+#, python-format
+msgid "%(commas)s and %(last)s"
+msgstr ""
+
+msgctxt "law"
+msgid "right"
+msgstr ""
+
+msgctxt "good"
+msgid "right"
+msgstr ""
+
+msgctxt "organization"
+msgid "club"
+msgstr ""
+
+msgctxt "stick"
+msgid "club"
+msgstr ""
+
+msgid "estado_historial inválido."
+msgstr "Invalid estado_historial."
+
+msgid "Use estado_historial=sin_pago o anticipo."
+msgstr "Use estado_historial=sin_pago or anticipo."

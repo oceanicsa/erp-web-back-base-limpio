@@ -1,0 +1,37 @@
+{% load number_format %}
+{% if bucket_labels %}
+<div style="margin-top: 16px; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden;">
+    <div style="background: #e8ecf0; color: #374151; padding: 6px 8px; font-weight: 700; font-size: 7pt;">
+        Vencidos por plazo (total general)
+    </div>
+    <table class="ce-table" style="width: 100%; border-collapse: collapse; font-size: 6.8pt;">
+        <thead>
+            <tr style="background: #f1f5f9; color: #1e3a5f;">
+                <th style="padding: 6px 4px; text-align: left; width: 24%;">Tercero / vencido por plazo</th>
+                {% for label in bucket_labels %}
+                <th style="padding: 6px 4px; text-align: right;">{{ label }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for ter in terceros %}
+            <tr style="border-bottom: 1px solid #e2e8f0; background: {% cycle '#fff' '#f8fafc' %};">
+                <td style="padding: 6px 4px; color: #334155;">
+                    <span style="font-weight: 600;">{{ ter.descripcion|default:"" }}</span>
+                    {% if ter.nit %}<span style="color: #64748b; font-size: 6.2pt;"> — {{ ter.nit }}</span>{% endif %}
+                </td>
+                {% for valor in ter.total_buckets %}
+                <td style="padding: 6px 4px; text-align: right;">{{ valor|formato_colombiano:2 }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+            <tr style="background: #e2e8f0; color: #1e3a5f; font-weight: 700; page-break-inside: avoid; border-top: 2px solid #94a3b8;">
+                <td style="padding: 6px 4px;">Total vencido (informe)</td>
+                {% for valor in total_general_buckets %}
+                <td style="padding: 6px 4px; text-align: right;">{{ valor|formato_colombiano:2 }}</td>
+                {% endfor %}
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% endif %}

@@ -1,0 +1,246 @@
+{
+  "version": "1.1",
+  "descripcion": "Contrato estático de payloads de CREACIÓN OceanicIA para Nefer. No se envía en cada /interpret: Nefer lo carga en prompts/entrenamiento. Los IDs (FKs) se resuelven en runtime con type=query sobre schema_metadata_nefer.json.",
+  "archivo_referencia_erp": "ewoa/ia/data/creacion_payloads_nefer.json",
+  "reglas": [
+    "Nefer NUNCA escribe en BD; solo emite type=action con estos shapes.",
+    "Nefer NUNCA inventa IDs numéricos de FK; resuelve con SELECT allowlisted.",
+    "Nefer NUNCA envía confirmado=true; la confirmación la hace el usuario vía ERP/front.",
+    "Nefer NUNCA pide IDs al usuario (producto_id, tercero_id, docType numérico). Resolver con type=query; en type=text usar solo nombres, códigos y NIT.",
+    "TONO PROPOSITIVO: nunca iniciar con 'No' ni bloquear la solicitud. Enfocar en el siguiente paso o la solución ('Para lograrlo...', 'Podemos...', 'Vamos a...'). Si falta algo, pedir solo el dato mínimo faltante.",
+    "Si el usuario pide crear con claridad y faltan datos, type=text preguntando lo mínimo; no inventar.",
+    "Si el usuario ya dio lo mínimo, emitir action con payload completo según esta guía.",
+    "crear_tercero: datos mínimos = identificación + nombre. Si falta identificación, type=text con UNA pregunta: «¿Cuál es la identificación de {nombre}?» (sin mencionar cédula, NIT, tipo de documento, naturaleza, cliente ni proveedor). Si el usuario dice «cédula 1088…» o «NIT 900…», usarlo solo para extraer el número en nit; NUNCA enviar docType ni naturalezaJuridica en action (ERP infiere desde nit). Default esCliente=esProveedor=true. Datos extra solo si el usuario los aportó.",
+    "crear_producto: descripcion y tarifa_iva son obligatorios; si falta IVA, type=text pidiendo el porcentaje de forma propositiva (p. ej. 'Para completar la creación, ¿qué tarifa de IVA le asignamos: 19 % o 5 %?').",
+    "crear_factura_venta/compra: tercero obligatorio (cualquier tercero activo; NO filtrar cliente/proveedor). Cabecera: incluir campos cab_req_*=1 del tipo (vendedor, etc.) o dejar que el ERP use el valor predeterminado. Precio: no preguntar si el producto ya tiene costo_ultimo o lista; en compra el ERP mapea a costo_unitario."
+  ],
+  "acciones": {
+    "crear_tercero": {
+      "action_name": "crear_tercero",
+      "params_root": "payload",
+      "endpoint_equivalente": "POST /api/terceros/",
+      "serializer": "TerceroCreateSerializer",
+      "campos_obligatorios": ["nit"],
+      "campos_inferidos_por_erp": ["docType", "naturalezaJuridica"],
+      "defaults_erp": {
+        "esCliente": true,
+        "esProveedor": true,
+        "activo": true
+      },
+      "campos_recomendados": ["esCliente", "esProveedor", "activo"],
+      "campos_segun_naturaleza": {
+        "N": ["primerNombre", "apellido"],
+        "J": ["descripcion"]
+      },
+      "campos_opcionales": [
+        "dv",
+        "segundoNombre",
+        "segundoApellido",
+        "ciudad",
+        "direccion",
+        "telefono",
+        "movil",
+        "email",
+        "emailFe",
+        "esDeclarante",
+        "responsableDeIva",
+        "actividadEconomica",
+        "autoRetenedorEnCompras",
+        "agenteRetenedorEnVentas",
+        "contacto",
+        "paginaWeb",
+        "observaciones",
+        "tipoTercero",
+        "centroCosto",
+        "vendedor",
+        "formasDePagoPorDefecto",
+        "formasDePagoProveedor",
+        "telefonos",
+        "correos",
+        "direcciones",
+        "direccionesDespacho",
+        "responsabilidadesDian",
+        "tiposImpuestoDian",
+        "etiquetas"
+      ],
+      "mensajes_sugeridos": {
+        "falta_identificacion": "¿Cuál es la identificación de {nombre}?",
+        "falta_identificacion_sin_nombre": "¿Cuál es la identificación del tercero?",
+        "falta_nombre": "¿Cuál es el nombre del tercero?"
+      },
+      "fks_a_resolver_con_query": {
+        "ciudad": "ttp_ciudad (id)",
+        "actividadEconomica": "catálogo actividad económica (id)",
+        "tipoTercero": "ttp_tipo_tercero (id)",
+        "vendedor": "ttp_vendedor (id)"
+      },
+      "ejemplo_minimo": {
+        "type": "action",
+        "action_name": "crear_tercero",
+        "params": {
+          "payload": {
+            "nit": "12345123",
+            "primerNombre": "José",
+            "apellido": "Uhia",
+            "esCliente": true,
+            "esProveedor": true,
+            "activo": true
+          }
+        },
+        "nota": "Omitir siempre docType y naturalezaJuridica (aunque el usuario diga cédula/NIT). ERP los infiere desde nit."
+      }
+    },
+    "crear_producto": {
+      "action_name": "crear_producto",
+      "params_root": "payload",
+      "endpoint_equivalente": "POST /api/productos/",
+      "serializer": "ProductoSerializer",
+      "campos_obligatorios_tipicos": [
+        "descripcion",
+        "tarifa_iva",
+        "activo",
+        "maneja_existencias",
+        "usar_en_facturacion"
+      ],
+      "campos_con_default_erp": [
+        "codigo (vacío → autogenera)",
+        "unidad_medida (service puede asignar default)",
+        "tarifa_inc"
+      ],
+      "campos_opcionales": [
+        "codigo",
+        "referencia",
+        "grupo",
+        "subgrupo",
+        "tipo_inventario",
+        "tarifa_inc",
+        "tarifa_ibua",
+        "costo_ultimo",
+        "contenido_mililitros",
+        "precios",
+        "etiquetas",
+        "codigos_de_barra"
+      ],
+      "notas": [
+        "NO decir al usuario que basta la descripción: tarifa_iva es obligatoria.",
+        "Si falta IVA, type=text propositivo pidiendo el porcentaje (resolver FK con type=query en ttp_dian_tarifa_iva).",
+        "Nunca iniciar con 'No se pudo': enfocar en completar la creación."
+      ],
+      "anidados_en_payload": {
+        "precios": [
+          { "numero_precio": 1, "precio": "4500" }
+        ],
+        "etiquetas": ["string o ids según front"],
+        "codigos_de_barra": ["7701234567890"]
+      },
+      "fks_a_resolver_con_query": {
+        "tarifa_iva": "ttp_dian_tarifa_iva (porcentaje o nombre; ERP resuelve)",
+        "tipo_inventario": "inp_tipo_inventario (nombre o clasificación, p. ej. Mercancía)",
+        "unidad_medida": "inp_unidad_medida (nombre/código; ERP resuelve)",
+        "grupo": "inp_producto_grupo (nombre; ERP resuelve)",
+        "subgrupo": "inp_producto_subgrupo (nombre; ERP resuelve)"
+      },
+      "ejemplo_minimo": {
+        "type": "action",
+        "action_name": "crear_producto",
+        "params": {
+          "payload": {
+            "descripcion": "Arroz premium 1 kg",
+            "tarifa_iva": 3,
+            "activo": true,
+            "maneja_existencias": true,
+            "usar_en_facturacion": true,
+            "codigo": "",
+            "precios": [{ "numero_precio": 1, "precio": "4500" }]
+          }
+        }
+      }
+    },
+    "crear_factura_venta": {
+      "action_name": "crear_factura_venta",
+      "params_root": ["documento", "items"],
+      "endpoint_equivalente": "POST documento + POST items",
+      "documento_obligatorios": [
+        "tipo_de_documento",
+        "tercero",
+        "items (lista no vacía; cada ítem con bodega)",
+        "campos cab_req_* = 1 del tipo de documento (ej. vendedor). El ERP los exige y aplica valores predeterminados si existen."
+      ],
+      "documento_completables_por_erp_si_faltan": [
+        "prefijo (desde bodega del ítem si falta)",
+        "fecha",
+        "numero_documento (consecutivo automático; Nefer NO lo envía)"
+      ],
+      "documento_campos": [
+        "tipo_de_documento",
+        "prefijo",
+        "fecha",
+        "tercero",
+        "vendedor",
+        "forma_de_pago",
+        "observaciones",
+        "documento_externo"
+      ],
+      "item_obligatorios": ["producto", "bodega", "cantidad"],
+      "item_recomendados": ["precio_unitario (venta) o costo_unitario (compra); el ERP completa con costo_ultimo o precio lista #1 si falta"],
+      "item_campos": [
+        "producto",
+        "bodega",
+        "cantidad",
+        "precio_unitario",
+        "costo_unitario",
+        "centro_costo",
+        "observaciones"
+      ],
+      "fks_a_resolver_con_query": {
+        "tercero": "common_tercero (identificacion o descripcion)",
+        "producto": "inp_producto",
+        "bodega": "inp_bodega",
+        "vendedor": "ttp_vendedor",
+        "tipo_de_documento": "inp_tipo_documento (clase factura venta)"
+      },
+      "notas": [
+        "Queda Sin pagar; no pedir medio de pago ni DIAN.",
+        "NO enviar numero_documento: lo asigna el consecutivo del ERP al crear.",
+        "tercero va en documento.tercero (NIT, nombre o id). Alternativa: tercero_identificacion / tercero_nombre en params raíz.",
+        "Cualquier tercero activo sirve: NO filtrar por es_cliente ni es_proveedor.",
+        "Si el tipo tiene cab_req_vendedor=1, incluir vendedor (nombre o id) salvo que el ERP tenga valor predeterminado.",
+        "NO preguntar precio si el producto ya tiene costo_ultimo o precio de lista; el ERP lo completa.",
+        "Para buscar tercero por NIT: SELECT ... WHERE identificacion ILIKE '%900123456%' OR identificacion = '900123456'."
+      ],
+      "ejemplo_minimo": {
+        "type": "action",
+        "action_name": "crear_factura_venta",
+        "params": {
+          "documento": {
+            "tipo_de_documento": 12,
+            "tercero": 45,
+            "vendedor": 3,
+            "fecha": "2026-08-21"
+          },
+          "items": [
+            {
+              "bodega": 1,
+              "producto": 88,
+              "cantidad": "2",
+              "precio_unitario": "15000"
+            }
+          ]
+        }
+      }
+    },
+    "crear_factura_compra": {
+      "action_name": "crear_factura_compra",
+      "igual_que": "crear_factura_venta",
+      "extras": [
+        "En ítems usar costo_unitario (el ERP mapea precio_unitario → costo_unitario).",
+        "documento.documento_externo si cab_req_documento_externo=1."
+      ],
+      "tercero": "cualquier tercero activo (no exigir es_proveedor)"
+    }
+  },
+  "relacion_con_sql": {
+    "schema_sql": "ewoa/ia/data/schema_metadata_nefer.json",
+    "uso": "type=query para obtener IDs antes de armar el action de creación"
+  }
+}

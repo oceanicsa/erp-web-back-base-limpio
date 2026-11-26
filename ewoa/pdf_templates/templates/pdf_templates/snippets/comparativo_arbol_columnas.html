@@ -1,0 +1,19 @@
+{% load number_format %}
+{% for nodo in nodos %}
+<tr style="border-bottom: 1px solid #e2e8f0; background: {% if nodo.es_mayor %}#f8fafc{% else %}#fff{% endif %};">
+    <td style="padding: 5px 4px; font-family: monospace; padding-left: {{ nodo.indent|add:1 }}mm; font-weight: {% if nodo.es_mayor %}700{% else %}400{% endif %};">
+        {{ nodo.cuenta }}
+    </td>
+    <td style="padding: 5px 4px; font-weight: {% if nodo.es_mayor %}700{% else %}400{% endif %};">
+        {{ nodo.nombre_cuenta }}
+    </td>
+    {% for valor in nodo.valores %}
+    <td style="padding: 5px 4px; text-align: right; font-family: 'Courier New', monospace; white-space: nowrap;">
+        {% if nodo.valores|length == 4 and forloop.counter == 4 %}{{ valor|formato_colombiano:2 }}%{% else %}{{ valor|formato_colombiano:2 }}{% endif %}
+    </td>
+    {% endfor %}
+</tr>
+{% if nodo.hijos %}
+{% include "pdf_templates/snippets/comparativo_arbol_columnas.html" with nodos=nodo.hijos only %}
+{% endif %}
+{% endfor %}

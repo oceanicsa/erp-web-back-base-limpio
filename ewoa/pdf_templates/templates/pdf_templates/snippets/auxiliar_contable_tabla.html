@@ -1,0 +1,43 @@
+{% load number_format %}
+<table class="aux-table" style="width: 100%; border-collapse: collapse; font-size: 7pt; margin-top: 4px; border: 1px solid #e2e8f0;">
+    <thead>
+        <tr style="background: #f1f5f9; color: #1e3a5f;">
+            <th style="padding: 5px 4px; text-align: left; font-weight: 700;">Fecha</th>
+            <th style="padding: 5px 4px; text-align: center; font-weight: 700;">Tipo doc.</th>
+            <th style="padding: 5px 4px; text-align: left; font-weight: 700;">Número</th>
+            <th style="padding: 5px 4px; text-align: left; font-weight: 700;">Observación</th>
+            <th style="padding: 5px 4px; text-align: right; font-weight: 700;">Débitos</th>
+            <th style="padding: 5px 4px; text-align: right; font-weight: 700;">Créditos</th>
+            <th style="padding: 5px 4px; text-align: right; font-weight: 700;">Saldo</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if saldo_inicial is not None %}
+        <tr style="border-bottom: 1px solid #e2e8f0; background: #f8fafc; font-weight: 600; color: #1e3a5f;">
+            <td style="padding: 4px;" colspan="4">Saldo inicial</td>
+            <td style="padding: 4px; text-align: right;"></td>
+            <td style="padding: 4px; text-align: right;"></td>
+            <td style="padding: 4px; text-align: right;">{{ saldo_inicial|formato_colombiano:2 }}</td>
+        </tr>
+        {% endif %}
+        {% for mov in movimientos %}
+        <tr style="border-bottom: 1px solid #e2e8f0; background: {% cycle '#ffffff' '#fafafa' %}; color: #1e3a5f;">
+            <td style="padding: 4px;">{{ mov.fecha }}</td>
+            <td style="padding: 4px; text-align: center;">{{ mov.tipo_documento }}</td>
+            <td style="padding: 4px;">{{ mov.numero }}</td>
+            <td style="padding: 4px;">{{ mov.observacion|observaciones_impresion }}</td>
+            <td style="padding: 4px; text-align: right;">{{ mov.debitos|formato_colombiano:2 }}</td>
+            <td style="padding: 4px; text-align: right;">{{ mov.creditos|formato_colombiano:2 }}</td>
+            <td style="padding: 4px; text-align: right;">{{ mov.saldo_final|formato_colombiano:2 }}</td>
+        </tr>
+        {% endfor %}
+        {% if totales %}
+        <tr style="background: linear-gradient(to right, #e2e8f0, #f1f5f9); font-weight: 700; color: #1e3a5f;">
+            <td style="padding: 4px;" colspan="4">Totales</td>
+            <td style="padding: 4px; text-align: right;">{{ totales.debitos|formato_colombiano:2 }}</td>
+            <td style="padding: 4px; text-align: right;">{{ totales.creditos|formato_colombiano:2 }}</td>
+            <td style="padding: 4px; text-align: right;">{{ totales.saldo_final|formato_colombiano:2 }}</td>
+        </tr>
+        {% endif %}
+    </tbody>
+</table>

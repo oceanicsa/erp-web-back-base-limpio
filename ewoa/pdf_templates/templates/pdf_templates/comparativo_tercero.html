@@ -1,0 +1,96 @@
+{# prettier-ignore #}
+{# @formatter:off #}
+{% extends "pdf_templates/base_informe.html" %}
+{% load number_format %}
+
+{% block title %}{{ titulo_informe }}{% endblock %}
+
+{% block header_informe %}
+{% include "pdf_templates/snippets/comparativo_cabecera_informe.html" %}
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    @page { size: letter landscape; margin: 10mm 9mm 12mm 9mm; }
+    /* base_informe fija body a 210mm (retrato); en apaisado hay que liberar ancho */
+    body { max-width: none !important; width: 100%; padding: 2mm 0; }
+    .cmp-table { width: 100%; border-collapse: collapse; table-layout: auto; font-size: {{ tabla_font_size|default:"5.5pt" }}; }
+    .cmp-table thead { display: table-header-group; }
+    .cmp-table tr { page-break-inside: avoid; }
+    .cmp-table th.cmp-col-num,
+    .cmp-table td.cmp-num {
+        text-align: right;
+        white-space: nowrap;
+        font-family: 'Courier New', monospace;
+        padding: 4px 3px;
+    }
+    .cmp-table th.cmp-col-nit,
+    .cmp-table td.cmp-col-nit {
+        text-align: left;
+        white-space: nowrap;
+        padding: 4px 3px;
+        max-width: 20mm;
+    }
+    .cmp-table th.cmp-col-tercero,
+    .cmp-table td.cmp-col-tercero {
+        text-align: left;
+        word-break: break-word;
+        padding: 4px 3px;
+        max-width: 32mm;
+    }
+    .cmp-grupo { margin-top: 8px; border: 1px solid #d4d4d4; border-radius: 6px; page-break-inside: avoid; }
+</style>
+{% endblock %}
+
+{% block content %}
+{% include "pdf_templates/snippets/comparativo_rejilla_filtros.html" %}
+
+{% if sin_datos %}
+<div style="padding: 16px; text-align: center; color: #64748b; font-size: 8pt; border: 1px dashed #cbd5e1; border-radius: 6px;">
+    {% include "pdf_templates/snippets/mensaje_informe_sin_datos.html" %}
+</div>
+{% else %}
+{% for grupo in grupos %}
+<div class="cmp-grupo">
+    <table style="width: 100%; border-collapse: collapse; font-size: 7pt;">
+        <tr>
+            <td style="padding: 5px 8px; width: 14%; font-weight: 600; color: #1e3a5f; background: #f8fafc;">Cuenta</td>
+            <td style="padding: 5px 8px; background: #fff;" colspan="3">
+                <span style="font-weight: 700; font-family: monospace;">{{ grupo.cuenta }}</span>
+                {{ grupo.nombre_cuenta }}
+            </td>
+        </tr>
+    </table>
+    <table class="cmp-table">
+        <thead>
+            <tr style="background: #f1f5f9; color: #1e3a5f;">
+                <th class="cmp-col-nit">NIT</th>
+                <th class="cmp-col-tercero">Tercero</th>
+                {% for m in meses %}<th class="cmp-col-num">{{ m }}</th>{% endfor %}
+                <th class="cmp-col-num">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fila in grupo.filas %}
+            <tr style="border-bottom: 1px solid #e2e8f0; background: {% cycle '#ffffff' '#f8fafc' %};">
+                <td class="cmp-col-nit">{{ fila.nit }}</td>
+                <td class="cmp-col-tercero">{{ fila.descripcion }}</td>
+                {% for v in fila.meses %}
+                <td class="cmp-num">{{ v|formato_colombiano:2 }}</td>
+                {% endfor %}
+                <td class="cmp-num" style="font-weight: 600;">{{ fila.total|formato_colombiano:2 }}</td>
+            </tr>
+            {% endfor %}
+            <tr style="background: #e2e8f0; font-weight: 700;">
+                <td colspan="2" style="padding: 4px 3px;">Total</td>
+                {% for v in grupo.totales_meses %}
+                <td class="cmp-num">{{ v|formato_colombiano:2 }}</td>
+                {% endfor %}
+                <td class="cmp-num">{{ grupo.total_general|formato_colombiano:2 }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% endfor %}
+{% endif %}
+{% endblock %}

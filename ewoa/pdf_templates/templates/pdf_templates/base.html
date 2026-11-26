@@ -1,0 +1,78 @@
+{% load number_format %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Documento{% endblock %}</title>
+
+    <!-- CSS Base -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            font-size: 9pt;
+            line-height: 1.4;
+            color: #000;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 5mm;
+        }
+
+        @page {
+            size: letter;
+            margin: 1cm;
+        }
+
+        /* Permitir que las tablas se partan entre páginas (las filas no) */
+        table { page-break-inside: auto; }
+        tr { page-break-inside: avoid; page-break-after: auto; }
+        thead { display: table-header-group; }
+        tfoot { display: table-footer-group; }
+
+        /* Tablas: texto izquierda; montos/cantidades con clase o inline right */
+        table th,
+        table td {
+            text-align: left;
+        }
+
+        table th.num-right,
+        table td.num-right,
+        table th.num,
+        table td.num,
+        table th.col-qty,
+        table td.col-qty,
+        table th.col-money,
+        table td.col-money,
+        table th.col-unit,
+        table td.col-unit,
+        table th.col-total,
+        table td.col-total,
+        table th.col-iva,
+        table td.col-iva,
+        table th.col-valor,
+        table td.col-valor,
+        table td.ta-right,
+        table th.ta-right,
+        table .align-right,
+        table th[style*="text-align: right"],
+        table td[style*="text-align: right"] {
+            text-align: right !important;
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+
+    <!-- CSS Específico -->
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    {% block content %}{% endblock %}
+</body>
+
+</html>

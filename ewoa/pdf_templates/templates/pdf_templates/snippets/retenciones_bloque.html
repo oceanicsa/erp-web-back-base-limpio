@@ -1,0 +1,51 @@
+{% if not mostrar_retenciones_en_filas_totales and retenciones or mostrar_vacias %}
+<div style="margin-bottom: 12px;">
+    <div
+        style="background-color: #e8ecf0; color: #374151; padding: 3px 6px; font-weight: bold; font-size: 8.5pt;">
+        Retenciones
+    </div>
+    <div style="padding: 6px;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 6.5pt;">
+        <thead style="background-color: #f1f5f9; color: #374151;">
+            <tr>
+                <th style="padding: 3px; text-align: left; border: 1px solid #7f8c8d;">Tipo de Retención</th>
+                <th style="padding: 3px; text-align: right; border: 1px solid #7f8c8d;">Monto Base</th>
+                <th style="padding: 3px; text-align: right; border: 1px solid #7f8c8d;">Porcentaje</th>
+                <th style="padding: 3px; text-align: right; border: 1px solid #7f8c8d;">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if retenciones %}
+            {% for retencion in retenciones %}
+            <tr>
+                <td style="padding: 3px; border: 1px solid #bdc3c7;">{{ retencion.nombre }}</td>
+                <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">${{ retencion.base_fmt }}</td>
+                <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">{{ retencion.porcentaje_fmt }}%</td>
+                <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">${{ retencion.total_fmt }}</td>
+            </tr>
+            {% endfor %}
+            {% elif mostrar_vacias %}
+            <tr>
+                <td style="padding: 3px; border: 1px solid #bdc3c7;">ReteIVA</td>
+                <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">$0.00</td>
+                <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">0.00%</td>
+                <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">$0.00</td>
+            </tr>
+            <tr>
+                <td style="padding: 3px; border: 1px solid #bdc3c7;">ReteRenta</td>
+                <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">$0.00</td>
+                <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">0.00%</td>
+                <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">$0.00</td>
+            </tr>
+            <tr>
+                <td style="padding: 3px; border: 1px solid #bdc3c7;">ReteICA</td>
+                <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">$0.00</td>
+                <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">0.00%</td>
+                <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">$0.00</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+    </div>
+</div>
+{% endif %}

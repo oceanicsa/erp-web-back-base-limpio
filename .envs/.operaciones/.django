@@ -1,0 +1,37 @@
+# Django Operaciones (stack operaciones.yml — independiente de testing / testing_2)
+# ------------------------------------------------------------------------------
+# Misma clave que admin-back (default) — passwords BD tenant cifradas con Fernet.
+FERNET_KEY=TFAHZy4B6PgSVTCff-8ca0pZPdjiAWfe5ughtJmWvP0=
+USE_DOCKER=yes
+# CDN / HTTPS en operaciones.pymesoftware.co (Traefik o proxy con X-Forwarded-Proto: https).
+USE_PRODUCTION_DOMAIN=true
+WOOCOMMERCE_ERP_PUBLIC_URL=https://operaciones.pymesoftware.co/api
+DJANGO_SETTINGS_MODULE=config.settings.operaciones
+SCANNER_SHIELD_ENABLED=True
+USE_LOCAL_DB_FOR_TESTS=0
+IPYTHONDIR=/app/.ipython
+PORT_IN_USE=8085
+PORT_SECOND=8085
+REDIS_URL=redis://redis:6379/2
+REDIS_EVENTS_URL=redis://redis:6379/3
+DJANGO_ADMIN_URL=admin/
+DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,18.191.50.11,18.221.235.122,operaciones.pymesoftware.co,operaciones.oceanicunno.com,pymesoftware.co,*.pymesoftware.co,oceanicunno.com,*.oceanicunno.com
+DATABASE_URL=postgres://GVsURssSJbIllTxSSufAmRNVRpIxISGr:pk28Goj7RgWhTGrlpiYF35F9YBbJhwJj79TjW0SqRtzmmsXdK1eD6QZ73sHtQB0T@postgres:5432/ewoa_testing
+PASARELA_HOST=
+PASARELA_PORT=
+PASARELA_TOKEN=
+# Admin-back testing_2.yml (ewoa-test) Traefik en host :8001 — no Vite :4173
+ADMIN_API_BASE_URL=http://host.docker.internal:8001/api
+ADMIN_SERVICE_TOKEN=8Au_bUI-R7GceeBoes9oxlzZZVinyNlLgawdHPJaUcIyHjQ0aGU33IBLbUevPpqY-hx5c2ivn3CPTVEvft8C9Q
+# Front staging Oceanic (CDN deploy.sh) — OAuth MCP login + post-login dashboard
+ERP_LOGIN_URL=https://testing.oceanicunno.com
+MCP_OAUTH_LOGIN_URL=https://testing.oceanicunno.com
+# API operaciones (mismo eTLD+1 .oceanicunno.com → cookies sesión)
+MCP_ISSUER_URL=https://operaciones.oceanicunno.com
+MCP_RESOURCE_URL=https://operaciones.oceanicunno.com/mcp
+MCP_PERMITIR_ANONIMO=False
+MCP_ORIGENES_PERMITIDOS=https://chatgpt.com,https://claude.ai
+
+# OPENAI_* (OpenRouter FC compra) → definir en erp-web-back/.env
+
+# OPENAI_* → ver ~/apps/erp-web-back/.env

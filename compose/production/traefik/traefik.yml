@@ -1,0 +1,112 @@
+log:
+  level: INFO
+
+entryPoints:
+  web:
+    # http
+    address: ":80"
+
+  web-secure:
+    # https
+    address: ":443"
+
+certificatesResolvers:
+  letsencrypt:
+    # https://docs.traefik.io/master/https/acme/#lets-encrypt
+    acme:
+      email: "stevenp2308@gmail.com"
+      storage: /etc/traefik/acme/acme.json
+      # https://docs.traefik.io/master/https/acme/#httpchallenge
+      httpChallenge:
+        entryPoint: web
+
+http:
+  routers:
+    web-router:
+      rule: "Host(`pruebasika.kostazul.com`) && !HeadersRegexp(`Content-Encoding`, `(?i)(^|,|[[:space:]])br([[:space:]]|,|$)`)"
+      
+      entryPoints:
+        - web
+      middlewares:
+        # - redirect
+        - csrf
+        - websocket-headers
+      service: django
+
+    web-secure-router:
+      rule: "Host(`pruebasika.kostazul.com`) && !HeadersRegexp(`Content-Encoding`, `(?i)(^|,|[[:space:]])br([[:space:]]|,|$)`)"
+
+      entryPoints:
+        - web-secure
+      middlewares:
+        - csrf
+        - websocket-headers
+      service: django
+      tls:
+        # https://docs.traefik.io/master/routing/routers/#certresolver
+        certResolver: letsencrypt
+
+    # Endpoint MCP, en su propio host y contenedor. No lleva el middleware csrf
+    # porque no usa formularios ni cookies: se autentica con un token Bearer.
+    # El servidor de autorización (/oauth/*) se queda en el host del ERP a
+    # propósito, porque la pantalla de consentimiento reutiliza la sesión.
+    mcp-router:
+      rule: "Host(`mcp.pymesoftware.co`) && !HeadersRegexp(`Content-Encoding`, `(?i)(^|,|[[:space:]])br([[:space:]]|,|$)`)"
+      entryPoints:
+        - web
+      middlewares:
+        - mcp-ratelimit
+      service: mcp
+
+    mcp-secure-router:
+      rule: "Host(`mcp.pymesoftware.co`) && !HeadersRegexp(`Content-Encoding`, `(?i)(^|,|[[:space:]])br([[:space:]]|,|$)`)"
+      entryPoints:
+        - web-secure
+      middlewares:
+        - mcp-ratelimit
+      service: mcp
+      tls:
+        certResolver: letsencrypt
+
+  middlewares:
+    # Más estricto que el del ERP: este tráfico viene de asistentes de IA que
+    # reintentan solos. El límite fino por token y por empresa vive en la
+    # aplicación; este es solo la primera barrera.
+    mcp-ratelimit:
+      rateLimit:
+        average: 10
+        burst: 20
+
+    # redirect:
+    #   # https://docs.traefik.io/master/middlewares/redirectscheme/
+    #   redirectScheme:
+    #     scheme: https
+    #     permanent: true
+    csrf:
+      # https://docs.traefik.io/master/middlewares/headers/#hostsproxyheaders
+      # https://docs.djangoproject.com/en/dev/ref/csrf/#ajax
+      headers:
+        hostsProxyHeaders: ["X-CSRFToken"]
+    
+    # Middleware para WebSocket upgrade
+    websocket-headers:
+      headers:
+        Upgrade: "websocket"
+        Connection: "Upgrade"
+
+  services:
+    django:
+      loadBalancer:
+        servers:
+          - url: http://django:8085
+
+    mcp:
+      loadBalancer:
+        servers:
+          - url: http://mcp:8086
+
+providers:
+  # https://docs.traefik.io/master/providers/file/
+  file:
+    filename: /etc/traefik/traefik.yml
+    watch: true

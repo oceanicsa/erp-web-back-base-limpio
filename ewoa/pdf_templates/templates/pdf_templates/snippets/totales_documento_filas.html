@@ -1,0 +1,73 @@
+{% if documento.tot_descuento and documento.tot_descuento > 0 %}
+<div style="display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid #ecf0f1;">
+    <span>Base Descuento:</span>
+    <span style="font-weight: bold; text-align: right; font-variant-numeric: tabular-nums;">${{ documento_totales_fmt.base_descuento|default:documento_totales_fmt.subtotal_bruto }}</span>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid #ecf0f1;">
+    <span>Descuento:</span>
+    <span style="font-weight: bold; text-align: right; font-variant-numeric: tabular-nums;">${{ documento_totales_fmt.tot_descuento }}</span>
+</div>
+{% endif %}
+{% if base_imponible_valor and base_imponible_valor > 0 %}
+<div style="display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid #ecf0f1;">
+    <span>{% if documento.tot_descuento and documento.tot_descuento > 0 and documento.tot_valor_iva and documento.tot_valor_iva > 0 %}Base IVA:{% else %}Valor Base:{% endif %}</span>
+    <span style="font-weight: bold; font-variant-numeric: tabular-nums;">${{ documento_totales_fmt.base_imponible }}</span>
+</div>
+{% endif %}
+{% if documento.tot_valor_iva and documento.tot_valor_iva > 0 %}
+<div style="display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid #ecf0f1;">
+    <span>Valor IVA:</span>
+    <span style="font-weight: bold; font-variant-numeric: tabular-nums;">${{ documento_totales_fmt.tot_valor_iva }}</span>
+</div>
+{% endif %}
+{% if documento.tot_valor_inc and documento.tot_valor_inc > 0 %}
+<div style="display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid #ecf0f1;">
+    <span>INC:</span>
+    <span style="font-weight: bold; font-variant-numeric: tabular-nums;">${{ documento_totales_fmt.tot_valor_inc }}</span>
+</div>
+{% endif %}
+{% if documento.tot_valor_ibua and documento.tot_valor_ibua > 0 %}
+<div style="display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid #ecf0f1;">
+    <span>IBUA:</span>
+    <span style="font-weight: bold; font-variant-numeric: tabular-nums;">${{ documento_totales_fmt.tot_valor_ibua }}</span>
+</div>
+{% endif %}
+{% if documento.tot_valor_icui and documento.tot_valor_icui > 0 %}
+<div style="display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid #ecf0f1;">
+    <span>ICUI:</span>
+    <span style="font-weight: bold; font-variant-numeric: tabular-nums;">${{ documento_totales_fmt.tot_valor_icui }}</span>
+</div>
+{% endif %}
+{% if bolsas_tirilla and bolsas_tirilla.activo %}
+<div style="display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid #ecf0f1;">
+    <span>{{ bolsas_tirilla.etiqueta }}</span>
+    <span style="font-weight: bold; font-variant-numeric: tabular-nums;">${{ bolsas_tirilla.valor_fmt }}</span>
+</div>
+{% endif %}
+{% if domicilio_tirilla and domicilio_tirilla.activo and domicilio_tirilla.monto_fmt %}
+<div style="display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid #ecf0f1;">
+    <span>{{ domicilio_tirilla.etiqueta }}</span>
+    <span style="font-weight: bold; font-variant-numeric: tabular-nums;">${{ domicilio_tirilla.monto_fmt }}</span>
+</div>
+{% endif %}
+{% if flete_tirilla and flete_tirilla.activo %}
+<div style="display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid #ecf0f1;">
+    <span>{{ flete_tirilla.etiqueta }}</span>
+    <span style="font-weight: bold; font-variant-numeric: tabular-nums;">${{ flete_tirilla.valor_fmt }}</span>
+</div>
+{% endif %}
+{% if propina_tirilla and propina_tirilla.activo %}
+<div style="display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid #ecf0f1;">
+    <span>Propina:</span>
+    <span style="font-weight: bold; font-variant-numeric: tabular-nums;">${{ propina_tirilla.valor_fmt }}</span>
+</div>
+{% endif %}
+{% include "pdf_templates/snippets/retenciones_filas_totales.html" %}
+<div style="display: flex; justify-content: space-between; padding: 6px 0; margin-top: 5px; border-top: 2px solid #d1d5db; border-bottom: 2px solid #d1d5db; font-size: 8pt;">
+    <span><strong>Total:</strong></span>
+    {% if propina_tirilla and propina_tirilla.activo %}
+    <span><strong>${{ propina_tirilla.total_con_propina_fmt }}</strong></span>
+    {% else %}
+    <span><strong>${{ documento_totales_fmt.tot_gran_total }}</strong></span>
+    {% endif %}
+</div>

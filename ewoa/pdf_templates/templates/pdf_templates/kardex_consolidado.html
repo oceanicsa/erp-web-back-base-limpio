@@ -1,0 +1,405 @@
+{# prettier-ignore #}
+{# @formatter:off #}
+{% extends "pdf_templates/base_informe.html" %}
+{% load number_format %}
+
+{% block title %}Kardex Consolidado{% endblock %}
+
+{% block titulo_informe_estilo %}display: inline-block; background: #e8ecf0; color: #1e3a5f; border: 1px solid #d1d5db; padding: 8px 35px; border-radius: 6px; font-size: 11pt; font-weight: 700; letter-spacing: 0.3px;{% endblock %}
+
+{% block titulo_informe %}Kardex Consolidado{% endblock %}
+
+{% block subtitulo_informe %}
+{% if filtros %}
+<div style="font-size: 8pt; color: #1e3a5f; margin-top: 6px; font-weight: 600;">Rango de fechas {{ filtros.fecha_desde_ymd }}  —  {{ filtros.fecha_hasta_ymd }}</div>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+
+{% block extra_css %}
+<style>
+    @page {
+        size: letter landscape;
+        margin: 8mm 8mm 8mm 8mm;
+    }
+
+    /* Tablas específicas de kardex */
+    .kardex-table {
+        page-break-inside: auto !important;
+    }
+    .kardex-table tr {
+        page-break-inside: avoid !important;
+        page-break-after: auto !important;
+    }
+    .kardex-table thead {
+        display: table-header-group;
+    }
+
+    /* Columnas 5+: cantidades y valores monetarios */
+    .kardex-table thead th:nth-child(n + 5),
+    .kardex-table tbody td:nth-child(n + 5) {
+        text-align: right !important;
+        font-variant-numeric: tabular-nums;
+    }
+</style>
+{% endblock %}
+
+<!-- ========== FILTROS ========== -->
+<div style="border-radius: 6px; overflow: hidden; margin: 10px 0 6px 0; font-size: 7pt; border: 1px solid #e2e8f0;">
+    <table style="width: 100%; border-collapse: collapse; background: #fff;">
+        {% if filtros.tipos_documento %}
+        <tr>
+            <td style="padding: 5px 10px; width: 15%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Tipos de Documento</td>
+            <td style="padding: 5px 10px; color: #1e3a5f; border-bottom: 1px solid #e2e8f0;">{{ filtros.tipos_documento }}</td>
+        </tr>
+        {% endif %}
+        {% if filtros.bodegas %}
+        <tr>
+            <td style="padding: 5px 10px; width: 15%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Bodegas</td>
+            <td style="padding: 5px 10px; color: #1e3a5f; border-bottom: 1px solid #e2e8f0;">{{ filtros.bodegas }}</td>
+        </tr>
+        {% endif %}
+
+        {# Si hay producto seleccionado, mostrar TODA la info en una sola fila #}
+        {% if filtros.producto_nombre %}
+        <tr>
+            <td style="padding: 5px 10px; width: 15%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Producto</td>
+            <td style="padding: 5px 10px; color: #1e3a5f; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: 600; margin-bottom: 3px;">{{ filtros.producto_nombre }}</div>
+                {% if filtros.producto_grupo or filtros.producto_subgrupo or filtros.producto_tipo_inventario or filtros.producto_unidad_medida or filtros.producto_referencia %}
+                <div style="color: #64748b; font-size: 6.5pt;">
+                    {% if filtros.producto_grupo %}
+                    <span>Grupo: </span><span style="color: #1e3a5f;">{{ filtros.producto_grupo }}</span>
+                    {% endif %}
+                    {% if filtros.producto_subgrupo %}
+                    <span> | Subgrupo: </span><span style="color: #1e3a5f;">{{ filtros.producto_subgrupo }}</span>
+                    {% endif %}
+                    {% if filtros.producto_tipo_inventario %}
+                    <span> | Tipo: </span><span style="color: #1e3a5f;">{{ filtros.producto_tipo_inventario }}</span>
+                    {% endif %}
+                    {% if filtros.producto_unidad_medida %}
+                    <span> | U.M.: </span><span style="color: #1e3a5f;">{{ filtros.producto_unidad_medida }}</span>
+                    {% endif %}
+                    {% if filtros.producto_referencia %}
+                    <span> | Ref.: </span><span style="color: #1e3a5f;">{{ filtros.producto_referencia }}</span>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+            {# Si NO hay producto, mostrar filtros manuales en filas separadas #}
+            {% if filtros.grupos %}
+            <tr>
+                <td style="padding: 5px 10px; width: 15%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Grupo</td>
+                <td style="padding: 5px 10px; color: #1e3a5f; border-bottom: 1px solid #e2e8f0;">{{ filtros.grupos }}</td>
+            </tr>
+            {% endif %}
+            {% if filtros.subgrupos %}
+            <tr>
+                <td style="padding: 5px 10px; width: 15%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Subgrupo</td>
+                <td style="padding: 5px 10px; color: #1e3a5f; border-bottom: 1px solid #e2e8f0;">{{ filtros.subgrupos }}</td>
+            </tr>
+            {% endif %}
+            {% if filtros.tipos_inventario %}
+            <tr>
+                <td style="padding: 5px 10px; width: 15%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Tipo de Inventario</td>
+                <td style="padding: 5px 10px; color: #1e3a5f; border-bottom: 1px solid #e2e8f0;">{{ filtros.tipos_inventario }}</td>
+            </tr>
+            {% endif %}
+            {% if filtros.unidades_medida %}
+            <tr>
+                <td style="padding: 5px 10px; width: 15%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Unidad de Medida</td>
+                <td style="padding: 5px 10px; color: #1e3a5f; border-bottom: 1px solid #e2e8f0;">{{ filtros.unidades_medida }}</td>
+            </tr>
+            {% endif %}
+            {% if filtros.referencia %}
+            <tr>
+                <td style="padding: 5px 10px; width: 15%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Referencia</td>
+                <td style="padding: 5px 10px; color: #1e3a5f; border-bottom: 1px solid #e2e8f0;">{{ filtros.referencia }}</td>
+            </tr>
+            {% endif %}
+        {% endif %}
+
+        {% if filtros.maneja_existencias %}
+        <tr>
+            <td style="padding: 5px 10px; width: 15%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Maneja Existencias</td>
+            <td style="padding: 5px 10px; color: #1e3a5f; border-bottom: 1px solid #e2e8f0;">{{ filtros.maneja_existencias }}</td>
+        </tr>
+        {% endif %}
+    </table>
+</div>
+
+<!-- ========== BODEGAS Y PRODUCTOS ========== -->
+{% for bodega in bodegas %}
+<div class="bodega-section" style="margin-top: 12px;">
+    <!-- Cabecera de Bodega -->
+    <div style="background: #f1f5f9; color: #1e3a5f; padding: 6px 12px; border-radius: 4px 4px 0 0; border: 1px solid #e2e8f0; border-bottom: none;">
+        <span style="font-size: 8pt; font-weight: 600;">{{ bodega.nombre }}</span>
+    </div>
+
+    <!-- Contenedor unificado: Productos + Totales Bodega -->
+    <div style="border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 4px 4px; overflow: hidden;">
+    {% for producto in bodega.productos %}
+    <!-- Bloque de Producto -->
+    <div style="{% if not forloop.first %}border-top: 1px solid #cbd5e1;{% endif %}">
+        <!-- Cabecera del producto con saldo inicial en la misma línea -->
+        <div style="background: #f8fafc; padding: 4px 10px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 6.5pt; color: #1e3a5f; font-weight: 600;">{{ producto.codigo }} - {{ producto.descripcion }}{% if producto.unidad_medida %} ({{ producto.unidad_medida }}){% endif %}</span>
+            <span style="font-size: 6pt; color: #64748b;">Saldo Inicial: <span style="color: #1e3a5f; font-weight: 600;">{{ producto.saldo_inicial }}</span></span>
+        </div>
+
+        <!-- Tabla de Movimientos -->
+        <table class="kardex-table" style="width: 100%; border-collapse: collapse; font-size: 5.5pt; table-layout: fixed;">
+            <thead>
+                <tr style="background: #f1f5f9;">
+                    <th style="padding: 4px 2px; text-align: center; width: 7%; font-size: 5pt; font-weight: 600; color: #475569; border-bottom: 1px solid #e2e8f0;">Fecha</th>
+                    <th style="padding: 4px 2px; text-align: center; width: 6%; font-size: 5pt; font-weight: 600; color: #475569; border-bottom: 1px solid #e2e8f0;">Tipo Doc.</th>
+                    <th style="padding: 4px 2px; text-align: center; width: 7%; font-size: 5pt; font-weight: 600; color: #475569; border-bottom: 1px solid #e2e8f0;">Número</th>
+                    <th style="padding: 4px 2px; text-align: center; width: 8%; font-size: 5pt; font-weight: 600; color: #475569; border-bottom: 1px solid #e2e8f0;">Doc. Externo</th>
+                    <th style="padding: 4px 2px; text-align: center; width: 6%; font-size: 5pt; font-weight: 600; color: #059669; border-bottom: 1px solid #e2e8f0;">Cant. Entrada</th>
+                    <th style="padding: 4px 2px; text-align: center; width: 8%; font-size: 5pt; font-weight: 600; color: #059669; border-bottom: 1px solid #e2e8f0;">Valor Unit.</th>
+                    <th style="padding: 4px 2px; text-align: center; width: 8%; font-size: 5pt; font-weight: 600; color: #059669; border-bottom: 1px solid #e2e8f0;">Total Entrada</th>
+                    <th style="padding: 4px 2px; text-align: center; width: 6%; font-size: 5pt; font-weight: 600; color: #dc2626; border-bottom: 1px solid #e2e8f0;">Cant. Salida</th>
+                    <th style="padding: 4px 2px; text-align: center; width: 8%; font-size: 5pt; font-weight: 600; color: #dc2626; border-bottom: 1px solid #e2e8f0;">Valor Unit.</th>
+                    <th style="padding: 4px 2px; text-align: center; width: 8%; font-size: 5pt; font-weight: 600; color: #dc2626; border-bottom: 1px solid #e2e8f0;">Total Salida</th>
+                    <th style="padding: 4px 2px; text-align: center; width: 7%; font-size: 5pt; font-weight: 600; color: #475569; border-bottom: 1px solid #e2e8f0;">Saldo</th>
+                    <th style="padding: 4px 2px; text-align: center; width: 8%; font-size: 5pt; font-weight: 600; color: #475569; border-bottom: 1px solid #e2e8f0;">Promedio</th>
+                    <th style="padding: 4px 2px; text-align: center; width: 11%; font-size: 5pt; font-weight: 600; color: #475569; border-bottom: 1px solid #e2e8f0;">Valor Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for mov in producto.movimientos %}
+                <tr style="background: {% cycle '#ffffff' '#fafafa' %};">
+                    <td style="padding: 2px 2px; text-align: center; border-bottom: 1px solid #f1f5f9; color: #000; font-size: 5pt;">{{ mov.fecha|date:"Y/m/d" }}</td>
+                    <td style="padding: 2px 2px; text-align: center; border-bottom: 1px solid #f1f5f9; color: #000; font-size: 5pt;">{{ mov.tipo_documento }}</td>
+                    <td style="padding: 2px 2px; text-align: center; border-bottom: 1px solid #f1f5f9; color: #000; font-size: 5pt;">{{ mov.numero }}</td>
+                    <td style="padding: 2px 2px; text-align: center; border-bottom: 1px solid #f1f5f9; color: #000; font-size: 5pt;">{{ mov.dcto|default:"" }}</td>
+
+                    <!-- Entradas (verde) -->
+                    <td style="padding: 2px 2px; text-align: center; border-bottom: 1px solid #f1f5f9; color: {% if mov.cant_entrada %}#059669{% else %}#e2e8f0{% endif %}; font-size: 5pt;">
+                        {% if mov.cant_entrada %}{{ mov.cant_entrada }}{% endif %}
+                    </td>
+                    <td style="padding: 2px 2px; text-align: center; border-bottom: 1px solid #f1f5f9; color: {% if mov.valor_unitario_entrada %}#059669{% else %}#e2e8f0{% endif %}; font-size: 5pt;">
+                        {% if mov.valor_unitario_entrada %}$ {{ mov.valor_unitario_entrada }}{% endif %}
+                    </td>
+                    <td style="padding: 2px 2px; text-align: center; border-bottom: 1px solid #f1f5f9; color: {% if mov.total_entrada %}#059669{% else %}#e2e8f0{% endif %}; font-size: 5pt;">
+                        {% if mov.total_entrada %}$ {{ mov.total_entrada }}{% endif %}
+                    </td>
+
+                    <!-- Salidas (rojo) -->
+                    <td style="padding: 2px 2px; text-align: center; border-bottom: 1px solid #f1f5f9; color: {% if mov.cant_salida %}#dc2626{% else %}#e2e8f0{% endif %}; font-size: 5pt;">
+                        {% if mov.cant_salida %}{{ mov.cant_salida }}{% endif %}
+                    </td>
+                    <td style="padding: 2px 2px; text-align: center; border-bottom: 1px solid #f1f5f9; color: {% if mov.valor_unitario_salida %}#dc2626{% else %}#e2e8f0{% endif %}; font-size: 5pt;">
+                        {% if mov.valor_unitario_salida %}$ {{ mov.valor_unitario_salida }}{% endif %}
+                    </td>
+                    <td style="padding: 2px 2px; text-align: center; border-bottom: 1px solid #f1f5f9; color: {% if mov.total_salida %}#dc2626{% else %}#e2e8f0{% endif %}; font-size: 5pt;">
+                        {% if mov.total_salida %}$ {{ mov.total_salida }}{% endif %}
+                    </td>
+
+                    <!-- Saldo y totales (negro) -->
+                    <td style="padding: 2px 2px; text-align: center; border-bottom: 1px solid #f1f5f9; color: #000; font-size: 5pt;">{{ mov.saldo }}</td>
+                    <td style="padding: 2px 2px; text-align: center; border-bottom: 1px solid #f1f5f9; color: #000; font-size: 5pt;">$ {{ mov.promedio }}</td>
+                    <td style="padding: 2px 2px; text-align: center; border-bottom: 1px solid #f1f5f9; color: #000; font-size: 5pt;">$ {{ mov.valor_total }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="13" style="padding: 8px; text-align: center; color: #94a3b8; font-size: 5pt; font-style: italic;">
+                        {% include "pdf_templates/snippets/mensaje_informe_sin_datos.html" %}
+                    </td>
+                </tr>
+                {% endfor %}
+
+                <!-- Fila de Subtotales (por producto) -->
+                <tr style="background: #fafafa;">
+                    <td colspan="4" style="padding: 3px 6px; text-align: right; font-size: 5.5pt; color: #000; font-weight: 600; border-top: 1px solid #e2e8f0;">
+                        Subtotales:
+                    </td>
+                    <td style="padding: 3px 2px; text-align: center; font-size: 5.5pt; color: #059669; font-weight: 600; border-top: 1px solid #e2e8f0;">
+                        {{ producto.subtotal_cant_entradas }}
+                    </td>
+                    <td style="padding: 3px 2px; text-align: center; font-size: 5.5pt; color: #000; border-top: 1px solid #e2e8f0;"></td>
+                    <td style="padding: 3px 2px; text-align: center; font-size: 5.5pt; color: #059669; font-weight: 600; border-top: 1px solid #e2e8f0;">
+                        $ {{ producto.subtotal_valor_entradas }}
+                    </td>
+                    <td style="padding: 3px 2px; text-align: center; font-size: 5.5pt; color: #dc2626; font-weight: 600; border-top: 1px solid #e2e8f0;">
+                        {{ producto.subtotal_cant_salidas }}
+                    </td>
+                    <td style="padding: 3px 2px; text-align: center; font-size: 5.5pt; color: #000; border-top: 1px solid #e2e8f0;"></td>
+                    <td style="padding: 3px 2px; text-align: center; font-size: 5.5pt; color: #dc2626; font-weight: 600; border-top: 1px solid #e2e8f0;">
+                        $ {{ producto.subtotal_valor_salidas }}
+                    </td>
+                    <!-- Saldo Final, Promedio Final, Valor Total Final -->
+                    <td style="padding: 3px 2px; text-align: center; font-size: 5.5pt; color: #1e3a5f; font-weight: 600; border-top: 1px solid #e2e8f0;">
+                        {{ producto.saldo_final }}
+                    </td>
+                    <td style="padding: 3px 2px; text-align: center; font-size: 5.5pt; color: #1e3a5f; font-weight: 600; border-top: 1px solid #e2e8f0;">
+                        $ {{ producto.costo_promedio_final }}
+                    </td>
+                    <td style="padding: 3px 2px; text-align: center; font-size: 5.5pt; color: #1e3a5f; font-weight: 600; border-top: 1px solid #e2e8f0;">
+                        $ {{ producto.valor_total_final }}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div> <!-- Fin bloque producto -->
+    {% endfor %}
+
+    <!-- Fila de Totales (por bodega) - Integrada directamente al final -->
+    <div style="background: linear-gradient(to right, #e2e8f0, #f1f5f9); border-top: 1px solid #d1d5db; padding: 5px 10px;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 6pt;">
+            <tr>
+                <td style="width: 24%; text-align: right; font-weight: 700; color: #1e3a5f; padding-right: 10px;">
+                    Totales {{ bodega.nombre }}:
+                </td>
+                <td style="width: 13%; text-align: center;">
+                    <span style="color: #059669; font-weight: 600;">Cant. Entradas: {{ bodega.total_cant_entradas }}</span>
+                </td>
+                <td style="width: 15%; text-align: center;">
+                    <span style="color: #059669; font-weight: 600;">Total Entradas: $ {{ bodega.total_valor_entradas }}</span>
+                </td>
+                <td style="width: 13%; text-align: center;">
+                    <span style="color: #dc2626; font-weight: 600;">Cant. Salidas: {{ bodega.total_cant_salidas }}</span>
+                </td>
+                <td style="width: 15%; text-align: center;">
+                    <span style="color: #dc2626; font-weight: 600;">Total Salidas: $ {{ bodega.total_valor_salidas }}</span>
+                </td>
+                <td style="width: 20%;"></td>
+            </tr>
+        </table>
+    </div>
+    </div> <!-- Fin contenedor unificado -->
+</div>
+{% empty %}
+<div style="padding: 40px; text-align: center; color: #94a3b8; font-style: italic; font-size: 8pt;">
+    {% include "pdf_templates/snippets/mensaje_informe_sin_datos.html" %}
+</div>
+{% endfor %}
+
+<!-- ========== TARJETAS DE RESUMEN GENERALES ========== -->
+{% if bodegas %}
+<div style="margin-top: 22px;">
+    <table style="width: 100%; border-collapse: collapse;">
+        <tr>
+            {% include "pdf_templates/includes/card_metrica.html" with color="verde" titulo="Total Entradas General" valor=total_general_cant_entradas badge=porcentaje_entradas_general|stringformat:"s"|add:"%" porcentaje_barra=porcentaje_entradas_general ancho="25%" padding_derecha="12px" %}
+
+            {% include "pdf_templates/includes/card_metrica.html" with color="naranja" titulo="Total Salidas General" valor=total_general_cant_salidas badge=porcentaje_salidas_general|stringformat:"s"|add:"%" porcentaje_barra=porcentaje_salidas_general ancho="25%" padding_derecha="12px" %}
+
+            {% include "pdf_templates/includes/card_metrica.html" with color="azul" titulo="Saldo Final General" valor=total_general_cantidad badge=bodegas_badge_fmt porcentaje_barra=100 ancho="25%" padding_derecha="12px" %}
+
+            {% include "pdf_templates/includes/card_metrica.html" with color="violeta" titulo="Transacciones" valor=total_transacciones_general badge="movimientos" porcentaje_barra=100 ancho="25%" padding_derecha="0" %}
+        </tr>
+    </table>
+</div>
+
+<!-- ========== RESUMEN DE DISTRIBUCIÓN - ENTRADAS VS SALIDAS ========== -->
+<div style="margin-top: 22px; background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%); border-radius: 12px; padding: 20px 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; page-break-inside: avoid;">
+    <!-- Header -->
+    <div style="margin-bottom: 18px;">
+        <div style="font-size: 10pt; font-weight: 700; color: #1e3a5f; letter-spacing: 0.3px;">Distribución General de Movimientos</div>
+        <div style="font-size: 7pt; color: #64748b; margin-top: 3px;">Proporción entre entradas y salidas del periodo consolidado</div>
+    </div>
+
+    <!-- Contenido principal con tabla -->
+    <table style="width: 100%; border-collapse: collapse;">
+        <tr>
+            <!-- Gráfico Donut SVG -->
+            <td class="informe-grafico-dona" style="width: 40%; vertical-align: middle; padding: 15px;">
+                <svg viewBox="0 0 100 100" width="140" height="140" style="display: inline-block; transform: rotate(-90deg);">
+                    <!-- Fondo del círculo -->
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="#f1f5f9" stroke-width="12"></circle>
+
+                    <!-- Segmento de Salidas (naranja) - Base completa -->
+                    <circle cx="50" cy="50" r="40" fill="none"
+                            stroke="#fb923c" stroke-width="12"
+                            stroke-dasharray="251.33 0"
+                            stroke-linecap="butt"></circle>
+
+                    <!-- Segmento de Entradas (verde) - Proporción sobre salidas -->
+                    <circle cx="50" cy="50" r="40" fill="none"
+                            stroke="#10b981" stroke-width="12"
+                            stroke-dasharray="{% widthratio porcentaje_entradas_general 100 251.33 %} 251.33"
+                            stroke-linecap="butt"></circle>
+
+                    <!-- Centro blanco -->
+                    <circle cx="50" cy="50" r="30" fill="white"></circle>
+                </svg>
+                <!-- Texto central superpuesto -->
+                <div class="informe-grafico-dona__centro" style="margin-top: -95px; position: relative;">
+                    <div style="font-size: 7pt; color: #94a3b8; font-weight: 500;">Total</div>
+                    <div style="font-size: 14pt; font-weight: 800; color: #1e3a5f; margin-top: 2px;">{{ total_transacciones_general }}</div>
+                    <div style="font-size: 6pt; color: #94a3b8; margin-top: 1px;">movimientos</div>
+                </div>
+                <div style="height: 50px;"></div>
+            </td>
+
+            <!-- Leyenda y estadísticas -->
+            <td style="width: 60%; vertical-align: middle; padding: 10px 15px;">
+                <!-- Card Entradas -->
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+                    <tr>
+                        <td style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-radius: 10px; padding: 12px 16px; border-left: 4px solid #10b981;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 60%; vertical-align: middle;">
+                                        <div style="font-size: 6pt; color: #059669; font-weight: 600; letter-spacing: 0.8px;">Entradas Generales</div>
+                                        <div style="font-size: 13pt; font-weight: 800; color: #047857; margin-top: 3px;">{{ total_general_cant_entradas }}</div>
+                                        <div style="font-size: 6pt; color: #059669; margin-top: 2px;">Valor: $ {{ total_general_valor_entradas }}</div>
+                                    </td>
+                                    <td style="width: 40%; text-align: right; vertical-align: middle;">
+                                        <div style="display: inline-block; background: #10b981; color: white; padding: 6px 12px; border-radius: 20px; font-size: 10pt; font-weight: 700;">
+                                            {{ porcentaje_entradas_general }}%
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Card Salidas -->
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+                    <tr>
+                        <td style="background: linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%); border-radius: 10px; padding: 12px 16px; border-left: 4px solid #f97316;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 60%; vertical-align: middle;">
+                                        <div style="font-size: 6pt; color: #ea580c; font-weight: 600; letter-spacing: 0.8px;">Salidas Generales</div>
+                                        <div style="font-size: 13pt; font-weight: 800; color: #c2410c; margin-top: 3px;">{{ total_general_cant_salidas }}</div>
+                                        <div style="font-size: 6pt; color: #ea580c; margin-top: 2px;">Valor: $ {{ total_general_valor_salidas }}</div>
+                                    </td>
+                                    <td style="width: 40%; text-align: right; vertical-align: middle;">
+                                        <div style="display: inline-block; background: #f97316; color: white; padding: 6px 12px; border-radius: 20px; font-size: 10pt; font-weight: 700;">
+                                            {{ porcentaje_salidas_general }}%
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Barra de proporción visual -->
+                <table style="width: 100%; border-collapse: collapse; margin-top: 8px;">
+                    <tr>
+                        <td style="padding: 0;">
+                            <div style="background: #f1f5f9; border-radius: 6px; height: 10px; overflow: hidden;">
+                                <table style="width: 100%; border-collapse: collapse; height: 10px;">
+                                    <tr>
+                                        <td style="width: {{ porcentaje_entradas_general }}%; background: linear-gradient(90deg, #10b981, #34d399); height: 10px; padding: 0;"></td>
+                                        <td style="width: {{ porcentaje_salidas_general }}%; background: linear-gradient(90deg, #f97316, #fb923c); height: 10px; padding: 0;"></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</div>
+{% endif %}
+
+{% endblock %}

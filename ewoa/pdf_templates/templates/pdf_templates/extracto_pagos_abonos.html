@@ -1,0 +1,95 @@
+{# prettier-ignore #}
+{# @formatter:off #}
+{% extends "pdf_templates/base_informe.html" %}
+{% load number_format %}
+
+{% block title %}Extracto pagos y abonos{% endblock %}
+
+{% block header_informe %}
+<div style="margin-bottom: 0; padding-bottom: 10px; border-bottom: 1px solid #d1d5db;">
+    <table style="width: 100%; border-collapse: collapse; table-layout: fixed;">
+        <tr>
+            <td style="width: 14%; vertical-align: middle;">
+                {% include "pdf_templates/snippets/logo_empresa_slot.html" with logo_h=62 logo_w=62 logo_radius=True %}
+            </td>
+            <td style="width: 72%; text-align: center; vertical-align: middle; padding: 0 8px;">
+                <div style="display: inline-block; background: #e8ecf0; color: #1e3a5f; border: 1px solid #d1d5db; padding: 8px 18px; border-radius: 6px; font-size: 10.5pt; font-weight: 700;">
+                    {{ titulo_informe }}
+                </div>
+            </td>
+            <td style="width: 14%; text-align: right; vertical-align: middle;">
+                <div style="font-size: 8.8pt; font-weight: 700; color: #1e3a5f;">{{ empresa.razon_social }}</div>
+                <div style="font-size: 7.3pt; color: #64748b;">{{ empresa|etiqueta_nit_empresa }}: {{ empresa.nit|default:"N/A"|formato_nit }}</div>
+</td>
+        </tr>
+    </table>
+</div>
+{% endblock %}
+
+{% block content %}
+<div style="border-radius: 6px; overflow: hidden; margin: 10px 0 8px 0; font-size: 7pt; border: 1px solid #e2e8f0;">
+    <table style="width: 100%; border-collapse: collapse; background: #fff;">
+        <tr>
+            <td style="padding: 5px 10px; width: 22%; font-weight: 600; color: #1e3a5f; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">Rango de fechas</td>
+            <td style="padding: 5px 10px; color: #334155; border-bottom: 1px solid #e2e8f0;">{{ filtros.fecha_inicial }} al {{ filtros.fecha_final }}</td>
+        </tr>
+        {% if numero_factura %}
+        <tr>
+            <td style="padding: 5px 10px; font-weight: 600; color: #1e3a5f; background: #f1f5f9;">Factura</td>
+            <td style="padding: 5px 10px; color: #334155;">{{ numero_factura }}</td>
+        </tr>
+        {% endif %}
+    </table>
+</div>
+
+{% if sin_datos %}
+<div style="padding: 16px; text-align: center; color: #64748b; font-size: 8pt; border: 1px dashed #cbd5e1; border-radius: 6px;">
+    {% include "pdf_templates/snippets/mensaje_informe_sin_datos.html" %}
+</div>
+{% else %}
+<div style="border: 1px solid #e2e8f0; border-radius: 4px; overflow: hidden;">
+    <table style="width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 7pt;">
+        <colgroup>
+            <col style="width: 30%;">
+            <col style="width: 13%;">
+            <col style="width: 9%;">
+            <col style="width: 8%;">
+            <col style="width: 12%;">
+            <col style="width: 18%;">
+            <col style="width: 10%;">
+        </colgroup>
+        <thead>
+            <tr style="background: #e8ecf0; color: #374151;">
+                <th style="padding: 6px 4px; text-align: left;">Cliente</th>
+                <th style="padding: 6px 4px; text-align: left;">Factura</th>
+                <th style="padding: 6px 4px; text-align: left;">Prefijo</th>
+                <th style="padding: 6px 4px; text-align: right;">Número</th>
+                <th style="padding: 6px 4px; text-align: center;">Fecha</th>
+                <th style="padding: 6px 4px; text-align: left;">Observaciones</th>
+                <th style="padding: 6px 4px; text-align: right;">Valor</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in filas %}
+            <tr style="border-bottom: 1px solid #e2e8f0; background: #fff;">
+                <td style="padding: 5px 4px;">{{ row.cliente_nit }} {{ row.cliente_desc }}</td>
+                <td style="padding: 5px 4px;">{{ row.factura }} ({{ row.tipo_factura }})</td>
+                <td style="padding: 5px 4px;">{{ row.prefijo }}</td>
+                <td style="padding: 5px 4px; text-align: right;">{{ row.numero_recibo }}</td>
+                <td style="padding: 5px 4px; text-align: center;">{{ row.fecha|date:"d/m/Y" }}</td>
+                <td style="padding: 5px 4px;">
+                    {{ row.observacion|observaciones_impresion }}
+                    {% if row.anulado %}<span style="color:#b91c1c; font-weight:700;"> (Anulado)</span>{% endif %}
+                </td>
+                <td style="padding: 5px 4px; text-align: right;">{{ row.valor|formato_colombiano:2 }}</td>
+            </tr>
+            {% endfor %}
+            <tr class="ext-total-doc" style="background: #e2e8f0; font-weight: 700; color: #1e3a5f; page-break-inside: avoid;">
+                <td colspan="6" style="padding: 8px 4px; text-align: left;">Total valor</td>
+                <td style="padding: 8px 4px; text-align: right;">{{ totales.valor|formato_colombiano:2 }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

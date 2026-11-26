@@ -1,0 +1,8 @@
+{{ cuerpo }}
+
+{% if empresa %}Empresa: {{ empresa }}
+{% endif %}{% if dias_restantes is not None %}Días restantes: {{ dias_restantes }}
+{% endif %}{% if vigencia_hasta %}Vigencia hasta: {{ vigencia_hasta }}
+{% endif %}
+---
+Este es un mensaje automático, por favor no responda a este correo.

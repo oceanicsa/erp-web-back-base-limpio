@@ -1,0 +1,29 @@
+{% if documento.tot_descuento and documento.tot_descuento > 0 %}
+  <div class="info-line totals-line-kv totals-line-kv--muted">
+    <span class="total-lbl">Base Descuento:</span>
+    <span class="total-val">${{ documento_totales_fmt.base_descuento|default:documento_totales_fmt.subtotal_bruto|default:"0" }}</span>
+  </div>
+  <div class="info-line totals-line-kv totals-line-kv--muted">
+    <span class="total-lbl">Descuento:</span>
+    <span class="total-val">${{ documento_totales_fmt.tot_descuento|default:"0" }}</span>
+  </div>
+{% endif %}
+{% if base_imponible_valor and base_imponible_valor > 0 %}
+  <div class="info-line totals-line-kv totals-line-kv--muted">
+    <span class="total-lbl">{% if documento.tot_descuento and documento.tot_descuento > 0 and documento.tot_valor_iva and documento.tot_valor_iva > 0 %}Base IVA:{% else %}Valor Base:{% endif %}</span>
+    <span class="total-val">${{ documento_totales_fmt.base_imponible|default:"0" }}</span>
+  </div>
+{% endif %}
+{% if documento.tot_valor_iva and documento.tot_valor_iva > 0 %}
+  <div class="info-line totals-line-kv totals-line-kv--muted">
+    <span class="total-lbl">Valor IVA:</span>
+    <span class="total-val">${{ documento_totales_fmt.tot_valor_iva|default:"0" }}</span>
+  </div>
+{% endif %}
+{% if documento.tot_valor_inc and documento.tot_valor_inc > 0 %}
+  <div class="info-line totals-line-kv totals-line-kv--muted">
+    <span class="total-lbl">INC:</span>
+    <span class="total-val">${{ documento_totales_fmt.tot_valor_inc|default:"0" }}</span>
+  </div>
+{% endif %}
+{% include "pdf_templates/snippets/tirilla_retenciones_filas_totales.html" %}

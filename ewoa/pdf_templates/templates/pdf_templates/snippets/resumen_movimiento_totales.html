@@ -1,0 +1,27 @@
+{% load number_format %}
+<div style="margin-top: 10px; margin-bottom: 12px; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 7pt;">
+        <tr style="background: #e8ecf0; color: #374151;">
+            <td colspan="2" style="padding: 6px 8px; font-weight: 700;">Total general</td>
+        </tr>
+        <tr style="background: #fff;">
+            <td style="padding: 6px 8px; width: 35%; color: #1e3a5f; font-weight: 600;">Valor</td>
+            <td style="padding: 6px 8px; text-align: right;">{{ totales.valor|formato_colombiano:2 }}</td>
+        </tr>
+        <tr style="background: #f8fafc;">
+            <td style="padding: 6px 8px; color: #1e3a5f; font-weight: 600;">Saldo</td>
+            <td style="padding: 6px 8px; text-align: right;">{{ totales.saldo|formato_colombiano:2 }}</td>
+        </tr>
+        {% if totales.cant_facturas is not None %}
+        <tr style="background: #fff;">
+            <td style="padding: 6px 8px; color: #1e3a5f; font-weight: 600;">Cant. facturas</td>
+            <td style="padding: 6px 8px; text-align: right;">{{ totales.cant_facturas }}</td>
+        </tr>
+        {% elif totales.cant is not None %}
+        <tr style="background: #fff;">
+            <td style="padding: 6px 8px; color: #1e3a5f; font-weight: 600;">Cant. documentos</td>
+            <td style="padding: 6px 8px; text-align: right;">{{ totales.cant }}</td>
+        </tr>
+        {% endif %}
+    </table>
+</div>

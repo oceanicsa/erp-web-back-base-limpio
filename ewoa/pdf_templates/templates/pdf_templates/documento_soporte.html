@@ -1,0 +1,208 @@
+{# prettier-ignore #}
+{# @formatter:off #}
+{% extends "pdf_templates/base.html" %}
+{% load number_format %}
+
+{% block title %}{{ titulo_documento_impresion|default:"Documento Soporte" }} - {{ numero_documento_impresion }}{% endblock %}
+
+{% block content %}
+
+{% block extra_css %}
+<style>
+    @page {
+        size: letter;
+        @bottom-right {
+            content: "Página " counter(page) " de " counter(pages);
+            font-size: 8.5pt;
+            color: #555;
+        }
+    }
+    .items-table {
+        page-break-inside: auto !important;
+    }
+    .items-table tr {
+        page-break-inside: avoid !important;
+        page-break-after: auto !important;
+    }
+    .items-table thead {
+        display: table-header-group;
+    }
+    .items-table tfoot {
+        display: table-footer-group;
+    }
+</style>
+{% endblock %}
+
+<!-- ========== HEADER CON LOGO, TITULO Y INFO DOCUMENTO ========== -->
+<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+    <div style="flex: 0 0 20%; align-self: flex-start;">
+        {% include "pdf_templates/snippets/logo_empresa_slot.html" with logo_h=100 logo_w=100 %}
+    </div>
+
+    <div style="flex: 1; text-align: center; min-width: 0; padding: 0 10px; align-self: flex-start;">
+        <div style="font-size: 9pt; font-weight: bold; margin-bottom: 3px; line-height: 1.3; max-width: 100%; text-align: center; overflow-wrap: break-word; word-wrap: break-word;">
+            {{ titulo_documento_impresion|default:"Documento Soporte en Adquisiciones Efectuadas a No Obligados a Facturar." }}
+        </div>
+    </div>
+
+    <div style="flex: 0 0 30%; text-align: right; align-self: flex-start; margin-top: 10px; font-size: 7.5pt;">
+        <div style="margin-bottom: 3px;"><strong>Número:</strong> {{ numero_documento_impresion }}</div>
+        <div style="margin-bottom: 3px;"><strong>Fecha emisión:</strong> {{ documento.fecha|date:"d/m/Y" }}</div>
+        {% if es_documento_electronico and fecha_validacion_impresion %}
+        <div style="margin-bottom: 3px;"><strong>Fecha validación:</strong> {{ fecha_validacion_impresion }}</div>
+        {% endif %}
+        <div style="margin-bottom: 3px;"><strong>Forma de pago:</strong> {{ forma_de_pago_texto|default:"Contado" }}</div>
+    </div>
+</div>
+
+{% if mostrar_resolucion_dian and resolucion_dian_texto %}
+<div style="border: 1px solid #bdc3c7; margin-bottom: 8px;">
+    <div style="background-color: #e8ecf0; color: #374151; padding: 4px 8px; font-weight: bold; font-size: 8pt;">
+        Resolución DIAN
+    </div>
+    <div style="padding: 6px; font-size: 7pt; line-height: 1.4;">
+        {{ resolucion_dian_texto }}
+    </div>
+</div>
+{% elif mostrar_resolucion_dian and resolucion %}
+<div style="border: 1px solid #bdc3c7; margin-bottom: 8px;">
+    <div style="background-color: #e8ecf0; color: #374151; padding: 4px 8px; font-weight: bold; font-size: 8pt;">
+        Resolución DIAN
+    </div>
+    <div style="padding: 6px; font-size: 7pt; line-height: 1.4;">
+        <strong>Nº Resolución:</strong> {{ resolucion.numero_resolucion }}
+        <strong>Prefijo:</strong> {{ resolucion.prefijo }}
+        <strong>Consecutivo:</strong> {{ resolucion.desde }} hasta {{ resolucion.hasta }}
+        <strong>Fecha:</strong> {{ resolucion.fecha_desde|date:"Y-m-d" }} hasta {{ resolucion.fecha_hasta|date:"Y-m-d" }}
+    </div>
+</div>
+{% endif %}
+
+<!-- ========== VENDEDOR (TERCERO) ========== -->
+<div style="border: 1px solid #bdc3c7; margin-bottom: 8px;">
+    <div style="background-color: #e8ecf0; color: #374151; padding: 4px 8px; font-weight: bold; font-size: 8.5pt;">Datos del Vendedor</div>
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 6px; font-size: 7pt;">
+        <div><strong>Razón social/Nombre:</strong> {{ adquiriente.razon_social|default:"" }}</div>
+        <div><strong>NIT/CC:</strong> {{ adquiriente.identificacion|default:"0" }}</div>
+        <div><strong>Dirección:</strong> {{ adquiriente.direccion|default:"N/A" }}</div>
+        <div><strong>Teléfono:</strong> {{ adquiriente.telefono|default:"N/A" }}</div>
+        <div><strong>Email:</strong> {{ adquiriente.email|default:"N/A" }}</div>
+        <div><strong>Ciudad:</strong> {{ adquiriente.ciudad|default:"N/A" }}</div>
+    </div>
+</div>
+
+<!-- ========== ADQUIRIENTE (EMPRESA) ========== -->
+<div style="border: 1px solid #bdc3c7; margin-bottom: 8px;">
+    <div style="background-color: #e8ecf0; color: #374151; padding: 4px 8px; font-weight: bold; font-size: 8.5pt;">Datos del Adquiriente</div>
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 6px; font-size: 7pt;">
+        <div><strong>Razón social/Nombre:</strong> {{ empresa.razon_social|default:"N/A" }}</div>
+        <div><strong>{{ empresa|etiqueta_nit_empresa }}:</strong> {{ empresa.nit|default:"N/A"|formato_nit }}</div>
+        <div><strong>Dirección:</strong> {{ empresa.direccion|default:"" }}</div>
+        <div><strong>Teléfono:</strong> {{ empresa.telefono|default:"" }}</div>
+        <div><strong>Email:</strong> {{ empresa.email|default:"" }}</div>
+        {% if empresa.responsabilidad %}
+        <div><strong>Responsabilidad:</strong> {{ empresa.responsabilidad }}</div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- ========== TABLA DE ITEMS ========== -->
+<table class="items-table" style="width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 7pt;">
+    <thead>
+        <tr style="background-color: #e8ecf0; color: #374151; font-weight: bold;">
+            <th style="padding: 4px 3px; text-align: center; border: 1px solid #d1d5db; width: 8%;">Bod</th>
+            <th style="padding: 4px 3px; text-align: left; border: 1px solid #d1d5db; width: 12%;">Producto</th>
+            <th style="padding: 4px 3px; text-align: left; border: 1px solid #d1d5db; width: 35%;">Descripcion</th>
+            <th style="padding: 4px 3px; text-align: right; border: 1px solid #d1d5db; width: 12%;">Cantidad</th>
+            <th style="padding: 4px 3px; text-align: right; border: 1px solid #d1d5db; width: 16%;">Vr. Unitario</th>
+            <th style="padding: 4px 3px; text-align: right; border: 1px solid #d1d5db; width: 17%;">Valor Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td style="padding: 3px; text-align: center; border: 1px solid #bdc3c7;">{{ item.bodega.codigo|default:"01" }}</td>
+            <td style="padding: 3px; border: 1px solid #bdc3c7;">{{ item.producto.codigo|default:"-" }}</td>
+            <td style="padding: 3px; border: 1px solid #bdc3c7;">{{ item.producto.descripcion }}</td>
+            <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">{{ item.cantidad_fmt }}</td>
+            <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">{{ item.precio_unitario_fmt }}</td>
+            <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7; font-weight: bold;">{{ item.tot_gran_total_fmt }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div style="display: flex; gap: 10px; margin-bottom: 10px;">
+    <div style="flex: 1; border: 1px solid #bdc3c7;">
+        {% if impuestos %}
+        <div style="margin-bottom: 12px; border-bottom: 1px solid #bdc3c7;">
+            <div style="background-color: #e8ecf0; color: #374151; padding: 4px 8px; font-weight: bold; font-size: 8.5pt;">
+                Impuestos
+            </div>
+            <div style="padding: 6px;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 7pt;">
+                <thead style="background-color: #f1f5f9; color: #374151;">
+                    <tr>
+                        <th style="padding: 3px; text-align: left; border: 1px solid #7f8c8d;">Tipo de Impuestos</th>
+                        <th style="padding: 3px; text-align: right; border: 1px solid #7f8c8d;">Monto Base</th>
+                        <th style="padding: 3px; text-align: right; border: 1px solid #7f8c8d;">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for impuesto in impuestos %}
+                    <tr>
+                        <td style="padding: 3px; border: 1px solid #bdc3c7;">{{ impuesto.nombre }}: {{ impuesto.porcentaje_fmt }}%</td>
+                        <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">${{ impuesto.base_fmt }}</td>
+                        <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">${{ impuesto.total_fmt }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+        </div>
+        {% endif %}
+        {% include "pdf_templates/snippets/retenciones_bloque.html" %}
+        <div style="background-color: #e8ecf0; color: #374151; padding: 4px 8px; font-weight: bold; font-size: 8.5pt;">Observaciones</div>
+        <div style="padding: 6px; font-size: 7pt; min-height: 60px;">
+            {{ documento.observaciones|default:""|observaciones_impresion }}
+        </div>
+    </div>
+
+    <div style="flex: 1; border: 1px solid #bdc3c7;">
+        <div style="background-color: #e8ecf0; color: #374151; padding: 4px 8px; font-weight: bold; font-size: 8.5pt;">Totales</div>
+        <div style="padding: 6px; font-size: 8pt;">
+            {% include "pdf_templates/snippets/totales_documento_filas.html" %}
+        </div>
+    </div>
+</div>
+
+{% if documento_referenciado and documento_referenciado.activo %}
+<div style="border: 1px solid #bdc3c7; margin-bottom: 8px; padding: 6px; font-size: 7pt;">
+    <div style="font-weight: bold; margin-bottom: 4px;">Documento referenciado</div>
+    {% if documento_referenciado.sin_referencia %}
+    <div>Sin Documento Referenciado</div>
+    {% else %}
+    <div><strong>Número:</strong> {{ documento_referenciado.numero }}</div>
+    {% if documento_referenciado.codigo %}
+    <div style="word-break: break-all;"><strong>{{ documento_referenciado.codigo_etiqueta }}:</strong> {{ documento_referenciado.codigo }}</div>
+    {% endif %}
+    {% if documento_referenciado.fecha %}
+    <div><strong>Fecha:</strong> {{ documento_referenciado.fecha }}</div>
+    {% endif %}
+    {% endif %}
+</div>
+{% endif %}
+
+{% if es_documento_electronico and cufe %}
+<div style="border: 1px solid #bdc3c7; margin-bottom: 8px; padding: 6px; font-size: 7pt; word-break: break-all;">
+    <strong>{{ etiqueta_codigo_unico|default:"CUDS" }}:</strong> {{ cufe }}
+</div>
+{% endif %}
+
+<div style="border: 1px solid #bdc3c7; margin-bottom: 5px;">
+    <div style="padding: 4px 8px; font-size: 7pt;">
+        <strong>Usuario que elaboró Documento:</strong> {{ usuario_elaboro|default:"Administrador Sistema" }}
+    </div>
+</div>
+
+{% endblock %}

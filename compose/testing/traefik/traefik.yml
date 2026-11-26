@@ -1,0 +1,99 @@
+log:
+  level: WARN
+
+entryPoints:
+  web:
+    address: ":80"
+  web-secure:
+    address: ":443"
+
+certificatesResolvers:
+  letsencrypt:
+    acme:
+      email: "spineda@oceanicsa.com"
+      storage: /etc/traefik/acme/acme.json
+      httpChallenge:
+        entryPoint: web
+
+http:
+  middlewares:
+    testing-ratelimit:
+      rateLimit:
+        average: 30
+        burst: 60
+
+    # Más estricto que el del ERP: este tráfico viene de asistentes de IA que
+    # reintentan solos. El límite fino por token y por empresa vive en la
+    # aplicación; este es solo la primera barrera.
+    mcp-ratelimit:
+      rateLimit:
+        average: 10
+        burst: 20
+
+  routers:
+    static-router:
+      rule: "PathPrefix(`/static/`) || PathPrefix(`/media/`)"
+      entryPoints:
+        - web
+      service: nginx
+      priority: 10
+
+    # El endpoint MCP y su metadata de descubrimiento van a su propio contenedor.
+    # El servidor de autorización (/oauth/*) se queda en el ERP a propósito: la
+    # pantalla de consentimiento reutiliza la sesión del usuario.
+    mcp-router:
+      rule: "Host(`mcp-testing.pymesoftware.co`) && !HeadersRegexp(`Content-Encoding`, `(?i)(^|,|[[:space:]])br([[:space:]]|,|$)`)"
+      entryPoints:
+        - web
+      service: mcp
+      middlewares:
+        - mcp-ratelimit
+      priority: 20
+
+    mcp-oceanic-router:
+      rule: "Host(`mcp-oceanic-testing.pymesoftware.co`) && !HeadersRegexp(`Content-Encoding`, `(?i)(^|,|[[:space:]])br([[:space:]]|,|$)`)"
+      entryPoints:
+        - web
+      service: mcp-oceanic
+      middlewares:
+        - mcp-ratelimit
+      priority: 20
+
+    app-router:
+      rule: "PathPrefix(`/`) && !HeadersRegexp(`Content-Encoding`, `(?i)(^|,|[[:space:]])br([[:space:]]|,|$)`)"
+      entryPoints:
+        - web
+      service: django
+      middlewares:
+        - testing-ratelimit
+      priority: 1
+
+  services:
+    django:
+      loadBalancer:
+        servers:
+          - url: http://django:8085 # Uvicorn corre en puerto 8085
+        passHostHeader: true
+
+    mcp:
+      loadBalancer:
+        servers:
+          - url: http://mcp:8086
+        passHostHeader: true
+
+    mcp-oceanic:
+      loadBalancer:
+        servers:
+          - url: http://mcp-oceanic:8087
+        passHostHeader: true
+
+    nginx:
+      loadBalancer:
+        servers:
+          - url: http://nginx:80
+        passHostHeader: true
+
+providers:
+  file:
+    filename: /etc/traefik/traefik.yml
+    watch: true

@@ -1,0 +1,25 @@
+Hola {{ nombre_usuario }},
+
+Te damos la bienvenida a Unno de Oceanic Software Empresarial.
+
+Tu usuario fue creado para la empresa:
+
+{{ empresa }}
+
+Datos de acceso
+Correo: {{ correo }}
+
+
+Para activar tu cuenta y crear tu contraseña, ingresa al siguiente enlace:
+
+{{ reset_url }}
+
+Este enlace estará disponible durante las próximas 4 horas.
+
+Una vez configures tu contraseña podrás acceder normalmente a la plataforma.
+
+Si no reconoces esta creación de usuario, por favor contacta al administrador de tu empresa.
+
+Saludos,
+Equipo Unno
+Oceanic Software Empresarial

@@ -1,0 +1,468 @@
+# Build de imagen Django, push a DigitalOcean Container Registry y despliegue por SSH a EC2
+# usando `docker compose pull` (sin git pull ni docker build en el servidor).
+#
+# Flujo Azure: checkout → (pytest opcional) → limpieza local → build+push DOCR → SSH remoto.
+# Flujo remoto: scripts/azure-pipelines-deploy-remote.sh (pull de imágenes, up -d, migraciones opcionales).
+#
+# Clave SSH: Library - Secure files; el nombre debe coincidir con `inputs.secureFile`.
+#
+# Variables en Azure DevOps (resumen):
+#   Obligatorias (despliegue):
+#     DEPLOY_SSH_HOST, DEPLOY_SSH_USER, DEPLOY_PATH
+#     DOCR_TOKEN                    (secreto; PAT de DigitalOcean con acceso al registry)
+#   Opcionales:
+#     DOCR_IMAGE_REPO_NAME          (defecto: erp-web-back, mismo nombre que la carpeta del repo;
+#                                   sobreescribible en Azure si el nombre del repo en DO difiere)
+#     DOCR_REGISTRY_NAMESPACE        (defecto: aicont-oceanic; no cambiar salvo política DO)
+#     DOCR_IMAGE_REPOSITORY         (override raro): ruta completa namespace/repo sin host; debe
+#                                   empezar por el mismo namespace que DOCR_REGISTRY_NAMESPACE
+#     DOCR_REGISTRY_HOST            (defecto: registry.digitalocean.com)
+#     DOCKER_BUILD_EXTRA_ARGS       (defecto: --no-cache --progress=plain; vacío para build con cache)
+#     DJANGO_DOCKERFILE             (defecto: compose/testing/django/Dockerfile)
+#     DO_PUSH_STABLE_TAG            (defecto: true; también empuja :stable)
+#     DEPLOY_USE_REGISTRY_IMAGES    (defecto: true; false = flujo legacy git+build)
+#     DEPLOY_COMPOSE_FILE           (defecto: testing.yml:compose/deploy/testing.registry.override.yml)
+#     DEPLOY_IMAGE_TAG              (normalmente no fijar; por defecto = Build.BuildId)
+#     DEPLOY_PULL_SERVICES          (defecto: django)
+#     DEPLOY_REGISTRY_LOGIN         (defecto: false; true ejecuta docker login en EC2 usando DOCR_TOKEN)
+#     DEPLOY_GIT_BRANCH, DEPLOY_RUN_GIT_PULL (solo si DEPLOY_USE_REGISTRY_IMAGES=false)
+#     RUN_DB_MIGRATIONS, RUN_TENANT_MIGRATIONS, DEPLOY_MIGRATE_WAIT_SECONDS
+#     RUN_UNIT_TESTS, PROJECT_SUBPATH, TESTING_COMPOSE_FILE, TESTING_COMPOSE_PROJECT
+#     DEPLOY_USE_TMUX, DEPLOY_TMUX_TARGET, DEPLOY_TMUX_WAIT_MAX_SECONDS
+#     DEPLOY_COMPOSE_LOGS_FOLLOW, DEPLOY_LOGS_SERVICES
+#
+# En el EC2, en DEPLOY_PATH/.env (o variables de entorno del usuario SSH), define al menos:
+#   DJANGO_REGISTRY_IMAGE=registry.digitalocean.com/aicont-oceanic/erp-web-back
+# El tag lo exporta el pipeline como DEPLOY_IMAGE_TAG en el mismo proceso de deploy.
+
+# Push a `dev`  → no dispara este pipeline (checks en GitHub Actions).
+# Push a `main` → pytest (testing.ci.yml) → build/push DOCR → deploy SSH.
+# Sin CI en cada PR (evita fallos de validación de PR con el mismo YAML).
+trigger:
+  branches:
+    include:
+      - main
+
+pr: none
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  PROJECT_SUBPATH: ""
+  DOCR_REGISTRY_HOST: registry.digitalocean.com
+  DOCR_REGISTRY_NAMESPACE: aicont-oceanic
+  DOCR_IMAGE_REPO_NAME: erp-web-back
+  DOCR_IMAGE_REPOSITORY: ""
+  DOCKER_BUILD_EXTRA_ARGS: "--no-cache --progress=plain"
+  DJANGO_DOCKERFILE: compose/testing/django/Dockerfile
+  DO_PUSH_STABLE_TAG: true
+  DEPLOY_USE_REGISTRY_IMAGES: true
+  DEPLOY_COMPOSE_FILE: "testing.yml:compose/deploy/testing.registry.override.yml"
+  DEPLOY_GIT_BRANCH: main
+  DEPLOY_RUN_GIT_PULL: false
+  DEPLOY_PULL_SERVICES: django
+  DEPLOY_REGISTRY_LOGIN: true
+  DEPLOY_SSH_HOST: 3.140.167.13
+  DEPLOY_SSH_USER: ubuntu
+  DEPLOY_PATH: /home/ubuntu/apps/erp-web-back
+  RUN_UNIT_TESTS: true
+  # Stack aislado versionado (testing.ci.yml); no RDS ni host.docker.internal.
+  TESTING_COMPOSE_FILE: testing.ci.yml
+  TESTING_COMPOSE_PROJECT: erp-web-back-ci
+  PYTEST_ADDOPTS: "--ds=config.settings.test --reuse-db --tb=short --disable-warnings -p no:sugar -q"
+  RUN_DB_MIGRATIONS: false
+  RUN_TENANT_MIGRATIONS: true
+  DEPLOY_MIGRATE_WAIT_SECONDS: 15
+  DEPLOY_USE_TMUX: false
+  DEPLOY_TMUX_TARGET: "erp_web:erp_back_PRODUCCION"
+  DEPLOY_TMUX_WAIT_MAX_SECONDS: 3600
+  DEPLOY_COMPOSE_LOGS_FOLLOW: false
+  DEPLOY_LOGS_SERVICES: "django"
+  # Vacío = Azure usa Build.BuildId en build y en SSH (ver scripts).
+  DEPLOY_IMAGE_TAG: ""
+  # ── Notificación por correo ──────────────────────────────────────────────
+  # Activar con NOTIFY_EMAIL_ENABLED=true y definir NOTIFY_EMAIL_TO.
+  # Usa el mismo servidor de correo Oceanic que usa el backend (apiaws.oceanicsa.com).
+  NOTIFY_EMAIL_ENABLED: true
+  NOTIFY_EMAIL_TO: "tpineda@oceanicsa.com, dosorio@oceanicsa.com"
+  NOTIFY_OCEANIC_API_KEY: "CVDJdTJ7yGZI2BcdBw9QMCkApkGTuQ3qzgZx2wa0"
+
+steps:
+  - checkout: self
+    displayName: "Checkout (referencia del commit en Azure)"
+
+  - script: |
+      echo "##vso[task.setvariable variable=PIPELINE_START_EPOCH]$(date +%s)"
+      echo "##vso[task.setvariable variable=TESTS_RESULT]omitido"
+      echo "##vso[task.setvariable variable=BUILD_RESULT]omitido"
+      echo "##vso[task.setvariable variable=DEPLOY_RESULT]omitido"
+    displayName: "Inicializar variables de notificación"
+
+  - script: |
+      set -euo pipefail
+      TESTS_STEP_STATUS=fallido
+      trap 'echo "##vso[task.setvariable variable=TESTS_RESULT]${TESTS_STEP_STATUS}"' EXIT
+      SRC="${BUILD_SOURCESDIRECTORY:?}"
+      if [ -n "${PROJECT_SUBPATH:-}" ]; then SRC="${SRC}/${PROJECT_SUBPATH}"; fi
+      cd "$SRC"
+      COMPOSE_FILE="${TESTING_COMPOSE_FILE:-testing.ci.yml}"
+      COMPOSE_PROJECT="${TESTING_COMPOSE_PROJECT:-erp-web-back-ci}-${BUILD_BUILDID:-local}"
+      test -f "$COMPOSE_FILE" || {
+        echo "No está ${COMPOSE_FILE} en ${SRC}. Ajusta TESTING_COMPOSE_FILE."
+        exit 1
+      }
+
+      sudo swapoff -a || true
+      sudo fallocate -l 8G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=8192
+      sudo chmod 600 /swapfile
+      sudo mkswap /swapfile
+      sudo swapon /swapfile
+
+      if docker compose version >/dev/null 2>&1; then DC="docker compose"; else DC="docker-compose"; fi
+      echo "CI compose: -f ${COMPOSE_FILE} -p ${COMPOSE_PROJECT}"
+      $DC -f "$COMPOSE_FILE" -p "$COMPOSE_PROJECT" down -v || true
+      $DC -f "$COMPOSE_FILE" -p "$COMPOSE_PROJECT" up -d postgres redis --wait
+      $DC -f "$COMPOSE_FILE" -p "$COMPOSE_PROJECT" build --pull django
+      $DC -f "$COMPOSE_FILE" -p "$COMPOSE_PROJECT" run --rm --no-deps django \
+        bash /app/scripts/testing-ci-bootstrap.sh
+      $DC -f "$COMPOSE_FILE" -p "$COMPOSE_PROJECT" run --rm --no-deps django \
+        pytest ewoa/ -o "addopts=${PYTEST_ADDOPTS}"
+      TESTS_STEP_STATUS=exitoso
+    displayName: "Pruebas unitarias (testing.ci.yml aislado + pytest)"
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'), ne(variables['RUN_UNIT_TESTS'], 'false'))
+    env:
+      PROJECT_SUBPATH: $(PROJECT_SUBPATH)
+      TESTING_COMPOSE_FILE: $(TESTING_COMPOSE_FILE)
+      TESTING_COMPOSE_PROJECT: $(TESTING_COMPOSE_PROJECT)
+      PYTEST_ADDOPTS: $(PYTEST_ADDOPTS)
+      BUILD_BUILDID: $(Build.BuildId)
+
+  - script: |
+      set -euo pipefail
+      SRC="${BUILD_SOURCESDIRECTORY:?}"
+      if [ -n "${PROJECT_SUBPATH:-}" ]; then SRC="${SRC}/${PROJECT_SUBPATH}"; fi
+      COMPOSE_FILE="${TESTING_COMPOSE_FILE:-testing.ci.yml}"
+      COMPOSE_PROJECT="${TESTING_COMPOSE_PROJECT:-erp-web-back-ci}-${BUILD_BUILDID:-local}"
+      if [ ! -f "${SRC}/${COMPOSE_FILE}" ]; then
+        echo "Sin ${COMPOSE_FILE} en ${SRC}, se omite docker compose down."
+        exit 0
+      fi
+      cd "$SRC"
+      if docker compose version >/dev/null 2>&1; then DC="docker compose"; else DC="docker-compose"; fi
+      $DC -f "$COMPOSE_FILE" -p "$COMPOSE_PROJECT" down -v || true
+    displayName: "Limpiar contenedores de prueba"
+    condition: and(always(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    env:
+      PROJECT_SUBPATH: $(PROJECT_SUBPATH)
+      TESTING_COMPOSE_FILE: $(TESTING_COMPOSE_FILE)
+      TESTING_COMPOSE_PROJECT: $(TESTING_COMPOSE_PROJECT)
+      BUILD_BUILDID: $(Build.BuildId)
+
+  - script: |
+      set -euo pipefail
+      BUILD_STEP_STATUS=fallido
+      trap 'echo "##vso[task.setvariable variable=BUILD_RESULT]${BUILD_STEP_STATUS}"' EXIT
+      SRC="${BUILD_SOURCESDIRECTORY:?}"
+      if [ -n "${PROJECT_SUBPATH:-}" ]; then SRC="${SRC}/${PROJECT_SUBPATH}"; fi
+      cd "$SRC"
+      : "${DOCR_TOKEN:?Definir DOCR_TOKEN (secreto) en variables del pipeline}"
+      REG_HOST="${DOCR_REGISTRY_HOST:-registry.digitalocean.com}"
+      NS="${DOCR_REGISTRY_NAMESPACE:-aicont-oceanic}"
+      if [ -n "${DOCR_IMAGE_REPOSITORY:-}" ]; then
+        REPO_PATH="${DOCR_IMAGE_REPOSITORY}"
+      else
+        REPO_NAME="${DOCR_IMAGE_REPO_NAME:-erp-web-back}"
+        REPO_PATH="${NS}/${REPO_NAME}"
+      fi
+      case "$REPO_PATH" in "${NS}"/*) ;; *)
+        echo "La imagen debe vivir bajo ${NS}/ (política del registry). Valor: ${REPO_PATH}"
+        exit 1
+      esac
+
+      DF="${DJANGO_DOCKERFILE:-compose/testing/django/Dockerfile}"
+      test -f "$DF" || { echo "No existe Dockerfile ${DF}"; exit 1; }
+
+      echo "Docker: login en ${REG_HOST}..."
+      printf '%s' "$DOCR_TOKEN" | docker login "$REG_HOST" -u "$DOCR_TOKEN" --password-stdin
+
+      IMAGE_BASE="${REG_HOST}/${REPO_PATH}"
+      if [ -n "${DEPLOY_IMAGE_TAG:-}" ]; then
+        TAG="${DEPLOY_IMAGE_TAG}"
+      else
+        TAG="${AZURE_BUILD_ID:?AZURE_BUILD_ID no definido (Build.BuildId)}"
+      fi
+      FULL="${IMAGE_BASE}:${TAG}"
+
+      echo "Docker: build ${FULL} (contexto ., dockerfile ${DF})..."
+      # shellcheck disable=SC2086
+      docker build ${DOCKER_BUILD_EXTRA_ARGS:-} -f "$DF" -t "$FULL" .
+
+      echo "Docker: push ${FULL}"
+      docker push "$FULL"
+
+      PUSH_STABLE="${DO_PUSH_STABLE_TAG:-true}"
+      if [ "$PUSH_STABLE" = "true" ] || [ "$PUSH_STABLE" = "True" ]; then
+        STABLE="${IMAGE_BASE}:stable"
+        echo "Docker: tag + push ${STABLE}"
+        docker tag "$FULL" "$STABLE"
+        docker push "$STABLE"
+      fi
+      BUILD_STEP_STATUS=exitoso
+    displayName: "Docker build y push (DigitalOcean Registry)"
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'), ne(variables['DEPLOY_USE_REGISTRY_IMAGES'], 'false'))
+    env:
+      PROJECT_SUBPATH: $(PROJECT_SUBPATH)
+      DOCR_TOKEN: $(DOCR_TOKEN)
+      DOCR_REGISTRY_HOST: $(DOCR_REGISTRY_HOST)
+      DOCR_REGISTRY_NAMESPACE: $(DOCR_REGISTRY_NAMESPACE)
+      DOCR_IMAGE_REPO_NAME: $(DOCR_IMAGE_REPO_NAME)
+      DOCR_IMAGE_REPOSITORY: $(DOCR_IMAGE_REPOSITORY)
+      DOCKER_BUILD_EXTRA_ARGS: $(DOCKER_BUILD_EXTRA_ARGS)
+      DJANGO_DOCKERFILE: $(DJANGO_DOCKERFILE)
+      DO_PUSH_STABLE_TAG: $(DO_PUSH_STABLE_TAG)
+      DEPLOY_IMAGE_TAG: $(DEPLOY_IMAGE_TAG)
+      AZURE_BUILD_ID: $(Build.BuildId)
+
+  - task: DownloadSecureFile@1
+    name: sshKey
+    displayName: "Descargar clave SSH (.pem)"
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    inputs:
+      secureFile: "ewo-llave.pem"
+
+  - script: |
+      set -euo pipefail
+      DEPLOY_STEP_STATUS=fallido
+      trap 'echo "##vso[task.setvariable variable=DEPLOY_RESULT]${DEPLOY_STEP_STATUS}"' EXIT
+      : "${DEPLOY_SSH_HOST:?Definir DEPLOY_SSH_HOST}"
+      : "${DEPLOY_SSH_USER:?Definir DEPLOY_SSH_USER}"
+      : "${DEPLOY_PATH:?Definir DEPLOY_PATH}"
+      : "${SSH_KEY_PATH:?DownloadSecureFile no expuso la ruta de la clave}"
+      : "${AZURE_BUILD_ID:?AZURE_BUILD_ID (Build.BuildId) no disponible}"
+      chmod 600 "$SSH_KEY_PATH"
+      if [ -n "${DEPLOY_IMAGE_TAG:-}" ]; then
+        IMG_TAG="${DEPLOY_IMAGE_TAG}"
+      else
+        IMG_TAG="${AZURE_BUILD_ID}"
+      fi
+      echo "Deploy SSH → ${DEPLOY_SSH_USER}@${DEPLOY_SSH_HOST} path=${DEPLOY_PATH} image_tag=${IMG_TAG}"
+
+      COMPOSE_FILE="${DEPLOY_COMPOSE_FILE:-testing.yml:compose/deploy/testing.registry.override.yml}"
+      GIT_BRANCH="${DEPLOY_GIT_BRANCH:-main}"
+      RUN_GIT="${DEPLOY_RUN_GIT_PULL:-false}"
+      RUN_DB_MIGRATIONS="${RUN_DB_MIGRATIONS:-false}"
+      RUN_TENANT_MIGRATIONS="${RUN_TENANT_MIGRATIONS:-false}"
+      DEPLOY_MIGRATE_WAIT_SECONDS="${DEPLOY_MIGRATE_WAIT_SECONDS:-15}"
+      USE_REG="${DEPLOY_USE_REGISTRY_IMAGES:-true}"
+      REG_HOST="${DOCR_REGISTRY_HOST:-registry.digitalocean.com}"
+      NS="${DOCR_REGISTRY_NAMESPACE:-aicont-oceanic}"
+      REPO_NAME="${DOCR_IMAGE_REPO_NAME:-erp-web-back}"
+      DJANGO_REGISTRY_IMAGE="${REG_HOST}/${NS}/${REPO_NAME}"
+      echo "Imagen Django: ${DJANGO_REGISTRY_IMAGE}:${IMG_TAG}"
+      mkdir -p ~/.ssh
+      ssh-keyscan -H "$DEPLOY_SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+      SRC="${BUILD_SOURCESDIRECTORY:?}"
+      if [ -n "${PROJECT_SUBPATH:-}" ]; then SRC="${SRC}/${PROJECT_SUBPATH}"; fi
+      REMOTE_SCRIPT="${SRC}/scripts/azure-pipelines-deploy-remote.sh"
+      test -f "$REMOTE_SCRIPT" || { echo "No existe ${REMOTE_SCRIPT} (¿PROJECT_SUBPATH mal?)"; exit 1; }
+
+      SSH_OPTS=(-i "$SSH_KEY_PATH" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=30)
+      echo "Probando SSH..."
+      ssh "${SSH_OPTS[@]}" "${DEPLOY_SSH_USER}@${DEPLOY_SSH_HOST}" "echo OK-ssh DEPLOY_PATH=${DEPLOY_PATH}"
+
+      USE_TMUX="${DEPLOY_USE_TMUX:-false}"
+      TMUX_TARGET="${DEPLOY_TMUX_TARGET:-erp_web:erp_back_PRODUCCION}"
+      TMUX_MAX="${DEPLOY_TMUX_WAIT_MAX_SECONDS:-3600}"
+
+      ssh_env_common="DEPLOY_PATH='${DEPLOY_PATH}' COMPOSE_FILE='${COMPOSE_FILE}' GIT_BRANCH='${GIT_BRANCH}' DEPLOY_RUN_GIT_PULL='${RUN_GIT}' RUN_DB_MIGRATIONS='${RUN_DB_MIGRATIONS}' RUN_TENANT_MIGRATIONS='${RUN_TENANT_MIGRATIONS}' DEPLOY_MIGRATE_WAIT_SECONDS='${DEPLOY_MIGRATE_WAIT_SECONDS}' DEPLOY_COMPOSE_LOGS_FOLLOW='${DEPLOY_COMPOSE_LOGS_FOLLOW}' DEPLOY_LOGS_SERVICES='${DEPLOY_LOGS_SERVICES}' DEPLOY_USE_REGISTRY_IMAGES='${USE_REG}' DEPLOY_IMAGE_TAG='${IMG_TAG}' DJANGO_REGISTRY_IMAGE='${DJANGO_REGISTRY_IMAGE}' DEPLOY_PULL_SERVICES='${DEPLOY_PULL_SERVICES}' DEPLOY_REGISTRY_LOGIN='${DEPLOY_REGISTRY_LOGIN}' DOCR_REGISTRY_HOST='${DOCR_REGISTRY_HOST}'"
+
+      echo "Sincronizando compose/deploy y scripts al servidor..."
+      ssh "${SSH_OPTS[@]}" "${DEPLOY_SSH_USER}@${DEPLOY_SSH_HOST}" "mkdir -p '${DEPLOY_PATH}/compose/deploy' '${DEPLOY_PATH}/scripts'"
+      scp "${SSH_OPTS[@]}" "${SRC}/compose/deploy/"*.yml \
+        "${DEPLOY_SSH_USER}@${DEPLOY_SSH_HOST}:${DEPLOY_PATH}/compose/deploy/"
+      scp "${SSH_OPTS[@]}" "$REMOTE_SCRIPT" \
+        "${DEPLOY_SSH_USER}@${DEPLOY_SSH_HOST}:${DEPLOY_PATH}/scripts/azure-pipelines-deploy-remote.sh"
+      ssh "${SSH_OPTS[@]}" "${DEPLOY_SSH_USER}@${DEPLOY_SSH_HOST}" \
+        "sed -i 's/\r$//' '${DEPLOY_PATH}/scripts/azure-pipelines-deploy-remote.sh' '${DEPLOY_PATH}/compose/deploy/'*.yml 2>/dev/null || true"
+
+      TOKEN_EXPORT=""
+      if [ "$USE_REG" = "true" ] || [ "$USE_REG" = "True" ]; then
+        if [ -n "${DOCR_TOKEN:-}" ]; then
+          q_tok=$(printf %q "$DOCR_TOKEN")
+          TOKEN_EXPORT=" DOCR_TOKEN=${q_tok}"
+        elif [ "${DEPLOY_REGISTRY_LOGIN:-false}" = "true" ] || [ "${DEPLOY_REGISTRY_LOGIN:-false}" = "True" ]; then
+          echo "ERROR: DEPLOY_REGISTRY_LOGIN=true pero DOCR_TOKEN está vacío en variables del pipeline."
+          exit 1
+        else
+          echo "##vso[task.logissue type=warning]DOCR_TOKEN no definido: la EC2 debe tener docker login en registry.digitalocean.com"
+        fi
+      fi
+
+      REMOTE_DEPLOY_SCRIPT="${DEPLOY_PATH}/scripts/azure-pipelines-deploy-remote.sh"
+
+      if [ "$USE_TMUX" != "true" ] && [ "$USE_TMUX" != "True" ]; then
+        echo "Despliegue directo (sin tmux)..."
+        ssh "${SSH_OPTS[@]}" "${DEPLOY_SSH_USER}@${DEPLOY_SSH_HOST}" \
+          "${ssh_env_common}${TOKEN_EXPORT} bash '${REMOTE_DEPLOY_SCRIPT}'"
+        DEPLOY_STEP_STATUS=exitoso
+        exit $?
+      fi
+
+      BOOT_LOCAL="${SRC}/scripts/azure-pipelines-tmux-bootstrap.sh"
+      test -f "$BOOT_LOCAL" || { echo "Falta ${BOOT_LOCAL}"; exit 1; }
+      REMOTE_TOKEN="azure-${AZURE_BUILD_ID}-${RANDOM}"
+      BOOT_REMOTE="/tmp/azure-pipelines-tmux-bootstrap-${REMOTE_TOKEN}.sh"
+      DEPLOY_REMOTE="/tmp/azure-pipelines-deploy-${REMOTE_TOKEN}.sh"
+
+      scp "${SSH_OPTS[@]}" "$BOOT_LOCAL" \
+        "${DEPLOY_SSH_USER}@${DEPLOY_SSH_HOST}:${BOOT_REMOTE}"
+
+      echo "Despliegue vía tmux (${TMUX_TARGET})..."
+      if ! ssh "${SSH_OPTS[@]}" "${DEPLOY_SSH_USER}@${DEPLOY_SSH_HOST}" \
+        "cp '${REMOTE_DEPLOY_SCRIPT}' '${DEPLOY_REMOTE}' && chmod +x '${DEPLOY_REMOTE}' '${BOOT_REMOTE}' && \
+        DEPLOY_REMOTE_TOKEN='${REMOTE_TOKEN}' DEPLOY_TMUX_TARGET='${TMUX_TARGET}' DEPLOY_TMUX_WAIT_MAX_SECONDS='${TMUX_MAX}' \
+        ${ssh_env_common}${TOKEN_EXPORT} \
+        bash '${BOOT_REMOTE}' '${DEPLOY_REMOTE}'; ec=\$?; rm -f '${BOOT_REMOTE}' '${DEPLOY_REMOTE}'; exit \$ec"; then
+        echo "##vso[task.logissue type=warning]tmux falló. Si persiste, define DEPLOY_USE_TMUX=false en variables del pipeline."
+        exit 1
+      fi
+      DEPLOY_STEP_STATUS=exitoso
+    displayName: "SSH - pull de imágenes, up y migraciones"
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    env:
+      SSH_KEY_PATH: $(sshKey.secureFilePath)
+      DEPLOY_SSH_HOST: $(DEPLOY_SSH_HOST)
+      DEPLOY_SSH_USER: $(DEPLOY_SSH_USER)
+      DEPLOY_PATH: $(DEPLOY_PATH)
+      DEPLOY_COMPOSE_FILE: $(DEPLOY_COMPOSE_FILE)
+      DEPLOY_GIT_BRANCH: $(DEPLOY_GIT_BRANCH)
+      DEPLOY_RUN_GIT_PULL: $(DEPLOY_RUN_GIT_PULL)
+      RUN_DB_MIGRATIONS: $(RUN_DB_MIGRATIONS)
+      RUN_TENANT_MIGRATIONS: $(RUN_TENANT_MIGRATIONS)
+      DEPLOY_MIGRATE_WAIT_SECONDS: $(DEPLOY_MIGRATE_WAIT_SECONDS)
+      PROJECT_SUBPATH: $(PROJECT_SUBPATH)
+      DEPLOY_USE_TMUX: $(DEPLOY_USE_TMUX)
+      DEPLOY_TMUX_TARGET: $(DEPLOY_TMUX_TARGET)
+      DEPLOY_TMUX_WAIT_MAX_SECONDS: $(DEPLOY_TMUX_WAIT_MAX_SECONDS)
+      DEPLOY_COMPOSE_LOGS_FOLLOW: $(DEPLOY_COMPOSE_LOGS_FOLLOW)
+      DEPLOY_LOGS_SERVICES: $(DEPLOY_LOGS_SERVICES)
+      DEPLOY_USE_REGISTRY_IMAGES: $(DEPLOY_USE_REGISTRY_IMAGES)
+      DEPLOY_IMAGE_TAG: $(DEPLOY_IMAGE_TAG)
+      DEPLOY_PULL_SERVICES: $(DEPLOY_PULL_SERVICES)
+      DEPLOY_REGISTRY_LOGIN: $(DEPLOY_REGISTRY_LOGIN)
+      DOCR_REGISTRY_HOST: $(DOCR_REGISTRY_HOST)
+      DOCR_REGISTRY_NAMESPACE: $(DOCR_REGISTRY_NAMESPACE)
+      DOCR_IMAGE_REPO_NAME: $(DOCR_IMAGE_REPO_NAME)
+      DOCR_TOKEN: $(DOCR_TOKEN)
+      AZURE_BUILD_ID: $(Build.BuildId)
+
+  # ── Notificación por correo (vía API Oceanic, mismo mecanismo que el backend) ──
+  - script: |
+      python3 - << 'PYEOF'
+      import json, os, sys, time
+      import urllib.request
+
+      enabled = os.environ.get('NOTIFY_EMAIL_ENABLED', 'false').strip().lower()
+      if enabled != 'true':
+          print("Notificación por correo desactivada (NOTIFY_EMAIL_ENABLED != true).")
+          sys.exit(0)
+
+      to_addr = os.environ.get('NOTIFY_EMAIL_TO', '').strip()
+      if not to_addr:
+          print("ERROR: NOTIFY_EMAIL_TO no está definido.")
+          sys.exit(1)
+
+      api_key      = os.environ.get('NOTIFY_OCEANIC_API_KEY', '')
+      build_id     = os.environ.get('AZURE_BUILD_ID', 'N/A')
+      build_number = os.environ.get('AZURE_BUILD_NUMBER', build_id)
+      branch       = os.environ.get('AZURE_SOURCE_BRANCH', 'N/A').replace('refs/heads/', '')
+      commit       = (os.environ.get('AZURE_SOURCE_VERSION', '') or 'N/A')[:8]
+      requested_by = os.environ.get('AZURE_REQUESTED_FOR', 'N/A')
+      repo_name    = os.environ.get('AZURE_REPO_NAME', 'erp-web-back')
+      tf_uri       = os.environ.get('AZURE_TF_URI', '').rstrip('/')
+      team_project = os.environ.get('AZURE_TEAM_PROJECT', '')
+      build_url    = f"{tf_uri}/{team_project}/_build/results?buildId={build_id}" if tf_uri else ''
+      agent_status = os.environ.get('AGENT_JOB_STATUS', 'Unknown')
+
+      tests_result  = os.environ.get('TESTS_RESULT', 'omitido')
+      build_result  = os.environ.get('BUILD_RESULT', 'omitido')
+      deploy_result = os.environ.get('DEPLOY_RESULT', 'omitido')
+
+      start_epoch = int(os.environ.get('PIPELINE_START_EPOCH', '0') or '0')
+      if start_epoch > 0:
+          elapsed  = int(time.time()) - start_epoch
+          h, rem   = divmod(elapsed, 3600)
+          m, s     = divmod(rem, 60)
+          duration = f"{h}h {m}m {s}s" if h else f"{m}m {s}s"
+      else:
+          duration = 'N/A'
+
+      overall_ok    = agent_status.lower() in ('succeeded', 'succeededwithissues')
+      overall_label = 'Exitoso' if overall_ok else 'FALLIDO'
+      icon_estado   = {'exitoso': '[OK]', 'fallido': '[FALLO]', 'omitido': '[omitido]'}
+
+      asunto = f"[{repo_name}] Build #{build_number} — {overall_label}"
+
+      cuerpo = (
+          f"{'=' * 50}\n"
+          f"  {repo_name}  |  Build #{build_number}  |  {overall_label}\n"
+          f"{'=' * 50}\n\n"
+          f"Repositorio : {repo_name}\n"
+          f"Rama        : {branch}\n"
+          f"Commit      : {commit}\n"
+          f"Solicitado  : {requested_by}\n"
+          f"Duracion    : {duration}\n\n"
+          f"--- Resultado por etapa ---\n\n"
+          f"  Pruebas unitarias          {icon_estado.get(tests_result,  tests_result)}\n"
+          f"  Docker build & push (DOCR) {icon_estado.get(build_result,  build_result)}\n"
+          f"  Despliegue SSH (EC2)       {icon_estado.get(deploy_result, deploy_result)}\n\n"
+      )
+      if build_url:
+          cuerpo += f"Ver build: {build_url}\n\n"
+      cuerpo += "Equipo DevOps — Azure Pipelines"
+
+      payload = json.dumps({
+          "usar_server_oceanic": "S",
+          "destinatarios": [r.strip() for r in to_addr.split(',') if r.strip()],
+          "asunto": asunto,
+          "cuerpo": cuerpo,
+      }).encode('utf-8')
+
+      req = urllib.request.Request(
+          "https://apiaws.oceanicsa.com/envio-correo",
+          data=payload,
+          headers={"x-api-key": api_key, "Content-Type": "application/json"},
+          method="POST",
+      )
+      try:
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              body = json.loads(resp.read().decode('utf-8'))
+          if body.get('resultado') == 'ok':
+              print(f"Correo enviado correctamente a: {to_addr}")
+          else:
+              print(f"ERROR: respuesta inesperada de la API: {body}")
+              sys.exit(1)
+      except Exception as exc:
+          print(f"ERROR al enviar correo via API Oceanic: {exc}")
+          sys.exit(1)
+      PYEOF
+    displayName: "Notificación por correo (resumen del pipeline)"
+    condition: always()
+    env:
+      NOTIFY_EMAIL_ENABLED: $(NOTIFY_EMAIL_ENABLED)
+      NOTIFY_EMAIL_TO: $(NOTIFY_EMAIL_TO)
+      NOTIFY_OCEANIC_API_KEY: $(NOTIFY_OCEANIC_API_KEY)
+      TESTS_RESULT: $(TESTS_RESULT)
+      BUILD_RESULT: $(BUILD_RESULT)
+      DEPLOY_RESULT: $(DEPLOY_RESULT)
+      PIPELINE_START_EPOCH: $(PIPELINE_START_EPOCH)
+      AGENT_JOB_STATUS: $(Agent.JobStatus)
+      AZURE_BUILD_ID: $(Build.BuildId)
+      AZURE_BUILD_NUMBER: $(Build.BuildNumber)
+      AZURE_SOURCE_BRANCH: $(Build.SourceBranch)
+      AZURE_SOURCE_VERSION: $(Build.SourceVersion)
+      AZURE_REQUESTED_FOR: $(Build.RequestedFor)
+      AZURE_REPO_NAME: $(Build.Repository.Name)
+      AZURE_TF_URI: $(System.TeamFoundationCollectionUri)
+      AZURE_TEAM_PROJECT: $(System.TeamProject)

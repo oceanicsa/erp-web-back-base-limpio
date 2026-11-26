@@ -1,0 +1,111 @@
+from django.urls import path
+
+from ewoa.integraciones.views.administracion import (
+    IntegracionClienteDetailView,
+    IntegracionClienteListCreateView,
+    IntegracionClienteRotarSecretoView,
+    IntegracionConexionDetailView,
+    IntegracionConexionEjecucionesListView,
+    IntegracionConexionEjecutarEnvioView,
+    IntegracionConexionEjecutarPullView,
+    IntegracionConexionListView,
+    IntegracionEjecucionItemsListView,
+    IntegracionMensajeAdminDetailView,
+    IntegracionMensajeBandejaView,
+    IntegracionMensajeReenviarWebhookView,
+    IntegracionMensajeReintentarView,
+)
+from ewoa.integraciones.views.api_entrada import IntegracionEntradaEntidadCreateView
+from ewoa.integraciones.views.api_publica import (
+    IntegracionDocumentosCreateView,
+    IntegracionMensajeDetailView,
+)
+from ewoa.integraciones.views.api_salida import IntegracionSalidaEntidadListView
+
+urlpatterns = [
+    path(
+        "documentos/",
+        IntegracionDocumentosCreateView.as_view(),
+        name="integraciones-documentos",
+    ),
+    path(
+        "mensajes/<uuid:mensaje_id>/",
+        IntegracionMensajeDetailView.as_view(),
+        name="integraciones-mensaje-detalle",
+    ),
+    path(
+        "admin/clientes/",
+        IntegracionClienteListCreateView.as_view(),
+        name="integraciones-admin-clientes",
+    ),
+    path(
+        "admin/mensajes/",
+        IntegracionMensajeBandejaView.as_view(),
+        name="integraciones-admin-mensajes",
+    ),
+    path(
+        "admin/clientes/<uuid:cliente_id>/",
+        IntegracionClienteDetailView.as_view(),
+        name="integraciones-admin-cliente-detalle",
+    ),
+    path(
+        "admin/clientes/<uuid:cliente_id>/rotar-secreto/",
+        IntegracionClienteRotarSecretoView.as_view(),
+        name="integraciones-admin-cliente-rotar",
+    ),
+    path(
+        "admin/mensajes/<uuid:mensaje_id>/",
+        IntegracionMensajeAdminDetailView.as_view(),
+        name="integraciones-admin-mensaje-detalle",
+    ),
+    path(
+        "admin/mensajes/<uuid:mensaje_id>/reintentar/",
+        IntegracionMensajeReintentarView.as_view(),
+        name="integraciones-admin-mensaje-reintentar",
+    ),
+    path(
+        "admin/mensajes/<uuid:mensaje_id>/reenviar-webhook/",
+        IntegracionMensajeReenviarWebhookView.as_view(),
+        name="integraciones-admin-mensaje-reenviar-webhook",
+    ),
+    path(
+        "admin/conexiones/",
+        IntegracionConexionListView.as_view(),
+        name="integraciones-admin-conexiones",
+    ),
+    path(
+        "admin/conexiones/<uuid:conexion_id>/",
+        IntegracionConexionDetailView.as_view(),
+        name="integraciones-admin-conexion-detalle",
+    ),
+    path(
+        "admin/conexiones/<uuid:conexion_id>/ejecuciones/",
+        IntegracionConexionEjecucionesListView.as_view(),
+        name="integraciones-admin-conexion-ejecuciones",
+    ),
+    path(
+        "admin/conexiones/<uuid:conexion_id>/ejecutar-pull/",
+        IntegracionConexionEjecutarPullView.as_view(),
+        name="integraciones-admin-conexion-ejecutar-pull",
+    ),
+    path(
+        "admin/conexiones/<uuid:conexion_id>/ejecutar-envio/",
+        IntegracionConexionEjecutarEnvioView.as_view(),
+        name="integraciones-admin-conexion-ejecutar-envio",
+    ),
+    path(
+        "admin/ejecuciones/<int:ejecucion_id>/items/",
+        IntegracionEjecucionItemsListView.as_view(),
+        name="integraciones-admin-ejecucion-items",
+    ),
+    path(
+        "entrada/<str:entidad>/",
+        IntegracionEntradaEntidadCreateView.as_view(),
+        name="integraciones-entrada-entidad",
+    ),
+    path(
+        "salida/<str:entidad>/",
+        IntegracionSalidaEntidadListView.as_view(),
+        name="integraciones-salida-entidad",
+    ),
+]

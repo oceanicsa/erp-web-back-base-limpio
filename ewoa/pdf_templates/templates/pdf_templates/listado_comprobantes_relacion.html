@@ -1,0 +1,83 @@
+{# prettier-ignore #}
+{% extends "pdf_templates/base_informe.html" %}
+{% load number_format %}
+
+{% block title %}Listado comprobantes CxP — Relación{% endblock %}
+
+{% block header_informe %}
+<div style="margin-bottom: 0; padding-bottom: 10px; border-bottom: 1px solid #d1d5db;">
+  <table style="width: 100%; border-collapse: collapse;">
+    <tr>
+      <td style="width: 16%; vertical-align: middle;">
+        {% include "pdf_templates/snippets/logo_empresa_slot.html" with logo_h=62 logo_w=62 logo_radius=True %}
+      </td>
+      <td style="width: 68%; text-align: center; vertical-align: middle; padding: 0 10px;">
+        <div style="display: inline-block; background: #e8ecf0; color: #1e3a5f; border: 1px solid #d1d5db; padding: 8px 24px; border-radius: 6px; font-size: 10.5pt; font-weight: 700;">
+          Listado de comprobantes — Relación
+        </div>
+        <div style="font-size: 8pt; color: #1e3a5f; margin-top: 6px; font-weight: 600;">
+          {{ filtros.fecha_inicial }} — {{ filtros.fecha_final }}
+        </div>
+      </td>
+      <td style="width: 16%; text-align: right; vertical-align: middle;">
+        <div style="font-size: 8.8pt; font-weight: 700; color: #1e3a5f;">{{ empresa.razon_social }}</div>
+        <div style="font-size: 7.3pt; color: #64748b;">{{ empresa|etiqueta_nit_empresa }}: {{ empresa.nit|default:"N/A"|formato_nit }}</div>
+</td>
+    </tr>
+  </table>
+</div>
+{% endblock %}
+
+{% block content %}
+<div style="border: 1px solid #e2e8f0; border-radius: 6px; margin: 10px 0; font-size: 7pt;">
+  <table style="width:100%; border-collapse: collapse;">
+    <tr><td style="padding:5px 10px; width:18%; font-weight:600; background:#f1f5f9;">Tipos</td><td style="padding:5px 10px;">{{ filtros.tipos_documento }}</td></tr>
+    <tr><td style="padding:5px 10px; font-weight:600; background:#f1f5f9;">Rango</td><td style="padding:5px 10px;">{{ filtros.fecha_inicial }} al {{ filtros.fecha_final }}</td></tr>
+    <tr><td style="padding:5px 10px; font-weight:600; background:#f1f5f9;">Estado</td><td style="padding:5px 10px;">{{ filtros.estado }}</td></tr>
+    {% if filtros.prefijo %}<tr><td style="padding:5px 10px; font-weight:600; background:#f1f5f9;">Prefijo</td><td style="padding:5px 10px;">{{ filtros.prefijo }}</td></tr>{% endif %}
+    {% if filtros.tercero %}<tr><td style="padding:5px 10px; font-weight:600; background:#f1f5f9;">Tercero</td><td style="padding:5px 10px;">{{ filtros.tercero }}</td></tr>{% endif %}
+  </table>
+</div>
+
+{% if sin_datos %}
+<div style="padding: 16px; text-align: center; color: #64748b; font-size: 8pt; border: 1px dashed #cbd5e1; border-radius: 6px;">
+  {% include "pdf_templates/snippets/mensaje_informe_sin_datos.html" %}
+</div>
+{% else %}
+<table style="width:100%; border-collapse: collapse; font-size:7pt;">
+  <thead>
+    <tr style="background:#e8ecf0; color:#374151;">
+      <th style="padding:6px 4px;">Prefijo</th>
+      <th style="padding:6px 4px; text-align:right;">Número</th>
+      <th style="padding:6px 4px; text-align:center;">Fecha</th>
+      <th style="padding:6px 4px;">Nit tercero</th>
+      <th style="padding:6px 4px;">Tercero</th>
+      <th style="padding:6px 4px; text-align:right;">Valor pagado</th>
+      <th style="padding:6px 4px;">Cuentas bancarias</th>
+      <th style="padding:6px 4px;">Tipo</th>
+      <th style="padding:6px 4px; text-align:center;">Anulado</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in filas %}
+    <tr style="border-bottom:1px solid #e2e8f0; background:{% cycle '#fff' '#f8fafc' %};">
+      <td style="padding:5px 4px;">{{ row.prefijo }}</td>
+      <td style="padding:5px 4px; text-align:right;">{{ row.numero }}</td>
+      <td style="padding:5px 4px; text-align:center;">{{ row.fecha|date:"d/m/Y" }}</td>
+      <td style="padding:5px 4px;">{{ row.tercero_nit }}</td>
+      <td style="padding:5px 4px;">{{ row.tercero_desc }}</td>
+      <td style="padding:5px 4px; text-align:right;">{{ row.valor_pagado|formato_colombiano:2 }}</td>
+      <td style="padding:5px 4px; font-size:6.5pt;">{{ row.cuentas }}</td>
+      <td style="padding:5px 4px;">{{ row.tipo }}</td>
+      <td style="padding:5px 4px; text-align:center;">{{ row.anulado }}</td>
+    </tr>
+    {% endfor %}
+    <tr style="background:#e2e8f0; font-weight:700; color:#1e3a5f;">
+      <td colspan="5" style="padding:8px 4px; text-align:right;">Total</td>
+      <td style="padding:8px 4px; text-align:right;">{{ total_valor_pagado|formato_colombiano:2 }}</td>
+      <td colspan="3"></td>
+    </tr>
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

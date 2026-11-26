@@ -1,0 +1,43 @@
+{% extends "emails/base_correo.html" %}
+
+{% block email_title %}Bienvenido a Unno{% endblock %}
+{% block header_title %}Bienvenido a Unno 🚀{% endblock %}
+
+{% block content %}
+<p style="margin:0 0 24px;font-size:19px;line-height:1.55;color:#1f2937;">
+  Hola <strong style="color:#FF6F28;">{{ nombre_usuario }}</strong> 👋
+</p>
+<p style="margin:0 0 20px;font-size:17px;line-height:1.75;color:#4b5563;">
+  Te damos la bienvenida a <strong style="color:#1f2937;">Unno</strong> de Oceanic Software Empresarial.
+</p>
+<p style="margin:0 0 12px;font-size:17px;line-height:1.75;color:#4b5563;">
+  Tu usuario fue creado para la empresa:
+</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;background-color:#fafafa;border:1px solid #f0e6dc;border-radius:10px;">
+  <tr>
+    <td style="padding:18px 22px;">
+      <p style="margin:0;font-size:17px;font-weight:600;color:#1f2937;">{{ empresa }}</p>
+    </td>
+  </tr>
+</table>
+<p style="margin:0 0 8px;font-size:16px;font-weight:600;color:#374151;">Datos de acceso</p>
+<p style="margin:0 0 24px;font-size:17px;line-height:1.75;color:#4b5563;">
+  Correo: <strong>{{ correo }}</strong>
+</p>
+<p style="margin:0 0 18px;font-size:17px;line-height:1.75;color:#4b5563;">
+  Para activar tu cuenta y crear tu contraseña, ingresa al siguiente enlace:
+</p>
+{% include "emails/partials/boton_primario.html" with url=reset_url texto="Activar cuenta" only %}
+<p style="margin:0 0 18px;font-size:15px;line-height:1.6;color:#6b7280;word-break:break-all;">
+  <a href="{{ reset_url }}" target="_blank" rel="noopener noreferrer" style="color:#FF6F28;text-decoration:underline;">{{ reset_url }}</a>
+</p>
+<p style="margin:0 0 18px;font-size:17px;line-height:1.75;color:#4b5563;">
+  Este enlace estará disponible durante las próximas 4 horas.
+</p>
+<p style="margin:0 0 18px;font-size:17px;line-height:1.75;color:#4b5563;">
+  Una vez configures tu contraseña podrás acceder normalmente a la plataforma.
+</p>
+<p style="margin:0;font-size:17px;line-height:1.75;color:#4b5563;">
+  Si no reconoces esta creación de usuario, por favor contacta al administrador de tu empresa.
+</p>
+{% endblock %}

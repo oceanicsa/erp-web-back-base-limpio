@@ -1,0 +1,145 @@
+"""Enrutado JSON-RPC del MCP Oceanic IA."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from ewoa.mcp.constants import PROTOCOL_VERSION
+from ewoa.mcp.protocol.errores import CodigoError, ErrorMcp, ErrorScopeFaltante
+from ewoa.mcp.protocol.versiones import (
+    negociar_version,
+    version_declarada_en_meta,
+    versiones_soportadas,
+)
+from ewoa.mcp_oceanic.constants import NOMBRE_SERVIDOR
+from ewoa.mcp_oceanic.protocol.tool_result import construir_resultado_tool
+from ewoa.mcp_oceanic.registry import tools as registro_tools
+
+
+def _manejar_tools_list(_parametros: dict[str, Any], contexto: Any) -> dict[str, Any]:
+    disponibles = registro_tools.listar_para(contexto.scopes)
+    return {"tools": [tool.a_declaracion() for tool in disponibles]}
+
+
+def _manejar_resources_list(
+    _parametros: dict[str, Any], _contexto: Any
+) -> dict[str, Any]:
+    return {"resources": []}
+
+
+def _manejar_resources_read(parametros: dict[str, Any], _contexto: Any) -> dict[str, Any]:
+    uri = parametros.get("uri")
+    raise ErrorMcp(
+        CodigoError.PARAMETROS_INVALIDOS,
+        f"No existe el resource '{uri}'.",
+        datos={"uri_desconocida": uri},
+    )
+
+
+def _manejar_prompts_list(
+    _parametros: dict[str, Any], _contexto: Any
+) -> dict[str, Any]:
+    return {"prompts": []}
+
+
+def _manejar_tools_call(parametros: dict[str, Any], contexto: Any) -> dict[str, Any]:
+    nombre = parametros.get("name")
+    tool = registro_tools.obtener(nombre) if nombre else None
+
+    if tool is None:
+        raise ErrorMcp(
+            CodigoError.PARAMETROS_INVALIDOS,
+            f"No existe el tool '{nombre}'.",
+            datos={"tool_desconocido": nombre},
+        )
+
+    for scope in tool.scopes_necesarios():
+        if scope not in contexto.scopes:
+            raise ErrorScopeFaltante(scope)
+
+    for permiso in tool.permisos_requeridos:
+        contexto.exigir_permiso(permiso)
+
+    salida = tool.ejecutar(parametros.get("arguments") or {}, contexto)
+    return construir_resultado_tool(salida)
+
+
+def _capacidades() -> dict[str, Any]:
+    return {
+        "tools": {"listChanged": False},
+        "resources": {"subscribe": False, "listChanged": False},
+        "prompts": {"listChanged": False},
+    }
+
+
+def _informacion_del_servidor() -> dict[str, Any]:
+    return {
+        "name": NOMBRE_SERVIDOR,
+        "title": "Oceanic ERP IA",
+        "version": "1.0.0",
+    }
+
+
+_INSTRUCCIONES_SERVIDOR = (
+    "Oceanic ERP IA: consultas, informes PDF, creación y anulación de documentos "
+    "con confirmación explícita en escrituras. Flujo: buscar → detalle → acción. "
+    "Los tools de escritura exigen primero confirmado=false (vista previa) y luego "
+    "confirmado=true con token_confirmacion. En creación/anulación usa nombres "
+    "legibles (tercero, producto, bodega, forma de pago, PRE-1523); evita pedir "
+    "ids internos al usuario salvo que no haya otra forma."
+)
+
+
+def _respuesta_descubrimiento(parametros: dict[str, Any]) -> dict[str, Any]:
+    meta_version = version_declarada_en_meta(parametros)
+    protocol_version = (
+        negociar_version(meta_version) if meta_version else PROTOCOL_VERSION
+    )
+    return {
+        "protocolVersion": protocol_version,
+        "supportedVersions": versiones_soportadas(),
+        "capabilities": _capacidades(),
+        "serverInfo": _informacion_del_servidor(),
+        "instructions": _INSTRUCCIONES_SERVIDOR,
+    }
+
+
+def _manejar_initialize(parametros: dict[str, Any], _contexto: Any) -> dict[str, Any]:
+    solicitada = parametros.get("protocolVersion") or PROTOCOL_VERSION
+    base = _respuesta_descubrimiento(parametros)
+    base["protocolVersion"] = negociar_version(solicitada)
+    return base
+
+
+def _manejar_initialized(_parametros: dict[str, Any], _contexto: Any) -> dict[str, Any]:
+    return {}
+
+
+def _manejar_server_discover(
+    parametros: dict[str, Any], _contexto: Any
+) -> dict[str, Any]:
+    return _respuesta_descubrimiento(parametros)
+
+
+_MANEJADORES = {
+    "initialize": _manejar_initialize,
+    "notifications/initialized": _manejar_initialized,
+    "server/discover": _manejar_server_discover,
+    "tools/list": _manejar_tools_list,
+    "tools/call": _manejar_tools_call,
+    "resources/list": _manejar_resources_list,
+    "resources/read": _manejar_resources_read,
+    "prompts/list": _manejar_prompts_list,
+}
+
+
+def despachar(metodo: str, parametros: dict[str, Any], contexto: Any) -> dict[str, Any]:
+    manejador = _MANEJADORES.get(metodo)
+
+    if manejador is None:
+        raise ErrorMcp(
+            CodigoError.METODO_NO_ENCONTRADO,
+            f"No existe el método '{metodo}'.",
+        )
+
+    return manejador(parametros, contexto)

@@ -1,0 +1,482 @@
+{
+  "version": "1.3",
+  "descripcion": "Esquema ERP Oceanic para Nefer (Text-to-SQL). Columnas físicas PostgreSQL alineadas con modelos Django en erp-web-back.",
+  "archivo_referencia_erp": "ewoa/ia/data/schema_metadata_nefer.json",
+  "convenciones": {
+    "fk_en_sql": "Las claves foráneas se nombran {tabla_singular}_id, ej: producto_id, documento_id, tipo_de_documento_id, grupo_id.",
+    "timestamps": "Muchas tablas de catálogo incluyen created_at, updated_at (timestamptz) y activo (boolean).",
+    "solo_lectura": "Solo SELECT. Tablas fuera de tablas_permitidas_sql serán rechazadas por el ERP.",
+    "reporte_ventas": "Filtros del PDF usan IDs en type=action; resolver nombres con type=query antes."
+  },
+  "reglas_globales": [
+    "Solo generar consultas SELECT (o WITH ... SELECT).",
+    "Usar nombres de tabla y columna exactamente como en este archivo.",
+    "El ERP rechaza tablas que no estén en tablas_permitidas_sql.",
+    "Filtrar catálogos con activo = true cuando la columna exista.",
+    "common_tercero: cualquier tercero activo sirve para factura de venta o compra; NO filtrar por es_cliente ni es_proveedor al facturar.",
+    "Ventas en reportes: inm_documento.anulado = false AND inm_documento.estado_edicion = 1 (edición cerrada).",
+    "Para reportes PDF: type=action inventario_resumen_ventas_pdf con IDs numéricos en params.",
+    "Para nombre → ID (grupo Ferretería, etc.): type=query en tabla de catálogo, luego type=action.",
+    "Tipos de identificación DIAN: tabla ttp_dian_tipo_identificacion (NO ttp_dian_tipo_id). Columna codigo_dian (NO codigo).",
+    "Tarifas IVA: tabla ttp_dian_tarifa_iva; columnas id, descripcion, porcentaje, activo. tarifa_iva es obligatoria al crear_producto; resolver porcentaje con type=query antes del action.",
+    "Tipo contabilización producto: campo payload tipo_inventario (inp_tipo_inventario). Acepta nombre (Mercancía, Servicio) o id; no pedir id al usuario.",
+    "No usar LIMIT antes de UNION/INTERSECT/EXCEPT. Preferir una SELECT por catálogo; si hay UNION, LIMIT solo al final.",
+    "NUNCA pedir IDs al usuario (producto_id, tercero_id, docType numérico). Resolver con type=query; en mensajes usar solo nombres, códigos y NIT.",
+    "TONO PROPOSITIVO: nunca iniciar respuestas con 'No'. Enfocar en el siguiente paso o la solución.",
+    "crear_tercero: si falta identificación, preguntar solo «¿Cuál es la identificación de {nombre}?» sin mencionar tipo doc. Inferir codigo_dian: 8/9/900-904→31; resto→13. NO preguntar naturaleza ni cliente/proveedor. Omitir docType en action; ERP infiere. Default es_cliente=true y es_proveedor=true.",
+    "crear_factura: cualquier tercero activo. Cabecera: respetar cab_req_* del tipo (vendedor, forma de pago, etc.); el ERP aplica valores predeterminados. Precio: no preguntar si el producto tiene costo_ultimo o precio de lista."
+  ],
+  "tablas_permitidas_sql": [
+    "inp_producto",
+    "inp_producto_grupo",
+    "inp_producto_subgrupo",
+    "inp_bodega",
+    "inp_tipo_documento",
+    "inp_unidad_medida",
+    "inp_tipo_inventario",
+    "common_tercero",
+    "ttp_vendedor",
+    "ttp_forma_pago",
+    "ttp_dian_tarifa_iva",
+    "ttp_ciudad",
+    "ttp_tipo_tercero",
+    "ttp_dian_tipo_identificacion",
+    "inm_documento",
+    "inm_documento_item",
+    "ine_saldo_producto",
+    "ttp_periodo"
+  ],
+  "resolucion_nombre_a_id": {
+    "descripcion": "Consultas para obtener IDs antes de un action de reporte. Si hay varias filas, type=text pidiendo aclaración.",
+    "ejemplos": [
+      {
+        "filtro_reporte": "grupos",
+        "param_action": "grupos",
+        "tabla": "inp_producto_grupo",
+        "columna_busqueda": "descripcion",
+        "sql_ejemplo": "SELECT id, descripcion FROM inp_producto_grupo WHERE descripcion ILIKE '%ferreter%' AND activo = true LIMIT 10"
+      },
+      {
+        "filtro_reporte": "subgrupos",
+        "param_action": "subgrupos",
+        "tabla": "inp_producto_subgrupo",
+        "columna_busqueda": "descripcion",
+        "sql_ejemplo": "SELECT id, descripcion, grupo_id FROM inp_producto_subgrupo WHERE descripcion ILIKE '%texto%' AND activo = true LIMIT 10"
+      },
+      {
+        "filtro_reporte": "bodegas",
+        "param_action": "bodegas",
+        "tabla": "inp_bodega",
+        "columna_busqueda": "descripcion",
+        "sql_ejemplo": "SELECT id, descripcion, prefijo FROM inp_bodega WHERE descripcion ILIKE '%principal%' AND activo = true LIMIT 10"
+      },
+      {
+        "filtro_reporte": "vendedores",
+        "param_action": "vendedores",
+        "tabla": "ttp_vendedor",
+        "columna_busqueda": "nombre",
+        "sql_ejemplo": "SELECT id, nombre FROM ttp_vendedor WHERE nombre ILIKE '%juan%' LIMIT 10"
+      },
+      {
+        "filtro_reporte": "tipos_documento",
+        "param_action": "tipos_documento",
+        "tabla": "inp_tipo_documento",
+        "columna_busqueda": "descripcion",
+        "sql_ejemplo": "SELECT id, codigo, descripcion, naturaleza FROM inp_tipo_documento WHERE descripcion ILIKE '%factura%' AND activo = true LIMIT 20"
+      },
+      {
+        "filtro_reporte": "tercero",
+        "param_action": "tercero",
+        "tabla": "common_tercero",
+        "columna_busqueda": "descripcion",
+        "sql_ejemplo": "SELECT id, identificacion, descripcion FROM common_tercero WHERE descripcion ILIKE '%acme%' AND activo = true LIMIT 10"
+      },
+      {
+        "filtro_reporte": "tercero_nit",
+        "param_action": "tercero",
+        "tabla": "common_tercero",
+        "columna_busqueda": "identificacion",
+        "sql_ejemplo": "SELECT id, identificacion, descripcion FROM common_tercero WHERE identificacion ILIKE '%900123456%' AND activo = true LIMIT 10"
+      },
+      {
+        "filtro_reporte": "producto",
+        "param_action": "producto",
+        "tabla": "inp_producto",
+        "columna_busqueda": "descripcion",
+        "sql_ejemplo": "SELECT id, codigo, descripcion FROM inp_producto WHERE descripcion ILIKE '%tornillo%' AND activo = true LIMIT 10"
+      },
+      {
+        "filtro_reporte": "formas_pago",
+        "param_action": "formas_pago",
+        "tabla": "ttp_forma_pago",
+        "columna_busqueda": "descripcion",
+        "sql_ejemplo": "SELECT id, descripcion FROM ttp_forma_pago WHERE descripcion ILIKE '%contado%' AND activo = true LIMIT 10"
+      },
+      {
+        "filtro_reporte": "tarifa_iva",
+        "param_action": "tarifa_iva",
+        "tabla": "ttp_dian_tarifa_iva",
+        "columna_busqueda": "porcentaje",
+        "sql_ejemplo": "SELECT id, descripcion, porcentaje FROM ttp_dian_tarifa_iva WHERE porcentaje = 5 AND activo = true LIMIT 10"
+      },
+      {
+        "filtro_reporte": "tipo_identificacion",
+        "param_action": "docType",
+        "tabla": "ttp_dian_tipo_identificacion",
+        "columna_busqueda": "descripcion",
+        "sql_ejemplo": "SELECT id, descripcion, codigo_dian FROM ttp_dian_tipo_identificacion WHERE codigo_dian = '13' AND activo = true LIMIT 1"
+      }
+    ]
+  },
+  "relaciones_clave_reporte": [
+    "inm_documento_item.documento_id → inm_documento.id",
+    "inm_documento_item.producto_id → inp_producto.id",
+    "inm_documento_item.bodega_id → inp_bodega.id",
+    "inm_documento_item.impuesto_iva_id → ttp_dian_tarifa_iva.id",
+    "inm_documento.tipo_de_documento_id → inp_tipo_documento.id",
+    "inm_documento.tercero_id → common_tercero.id",
+    "inm_documento.vendedor_id → ttp_vendedor.id",
+    "inm_documento.forma_de_pago_id → ttp_forma_pago.id",
+    "inp_producto.grupo_id → inp_producto_grupo.id",
+    "inp_producto.subgrupo_id → inp_producto_subgrupo.id",
+    "ine_saldo_producto.producto_id → inp_producto.id",
+    "ine_saldo_producto.bodega_id → inp_bodega.id"
+  ],
+  "tablas": {
+    "inp_producto_grupo": {
+      "modelo_django": "inventory.Grupo",
+      "descripcion": "Grupos de producto",
+      "columnas": [
+        {"nombre": "id", "tipo": "bigint", "pk": true},
+        {"nombre": "descripcion", "tipo": "varchar(250)", "busqueda_texto": true},
+        {"nombre": "activo", "tipo": "boolean", "default": true},
+        {"nombre": "created_at", "tipo": "timestamptz"},
+        {"nombre": "updated_at", "tipo": "timestamptz"}
+      ]
+    },
+    "inp_producto_subgrupo": {
+      "modelo_django": "inventory.Subgrupo",
+      "descripcion": "Subgrupos de producto",
+      "columnas": [
+        {"nombre": "id", "tipo": "bigint", "pk": true},
+        {"nombre": "descripcion", "tipo": "varchar(250)", "busqueda_texto": true},
+        {"nombre": "grupo_id", "tipo": "bigint", "fk": "inp_producto_grupo.id"},
+        {"nombre": "activo", "tipo": "boolean"},
+        {"nombre": "created_at", "tipo": "timestamptz"},
+        {"nombre": "updated_at", "tipo": "timestamptz"}
+      ]
+    },
+    "inp_bodega": {
+      "modelo_django": "inventory.Bodega",
+      "descripcion": "Bodegas / almacenes",
+      "columnas": [
+        {"nombre": "id", "tipo": "bigint", "pk": true},
+        {"nombre": "descripcion", "tipo": "varchar(250)", "busqueda_texto": true},
+        {"nombre": "prefijo", "tipo": "varchar(5)", "unique": true},
+        {"nombre": "activo", "tipo": "boolean"},
+        {"nombre": "maneja_existencias", "tipo": "boolean"},
+        {"nombre": "direccion", "tipo": "varchar(250)", "nullable": true},
+        {"nombre": "telefono", "tipo": "varchar(100)", "nullable": true},
+        {"nombre": "centro_costo_id", "tipo": "bigint", "nullable": true},
+        {"nombre": "ciudad_id", "tipo": "bigint", "fk": "ttp_ciudad.id", "nullable": true},
+        {"nombre": "created_at", "tipo": "timestamptz"},
+        {"nombre": "updated_at", "tipo": "timestamptz"}
+      ]
+    },
+    "inp_tipo_documento": {
+      "modelo_django": "inventory.TipoDocumento",
+      "descripcion": "Tipos de documento de inventario (factura, NC, etc.)",
+      "columnas": [
+        {"nombre": "id", "tipo": "bigint", "pk": true},
+        {"nombre": "codigo", "tipo": "varchar", "busqueda_texto": true},
+        {"nombre": "descripcion", "tipo": "varchar", "busqueda_texto": true},
+        {"nombre": "naturaleza", "tipo": "varchar(1)", "valores": {"E": "Entrada", "S": "Salida", "T": "Traslado"}},
+        {"nombre": "afecta_inventario", "tipo": "boolean"},
+        {"nombre": "activo", "tipo": "boolean"},
+        {"nombre": "uuid", "tipo": "uuid"},
+        {"nombre": "created_at", "tipo": "timestamptz"},
+        {"nombre": "updated_at", "tipo": "timestamptz"}
+      ],
+      "notas": ["Param reporte tipos_documento = lista de id separados por coma."]
+    },
+    "inp_producto": {
+      "modelo_django": "inventory.Producto",
+      "descripcion": "Catálogo de productos",
+      "columnas": [
+        {"nombre": "id", "tipo": "bigint", "pk": true},
+        {"nombre": "codigo", "tipo": "varchar", "unique": true, "busqueda_texto": true},
+        {"nombre": "descripcion", "tipo": "varchar", "busqueda_texto": true},
+        {"nombre": "referencia", "tipo": "varchar(250)", "nullable": true},
+        {"nombre": "detalles", "tipo": "varchar(500)", "nullable": true},
+        {"nombre": "activo", "tipo": "boolean"},
+        {"nombre": "maneja_existencias", "tipo": "boolean"},
+        {"nombre": "usar_en_facturacion", "tipo": "boolean"},
+        {"nombre": "costo_ultimo", "tipo": "numeric"},
+        {"nombre": "fecha_creacion", "tipo": "date", "nullable": true},
+        {"nombre": "grupo_id", "tipo": "bigint", "fk": "inp_producto_grupo.id", "nullable": true},
+        {"nombre": "subgrupo_id", "tipo": "bigint", "fk": "inp_producto_subgrupo.id", "nullable": true},
+        {"nombre": "unidad_medida_id", "tipo": "bigint", "fk": "inp_unidad_medida.id", "nullable": true},
+        {"nombre": "tipo_inventario_id", "tipo": "bigint", "fk": "inp_tipo_inventario.id", "nullable": true},
+        {"nombre": "tarifa_iva_id", "tipo": "bigint", "fk": "ttp_dian_tarifa_iva.id", "nullable": true},
+        {"nombre": "created_at", "tipo": "timestamptz"},
+        {"nombre": "updated_at", "tipo": "timestamptz"}
+      ]
+    },
+    "inp_unidad_medida": {
+      "modelo_django": "core.UnidadDeMedida",
+      "columnas": [
+        {"nombre": "id", "tipo": "bigint", "pk": true},
+        {"nombre": "codigo", "tipo": "varchar", "unique": true},
+        {"nombre": "descripcion", "tipo": "varchar"},
+        {"nombre": "activo", "tipo": "boolean"},
+        {"nombre": "dian_unidad_id", "tipo": "bigint", "nullable": true},
+        {"nombre": "created_at", "tipo": "timestamptz"},
+        {"nombre": "updated_at", "tipo": "timestamptz"}
+      ]
+    },
+    "inp_tipo_inventario": {
+      "modelo_django": "inventory.TipoDeInventario",
+      "columnas": [
+        {"nombre": "id", "tipo": "bigint", "pk": true},
+        {"nombre": "descripcion", "tipo": "varchar"},
+        {"nombre": "activo", "tipo": "boolean"},
+        {"nombre": "created_at", "tipo": "timestamptz"},
+        {"nombre": "updated_at", "tipo": "timestamptz"}
+      ]
+    },
+    "ttp_vendedor": {
+      "modelo_django": "common.Vendedores",
+      "descripcion": "Vendedores",
+      "columnas": [
+        {"nombre": "id", "tipo": "bigint", "pk": true},
+        {"nombre": "nombre", "tipo": "varchar(250)", "unique": true, "busqueda_texto": true},
+        {"nombre": "telefono", "tipo": "varchar(100)", "nullable": true},
+        {"nombre": "email", "tipo": "varchar(100)", "nullable": true},
+        {"nombre": "identificacion", "tipo": "varchar(100)", "nullable": true},
+        {"nombre": "porcentaje_comision", "tipo": "numeric"},
+        {"nombre": "codigo_externo", "tipo": "varchar(250)", "nullable": true},
+        {"nombre": "created_at", "tipo": "timestamptz"},
+        {"nombre": "updated_at", "tipo": "timestamptz"}
+      ],
+      "notas": ["Columna de búsqueda por nombre es nombre, no descripcion."]
+    },
+    "ttp_forma_pago": {
+      "modelo_django": "inventory.FormaDePago",
+      "columnas": [
+        {"nombre": "id", "tipo": "bigint", "pk": true},
+        {"nombre": "descripcion", "tipo": "varchar", "busqueda_texto": true},
+        {"nombre": "activo", "tipo": "boolean"},
+        {"nombre": "para_compras", "tipo": "boolean"},
+        {"nombre": "para_ventas", "tipo": "boolean"},
+        {"nombre": "es_efectivo", "tipo": "boolean"},
+        {"nombre": "metodo_pago_dian", "tipo": "smallint"},
+        {"nombre": "codigo_externo", "tipo": "varchar(250)", "nullable": true},
+        {"nombre": "created_at", "tipo": "timestamptz"},
+        {"nombre": "updated_at", "tipo": "timestamptz"}
+      ]
+    },
+    "ttp_dian_tarifa_iva": {
+      "modelo_django": "inventory.DianTarifaIva",
+      "columnas": [
+        {"nombre": "id", "tipo": "bigint", "pk": true},
+        {"nombre": "descripcion", "tipo": "varchar"},
+        {"nombre": "porcentaje", "tipo": "numeric(5,2)"},
+        {"nombre": "exento", "tipo": "boolean"},
+        {"nombre": "excluido", "tipo": "boolean"},
+        {"nombre": "activo", "tipo": "boolean"},
+        {"nombre": "created_at", "tipo": "timestamptz"},
+        {"nombre": "updated_at", "tipo": "timestamptz"}
+      ]
+    },
+    "common_tercero": {
+      "modelo_django": "common.Tercero",
+      "descripcion": "Clientes, proveedores y terceros",
+      "columnas": [
+        {"nombre": "id", "tipo": "bigint", "pk": true},
+        {"nombre": "identificacion", "tipo": "varchar(20)", "unique": true},
+        {"nombre": "digito_verificacion", "tipo": "varchar(1)", "nullable": true},
+        {"nombre": "descripcion", "tipo": "varchar", "busqueda_texto": true},
+        {"nombre": "nombre_1", "tipo": "varchar(30)", "nullable": true},
+        {"nombre": "nombre_2", "tipo": "varchar(30)", "nullable": true},
+        {"nombre": "apellido_1", "tipo": "varchar(30)", "nullable": true},
+        {"nombre": "apellido_2", "tipo": "varchar(30)", "nullable": true},
+        {"nombre": "activo", "tipo": "boolean"},
+        {"nombre": "es_cliente", "tipo": "boolean"},
+        {"nombre": "es_proveedor", "tipo": "boolean"},
+        {"nombre": "es_declarante", "tipo": "boolean"},
+        {"nombre": "direccion", "tipo": "varchar", "nullable": true},
+        {"nombre": "contacto", "tipo": "varchar", "nullable": true},
+        {"nombre": "tipo_identificacion_id", "tipo": "bigint", "fk": "ttp_dian_tipo_identificacion.id"},
+        {"nombre": "tipo_tercero_id", "tipo": "bigint", "fk": "ttp_tipo_tercero.id", "nullable": true},
+        {"nombre": "ciudad_id", "tipo": "bigint", "fk": "ttp_ciudad.id", "nullable": true},
+        {"nombre": "vendedor_id", "tipo": "bigint", "fk": "ttp_vendedor.id", "nullable": true},
+        {"nombre": "created_at", "tipo": "timestamptz"},
+        {"nombre": "updated_at", "tipo": "timestamptz"}
+      ]
+    },
+    "ttp_ciudad": {
+      "modelo_django": "common.Ciudad",
+      "columnas": [
+        {"nombre": "id", "tipo": "bigint", "pk": true},
+        {"nombre": "descripcion", "tipo": "varchar"},
+        {"nombre": "codigo", "tipo": "varchar", "nullable": true},
+        {"nombre": "activo", "tipo": "boolean"},
+        {"nombre": "created_at", "tipo": "timestamptz"},
+        {"nombre": "updated_at", "tipo": "timestamptz"}
+      ]
+    },
+    "ttp_tipo_tercero": {
+      "modelo_django": "common.TipoTercero",
+      "columnas": [
+        {"nombre": "id", "tipo": "bigint", "pk": true},
+        {"nombre": "descripcion", "tipo": "varchar"},
+        {"nombre": "activo", "tipo": "boolean"},
+        {"nombre": "created_at", "tipo": "timestamptz"},
+        {"nombre": "updated_at", "tipo": "timestamptz"}
+      ]
+    },
+    "ttp_dian_tipo_identificacion": {
+      "modelo_django": "common.TipoDeIdentificacion",
+      "descripcion": "Tipos de identificación DIAN. Tabla física ttp_dian_tipo_identificacion (no existe ttp_dian_tipo_id).",
+      "columnas": [
+        {"nombre": "id", "tipo": "bigint", "pk": true},
+        {"nombre": "descripcion", "tipo": "varchar"},
+        {"nombre": "codigo_dian", "tipo": "varchar(2)", "nota": "Código DIAN. No existe columna codigo."},
+        {"nombre": "requiere_nombre_completo", "tipo": "boolean"},
+        {"nombre": "reportar_direccion", "tipo": "boolean"},
+        {"nombre": "activo", "tipo": "boolean"},
+        {"nombre": "created_at", "tipo": "timestamptz"},
+        {"nombre": "updated_at", "tipo": "timestamptz"}
+      ]
+    },
+    "ttp_periodo": {
+      "modelo_django": "common.Periodo",
+      "descripcion": "Periodos contables (año/mes). No confundir con tabla periodo; solo existe ttp_periodo.",
+      "columnas": [
+        {"nombre": "id", "tipo": "bigint", "pk": true},
+        {"nombre": "anio", "tipo": "integer"},
+        {"nombre": "mes", "tipo": "integer", "rango": "1-12"},
+        {"nombre": "estado", "tipo": "integer", "valores": {"0": "Cerrado", "1": "Abierto"}},
+        {"nombre": "descripcion", "tipo": "varchar(50)", "nullable": true},
+        {"nombre": "created_at", "tipo": "timestamptz"},
+        {"nombre": "updated_at", "tipo": "timestamptz"}
+      ]
+    },
+    "inm_documento": {
+      "modelo_django": "inventory.Documento",
+      "descripcion": "Encabezado de documentos de inventario/ventas",
+      "columnas": [
+        {"nombre": "id", "tipo": "bigint", "pk": true},
+        {"nombre": "anio", "tipo": "integer", "nullable": true},
+        {"nombre": "mes", "tipo": "integer", "nullable": true},
+        {"nombre": "tipo_de_documento_id", "tipo": "bigint", "fk": "inp_tipo_documento.id"},
+        {"nombre": "prefijo", "tipo": "varchar(5)"},
+        {"nombre": "numero_documento", "tipo": "integer"},
+        {"nombre": "fecha", "tipo": "date", "filtro_reporte": true},
+        {"nombre": "fecha_cierre", "tipo": "date", "nullable": true},
+        {"nombre": "documento_externo", "tipo": "varchar(50)", "nullable": true},
+        {"nombre": "tercero_id", "tipo": "bigint", "fk": "common_tercero.id", "nullable": true},
+        {"nombre": "forma_de_pago_id", "tipo": "bigint", "fk": "ttp_forma_pago.id", "nullable": true},
+        {"nombre": "vendedor_id", "tipo": "bigint", "fk": "ttp_vendedor.id", "nullable": true},
+        {"nombre": "estado_edicion", "tipo": "integer", "valores": {"0": "En edición", "1": "Edición cerrada"}, "filtro_reporte": "usar 1 para ventas confirmadas"},
+        {"nombre": "anulado", "tipo": "boolean", "filtro_reporte": "usar false"},
+        {"nombre": "observaciones", "tipo": "text", "nullable": true},
+        {"nombre": "tot_descuento", "tipo": "numeric"},
+        {"nombre": "tot_valor_iva", "tipo": "numeric"},
+        {"nombre": "tot_valor_inc", "tipo": "numeric"},
+        {"nombre": "tot_gran_total", "tipo": "numeric"},
+        {"nombre": "usuario_id", "tipo": "bigint", "nullable": true},
+        {"nombre": "created_at", "tipo": "timestamptz"},
+        {"nombre": "updated_at", "tipo": "timestamptz"}
+      ],
+      "notas": [
+        "Unique: tipo_de_documento_id + prefijo + numero_documento.",
+        "Join típico a líneas: inm_documento_item.documento_id = inm_documento.id"
+      ]
+    },
+    "inm_documento_item": {
+      "modelo_django": "inventory.DocumentoItem",
+      "descripcion": "Líneas de documentos; base del reporte resumen de ventas",
+      "columnas": [
+        {"nombre": "id", "tipo": "bigint", "pk": true},
+        {"nombre": "documento_id", "tipo": "bigint", "fk": "inm_documento.id"},
+        {"nombre": "numero_item", "tipo": "smallint"},
+        {"nombre": "bodega_id", "tipo": "bigint", "fk": "inp_bodega.id"},
+        {"nombre": "producto_id", "tipo": "bigint", "fk": "inp_producto.id"},
+        {"nombre": "tercero_id", "tipo": "bigint", "fk": "common_tercero.id", "nullable": true},
+        {"nombre": "centro_costo_id", "tipo": "bigint", "nullable": true},
+        {"nombre": "cantidad", "tipo": "numeric(20,6)"},
+        {"nombre": "costo_unitario", "tipo": "numeric"},
+        {"nombre": "costo_total", "tipo": "numeric"},
+        {"nombre": "precio_unitario", "tipo": "numeric"},
+        {"nombre": "precio_total", "tipo": "numeric"},
+        {"nombre": "impuesto_iva_id", "tipo": "bigint", "fk": "ttp_dian_tarifa_iva.id", "nullable": true},
+        {"nombre": "impuesto_iva_porcentaje", "tipo": "numeric", "nullable": true},
+        {"nombre": "descuento_porcentaje", "tipo": "numeric", "nullable": true},
+        {"nombre": "descuento_valor", "tipo": "numeric", "nullable": true},
+        {"nombre": "tot_valor_total", "tipo": "numeric", "nota": "Base sin IVA/INC según configuración"},
+        {"nombre": "tot_valor_iva", "tipo": "numeric"},
+        {"nombre": "tot_valor_inc", "tipo": "numeric"},
+        {"nombre": "tot_descuento", "tipo": "numeric"},
+        {"nombre": "tot_gran_total", "tipo": "numeric", "nota": "Total con impuestos; usado si incluir_impuestos=true en reporte"},
+        {"nombre": "observaciones", "tipo": "text", "nullable": true},
+        {"nombre": "created_at", "tipo": "timestamptz"},
+        {"nombre": "updated_at", "tipo": "timestamptz"}
+      ],
+      "columnas_adicionales": "Existen más columnas de impuestos (INC, IBUA, ICUI, licor, etc.) no listadas aquí; para agregados de ventas usar tot_valor_total y tot_gran_total.",
+      "notas": [
+        "Filtro reporte por grupo: vía inp_producto.grupo_id en join producto_id.",
+        "Filtro reporte por vendedor: vía inm_documento.vendedor_id en join documento_id."
+      ]
+    },
+    "ine_saldo_producto": {
+      "modelo_django": "inventory.SaldoProducto",
+      "descripcion": "Saldos mensuales por producto y bodega",
+      "columnas": [
+        {"nombre": "id", "tipo": "bigint", "pk": true},
+        {"nombre": "anio", "tipo": "smallint"},
+        {"nombre": "mes", "tipo": "smallint"},
+        {"nombre": "bodega_id", "tipo": "bigint", "fk": "inp_bodega.id"},
+        {"nombre": "producto_id", "tipo": "bigint", "fk": "inp_producto.id"},
+        {"nombre": "saldo_total", "tipo": "numeric"},
+        {"nombre": "costo_total", "tipo": "numeric"},
+        {"nombre": "ultimo_costo", "tipo": "numeric"},
+        {"nombre": "created_at", "tipo": "timestamptz"},
+        {"nombre": "updated_at", "tipo": "timestamptz"}
+      ],
+      "notas": ["Unique: anio + mes + bodega_id + producto_id"]
+    }
+  },
+  "tablas_obsoletas_no_usar": [
+    "inp_documento → usar inm_documento",
+    "inp_documento_item → usar inm_documento_item",
+    "inp_grupo → usar inp_producto_grupo",
+    "inp_subgrupo → usar inp_producto_subgrupo",
+    "inp_saldo_producto → usar ine_saldo_producto",
+    "periodo → usar ttp_periodo"
+  ],
+  "reporte_inventario_resumen_ventas_pdf": {
+    "action_name": "inventario_resumen_ventas_pdf",
+    "params_obligatorios": ["fecha_desde", "fecha_hasta", "tipos_documento"],
+    "params_opcionales": [
+      "agrupado_por",
+      "bodegas",
+      "vendedores",
+      "grupos",
+      "subgrupos",
+      "tercero",
+      "producto",
+      "proveedor",
+      "referencia",
+      "formas_pago",
+      "restar_notas_credito",
+      "incluir_impuestos"
+    ],
+    "formato_listas_ids": "string con enteros separados por coma, ej: \"5,8,12\"",
+    "nota": "Nunca enviar nombres en params; solo IDs tras resolver con query."
+  },
+  "dashboard": {
+    "descripcion": "KPIs precalculados; usar action dashboard_summary, no SQL",
+    "indicadores": ["ventas_kpi", "inventario_kpi", "ventas_semana"]
+  }
+}

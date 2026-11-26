@@ -1,0 +1,389 @@
+{% extends "pdf_templates/base.html" %}
+{% load number_format %}
+
+{% block title %}Informe ventas POS — {{ payload.cabecera.periodo_desde }} / {{ payload.cabecera.periodo_hasta }}{% endblock %}
+
+{% block extra_css %}
+<style>
+  table { page-break-inside: auto !important; }
+  tr { page-break-inside: auto !important; page-break-after: auto !important; }
+
+  @page {
+    size: {{ ancho_impresora_pos_mm }}mm {{ alto_tirilla_pos_mm }}mm;
+    margin: 3mm 4mm;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    font-size: {{ precuenta_tipografia.body }};
+    line-height: 1.25;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .center { text-align: center; }
+  .row { margin: 1.5px 0; }
+  .sep { border-top: 1px solid #000; margin: 5px 0; opacity: 0.9; }
+  .bold { font-weight: bold; }
+  .small { font-size: {{ precuenta_tipografia.small }}; color: #000; }
+  .right { text-align: right; }
+  .muted { color: #000; }
+
+  .logo {
+    height: {{ precuenta_tipografia.logo_h }};
+    width: auto;
+    margin-bottom: 2px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .title {
+    font-size: {{ precuenta_tipografia.title }};
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  .meta-block {
+    margin: 3px 0 4px 0;
+    padding: {{ precuenta_tipografia.pad_block }};
+    background: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 2px;
+  }
+
+  .box-title {
+    border: 1px solid #000;
+    padding: 2px 0;
+    margin: 2px 0 4px 0;
+    font-size: {{ precuenta_tipografia.box_title }};
+    font-weight: 800;
+    letter-spacing: 0.6px;
+  }
+
+  .kv-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin: 0;
+  }
+  .kv-table td {
+    padding: 1px 0;
+    font-size: {{ precuenta_tipografia.kv }};
+    vertical-align: top;
+  }
+  .kv-label {
+    text-align: left;
+    padding-left: 0;
+    white-space: nowrap;
+    width: 40%;
+  }
+  .kv-value {
+    text-align: right;
+    padding-right: 0;
+    overflow-wrap: anywhere;
+    width: 60%;
+  }
+
+  .items-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-top: 2px;
+    font-family: "Courier New", monospace;
+    font-size: {{ precuenta_tipografia.body }};
+  }
+  .items-table thead th {
+    font-size: {{ precuenta_tipografia.th }};
+    font-weight: 700;
+    padding: {{ precuenta_tipografia.pad_sm }} {{ precuenta_tipografia.pad_sm }};
+    background: #ffffff;
+    border-top: 1px solid #cfcfcf;
+    border-bottom: 1px solid #cfcfcf;
+  }
+  .items-table td {
+    padding: {{ precuenta_tipografia.pad_sm }} {{ precuenta_tipografia.pad_sm }};
+    vertical-align: top;
+  }
+  .items-table tbody td {
+    border-bottom: 1px solid #cfcfcf;
+  }
+  .items-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .col-prod { width: 40%; text-align: left; word-wrap: break-word; overflow-wrap: anywhere; }
+  .col-cant { width: 15%; text-align: right; font-size: {{ precuenta_tipografia.small }}; }
+  .col-price { width: 20%; text-align: right; font-size: {{ precuenta_tipografia.small }}; }
+  .col-total { width: 25%; text-align: right; font-size: {{ precuenta_tipografia.small }}; }
+
+  .section-box {
+    background: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 2px;
+    padding: 2px 3px;
+    margin-top: 4px;
+  }
+  .section-heading {
+    font-size: {{ precuenta_tipografia.section_heading }};
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+
+  .tax-title {
+    margin-top: 2px;
+    font-weight: 700;
+    page-break-after: avoid;
+  }
+  .tax-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-top: 2px;
+    font-family: "Courier New", monospace;
+    font-size: {{ precuenta_tipografia.tax }};
+    color: #000;
+  }
+  .tax-table thead th {
+    font-size: {{ precuenta_tipografia.xs }};
+    font-weight: 700;
+    padding: {{ precuenta_tipografia.pad_sm }};
+    background: #ffffff;
+    border-top: 1px solid #cfcfcf;
+    border-bottom: 1px solid #cfcfcf;
+    text-align: left;
+  }
+  .tax-table.tax-3col thead th.tax-col-base,
+  .tax-table.tax-3col thead th.tax-col-total {
+    text-align: right;
+  }
+  .tax-table td {
+    padding: {{ precuenta_tipografia.pad_sm }};
+    border-bottom: 1px solid #d9d9d9;
+    vertical-align: top;
+  }
+  .tax-table tbody tr:last-child td { border-bottom: none; }
+  .tax-table.tax-3col .tax-col-name { width: 42%; overflow-wrap: anywhere; }
+  .tax-table.tax-3col .tax-col-base { width: 29%; text-align: right; white-space: nowrap; }
+  .tax-table.tax-3col .tax-col-total { width: 29%; text-align: right; white-space: nowrap; }
+  .tax-table.tax-3col td.tax-col-base,
+  .tax-table.tax-3col td.tax-col-total {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .total-box {
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #000;
+    padding: 4px 2px;
+    margin-top: 4px;
+    background: #ffffff;
+    page-break-inside: avoid;
+  }
+  .total-pay { font-size: {{ precuenta_tipografia.total_pay }}; font-weight: 800; }
+
+  .footer-box {
+    margin-top: 2px;
+    border-top: none;
+    padding-top: 0;
+    text-align: center;
+    font-size: {{ precuenta_tipografia.footer }};
+    line-height: 1.2;
+    page-break-inside: avoid;
+  }
+
+  .fpago-mini th,
+  .fpago-mini td {
+    font-size: {{ precuenta_tipografia.small }};
+  }
+  .label-fpago {
+    font-size: {{ precuenta_tipografia.section_heading }};
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .fp-tipo { width: 16%; text-align: left; }
+  .fp-numdoc { width: 30%; text-align: left; word-break: break-all; }
+  .fp-fecha { width: 24%; text-align: center; }
+  .fp-val { width: 30%; text-align: right; }
+  .sep-sub { letter-spacing: 0; }
+  .col-grupo { width: 52%; text-align: left; word-break: break-word; }
+  .items-producto .col-p-desc { text-align: left; font-weight: 600; }
+  .items-producto .col-p-x { width: 8%; text-align: center; }
+  .items-producto .col-p-cant { width: 16%; text-align: right; }
+  .items-producto .col-p-pu { width: 22%; text-align: right; }
+  .items-producto .col-p-descuento { width: 22%; text-align: right; }
+  .items-producto .col-p-tot { width: 22%; text-align: right; }
+  .tax-table.tax-3col thead th.tax-col-base { text-align: right; }
+  .tax-table.tax-3col thead th.tax-col-name,
+  .tax-table.tax-3col tbody td.tax-col-name { text-align: center; }
+  .tax-table.tax-3col thead th.tax-col-total { text-align: right; }
+  .tax-table.tax-3col .tax-col-base { width: 32%; }
+  .tax-table.tax-3col .tax-col-name { width: 36%; }
+  .tax-table.tax-3col .tax-col-total { width: 32%; }
+
+  {% include "pdf_templates/snippets/tirilla_pos_legibilidad_termica.html" %}
+</style>
+{% endblock %}
+
+{% block content %}
+{% include "pdf_templates/snippets/logo_empresa_slot.html" with class_name="logo" %}
+
+<div class="center title">{{ empresa.razon_social|default:payload.cabecera.empresa|default:"N/A" }}</div>
+<div class="row center bold">{{ empresa|etiqueta_nit_empresa }}: {{ empresa.nit|default:payload.cabecera.nit|default:"N/A"|formato_nit }}</div>
+
+<div class="box-title center">{{ payload.cabecera.titulo }}</div>
+
+<div class="meta-block">
+  <table class="kv-table">
+    <tbody>
+      <tr>
+        <td class="kv-label">Bodega:</td>
+        <td class="kv-value">{{ payload.cabecera.bodega }}</td>
+      </tr>
+      <tr>
+        <td class="kv-label">Tipos documento:</td>
+        <td class="kv-value">{% firstof payload.cabecera.tipos_documento payload.cabecera.prefijo_documento payload.cabecera.prefijo_bodega %}</td>
+      </tr>
+      <tr>
+        <td class="kv-label">Periodo:</td>
+        <td class="kv-value">{{ payload.cabecera.periodo_fmt }}</td>
+      </tr>
+      <tr>
+        <td class="kv-label">Agrupación:</td>
+        <td class="kv-value">{{ payload.cabecera.agrupacion_legible|default:payload.cabecera.agrupacion }}</td>
+      </tr>
+      {% if payload.cabecera.sin_iva %}
+      <tr>
+        <td class="kv-label">Precios:</td>
+        <td class="kv-value bold">Sin IVA</td>
+      </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+
+<div class="row small center muted">Impreso: {% now "d/m/Y H:i:s" %}</div>
+<div class="sep"></div>
+
+{% if payload.cabecera.informe_por == "forma_pago" %}
+  {% if payload.registros %}
+    {% for bloque in payload.registros %}
+    <div class="section-box">
+      <div class="label-fpago">Forma de pago: {{ bloque.forma_pago_etiqueta }}</div>
+      <table class="items-table fpago-mini">
+        <thead>
+          <tr>
+            <th class="fp-tipo">Tipo</th>
+            <th class="fp-numdoc">Número</th>
+            <th class="fp-fecha">Fecha</th>
+            <th class="fp-val">Valor</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for l in bloque.documentos %}
+          <tr>
+            <td class="fp-tipo">{{ l.tipo_documento }}</td>
+            <td class="fp-numdoc">{{ l.numero_documento_fmt|default:l.numero_fmt }}</td>
+            <td class="fp-fecha">{{ l.fecha_fmt }}</td>
+            <td class="fp-val">{{ l.valor_fmt }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div class="row right small bold sep-sub">----------------</div>
+      <div class="row right small bold">Total forma de dago {{ bloque.subtotal_fmt }}</div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="row bold center">No hay movimientos en el periodo</div>
+  {% endif %}
+{% else %}
+  {% if payload.registros %}
+    {% if payload.cabecera.informe_por == "grupo" %}
+    <table class="items-table">
+      <thead>
+        <tr>
+          <th class="col-grupo">Descripción grupo</th>
+          <th class="col-cant">Cant</th>
+          <th class="col-total">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for registro in payload.registros %}
+        <tr>
+          <td class="col-grupo">{{ registro.grupo_etiqueta|default:registro.etiqueta }}</td>
+          <td class="col-cant">{{ registro.cantidad_fmt }}</td>
+          <td class="col-total">{{ registro.total_fmt }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+  <table class="items-table items-producto">
+    <thead>
+      <tr>
+        <th class="col-p-cant">Cant</th>
+        <th class="col-p-x"></th>
+        <th class="col-p-pu">Precio</th>
+        <th class="col-p-descuento">Desc.</th>
+        <th class="col-p-tot">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for registro in payload.registros %}
+      <tr class="prod-title">
+        <td class="col-p-desc" colspan="5">{{ registro.codigo|default:"" }}  {{ registro.descripcion|default:registro.etiqueta }}</td>
+      </tr>
+      <tr class="prod-numbers">
+        <td class="col-p-cant">{{ registro.cantidad_fmt }}</td>
+        <td class="col-p-x small">X</td>
+        <td class="col-p-pu">{{ registro.precio_unitario_fmt }}</td>
+        <td class="col-p-descuento">{{ registro.descuento_fmt }}</td>
+        <td class="col-p-tot">{{ registro.total_fmt }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+    {% endif %}
+  {% else %}
+  <div class="row bold center">No hay movimientos en el periodo</div>
+  {% endif %}
+{% endif %}
+
+<div class="sep"></div>
+<div class="total-box">
+  <div class="row center total-pay">{{ payload.totales.texto_resumen }}</div>
+</div>
+
+<div class="sep"></div>
+{% if payload.tributario %}
+<div class="row tax-title center">- - - - - Información tributaria - - - - -</div>
+<table class="tax-table tax-3col">
+  <thead>
+    <tr>
+      <th class="tax-col-base">Base</th>
+      <th class="tax-col-name">Tarifa</th>
+      <th class="tax-col-total">Valor</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for t in payload.tributario %}
+    <tr>
+      <td class="tax-col-base">{{ t.base_fmt }}</td>
+      <td class="tax-col-name">{{ t.tarifa }}</td>
+      <td class="tax-col-total">{{ t.valor_fmt }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<div class="section-box small">
+  <div class="row"><span class="bold">Bolsas:</span> {{ payload.bolsas.cantidad }} u. · <span class="bold">INC bolsas:</span> {{ payload.bolsas.total_inc_fmt }}</div>
+</div>
+
+<div class="footer-box">
+  <div>Software desarrollado por: OCEANICSA</div>
+  <div>Nit: 901.057.473</div>
+  <div>https://oceanicsa.com/</div>
+</div>
+{% endblock %}

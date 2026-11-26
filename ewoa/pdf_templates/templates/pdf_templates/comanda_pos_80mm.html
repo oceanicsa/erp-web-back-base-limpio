@@ -1,0 +1,110 @@
+{% extends "pdf_templates/base.html" %}
+{% load number_format %}
+
+{% block title %}Comanda — {{ cabecera.documento_ref }}{% endblock %}
+
+{% block extra_css %}
+<style>
+  table { page-break-inside: auto !important; }
+  tr { page-break-inside: auto !important; page-break-after: auto !important; }
+
+  {% for seccion in secciones %}
+  @page ticket-{{ forloop.counter0 }} {
+    size: {{ ancho_impresora_pos_mm }}mm {{ seccion.alto_mm }}mm;
+    margin: 4mm 4mm;
+  }
+  .ticket-{{ forloop.counter0 }} {
+    page: ticket-{{ forloop.counter0 }};
+  }
+  {% endfor %}
+
+  body {
+    font-family: "Courier New", Courier, monospace;
+    font-size: {{ comanda_tipografia.body }};
+    line-height: {{ comanda_tipografia.line_height }};
+    max-width: none !important;
+    width: {{ ancho_impresion_util_mm }}mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #000;
+  }
+
+  .ticket {
+    margin: 0;
+    padding: 0;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .ticket:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .titulo {
+    text-align: center;
+    font-size: {{ comanda_tipografia.title }};
+    font-weight: 700;
+    margin: 0 0 6px 0;
+  }
+
+  .mesa {
+    font-size: {{ comanda_tipografia.mesa }};
+    font-weight: 700;
+    margin: 0 0 4px 0;
+  }
+
+  .line {
+    margin: 0 0 3px 0;
+    font-size: {{ comanda_tipografia.body }};
+  }
+
+  .sep {
+    margin: 8px 0;
+    letter-spacing: 0;
+    font-size: {{ comanda_tipografia.body }};
+  }
+
+  .spacer {
+    height: {{ comanda_tipografia.spacer }};
+  }
+
+  .item {
+    margin: 0 0 6px 0;
+    font-size: {{ comanda_tipografia.item }};
+    font-weight: 700;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .obs {
+    margin: 0 0 6px 0;
+    padding-left: 14px;
+    font-size: {{ comanda_tipografia.body }};
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+{% for seccion in secciones %}
+<div class="ticket ticket-{{ forloop.counter0 }}">
+  <div class="titulo">{{ seccion.titulo }}</div>
+  <div class="spacer"></div>
+  <div class="mesa">Mesa: {{ cabecera.mesa }}</div>
+  {% if cabecera.seccion_restaurante %}
+  <div class="line">Sección: {{ cabecera.seccion_restaurante }}</div>
+  {% endif %}
+  <div class="line">{{ cabecera.documento_ref }}</div>
+  <div class="line">Impreso: {{ cabecera.impreso_en }}</div>
+  <div class="sep">--------------------------------</div>
+  <div class="spacer"></div>
+  {% for linea in seccion.lineas %}
+  <div class="item">{{ linea.cantidad }} x {{ linea.nombre }}</div>
+  {% if linea.observacion %}
+  <div class="obs">   Obs: {{ linea.observacion|observaciones_impresion }}</div>
+  {% endif %}
+  {% endfor %}
+  <div class="spacer"></div>
+</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,1545 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-11-25 02:40+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ewoa/core/admin.py:317 ewoa/core/models/clients_providers.py:15
+#: ewoa/core/models/clients_providers.py:24
+msgid "identification type"
+msgstr "tipo de identificación"
+
+#: ewoa/core/models/business_unit.py:12
+#: ewoa/inventory/models/documents.py:85
+msgid "business unit"
+msgstr "unidad de negocio"
+
+#: ewoa/core/models/business_unit.py:13
+msgid "business units"
+msgstr "unidades de negocio"
+
+#: ewoa/core/models/channel.py:12
+#: ewoa/core/models/references_and_items.py:34
+msgid "channel"
+msgstr "canal"
+
+#: ewoa/core/models/channel.py:13
+msgid "channels"
+msgstr "canales"
+
+#: ewoa/core/models/clients_providers.py:16
+msgid "identification types"
+msgstr "tipos de identificación"
+
+#: ewoa/core/models/clients_providers.py:26
+msgid "identification"
+msgstr "identificación"
+
+#: ewoa/core/models/clients_providers.py:27
+msgid "commercial name"
+msgstr "nombre comercial"
+
+#: ewoa/core/models/clients_providers.py:28
+msgid "legal name"
+msgstr "nombre legal"
+
+#: ewoa/core/models/clients_providers.py:29
+msgid "first name"
+msgstr "nombres"
+
+#: ewoa/core/models/clients_providers.py:30
+msgid "last name"
+msgstr "apellidos"
+
+#: ewoa/core/models/clients_providers.py:31
+#: ewoa/core/models/references_and_items.py:107
+#: ewoa/core/models/references_and_items.py:229
+#: ewoa/importer/models/core.py:238 ewoa/importer/models/core.py:294
+#: ewoa/importer/models/core.py:472 ewoa/importer/models/core.py:542
+#: ewoa/importer/models/inventory.py:213 ewoa/inventory/models/documents.py:97
+msgid "observations"
+msgstr "observaciones"
+
+#: ewoa/core/models/clients_providers.py:32
+msgid "is client"
+msgstr "es cliente"
+
+#: ewoa/core/models/clients_providers.py:33
+msgid "is provider"
+msgstr "es proveedor"
+
+#: ewoa/core/models/clients_providers.py:39
+#: ewoa/core/models/clients_providers.py:129
+#: ewoa/core/models/country.py:30 ewoa/core/models/country.py:36
+msgid "zone"
+msgstr "zona"
+
+#: ewoa/core/models/clients_providers.py:41
+msgid "for services"
+msgstr "para servicios"
+
+#: ewoa/core/models/clients_providers.py:46
+#: ewoa/core/models/clients_providers.py:107
+#: ewoa/core/models/clients_providers.py:147
+#: ewoa/core/models/clients_providers.py:173
+#: ewoa/core/models/clients_providers.py:199
+#: ewoa/inventory/models/documents.py:66
+msgid "client / provider"
+msgstr "cliente / proveedor"
+
+#: ewoa/core/models/clients_providers.py:47 ewoa/dashboard.py:65
+msgid "clients / providers"
+msgstr "clientes / proveedores"
+
+#: ewoa/core/models/clients_providers.py:58
+msgid "full name"
+msgstr "nombre completo"
+
+#: ewoa/core/models/clients_providers.py:82
+msgid "address type"
+msgstr "tipo de dirección"
+
+#: ewoa/core/models/clients_providers.py:83
+msgid "address types"
+msgstr "tipos de dirección"
+
+#: ewoa/core/models/clients_providers.py:90
+msgid "email type"
+msgstr "tipo de email"
+
+#: ewoa/core/models/clients_providers.py:91
+msgid "email types"
+msgstr "tipos de email"
+
+#: ewoa/core/models/clients_providers.py:98
+msgid "telephone type"
+msgstr "tipo de teléfono"
+
+#: ewoa/core/models/clients_providers.py:99
+msgid "telephone types"
+msgstr "tipos de telefono"
+
+#: ewoa/core/models/clients_providers.py:109
+#: ewoa/core/models/clients_providers.py:135
+msgid "address"
+msgstr "dirección"
+
+#: ewoa/core/models/clients_providers.py:115
+#: ewoa/core/models/clients_providers.py:155
+#: ewoa/core/models/clients_providers.py:181
+#: ewoa/inventory/models/location.py:25
+msgid "type"
+msgstr "tipo"
+
+#: ewoa/core/models/clients_providers.py:122
+#: ewoa/core/models/country.py:43 ewoa/inventory/models/warehouse.py:26
+msgid "city"
+msgstr "ciudad"
+
+#: ewoa/core/models/clients_providers.py:136
+msgid "addresses"
+msgstr "direcciones"
+
+#: ewoa/core/models/clients_providers.py:149
+#: ewoa/core/models/clients_providers.py:161
+msgid "email"
+msgstr "email"
+
+#: ewoa/core/models/clients_providers.py:162
+msgid "emails"
+msgstr "emails"
+
+#: ewoa/core/models/clients_providers.py:175
+#: ewoa/core/models/clients_providers.py:187
+#: ewoa/inventory/models/warehouse.py:28
+msgid "telephone"
+msgstr "teléfono"
+
+#: ewoa/core/models/clients_providers.py:188
+msgid "telephones"
+msgstr "teléfonos"
+
+#: ewoa/core/models/clients_providers.py:201
+#: ewoa/core/models/generic_property.py:17
+#: ewoa/core/models/mixins.py:69
+#: ewoa/core/models/references_and_items.py:98
+#: ewoa/core/models/references_and_items.py:225
+#: ewoa/core/models/tax_rate.py:11 ewoa/importer/models/core.py:55
+#: ewoa/importer/models/core.py:89 ewoa/importer/models/core.py:111
+#: ewoa/importer/models/core.py:143 ewoa/importer/models/core.py:166
+#: ewoa/importer/models/core.py:196 ewoa/importer/models/core.py:218
+#: ewoa/importer/models/core.py:274 ewoa/importer/models/core.py:448
+#: ewoa/importer/models/core.py:518 ewoa/importer/models/generic.py:43
+#: ewoa/importer/models/generic.py:73 ewoa/importer/tests/test_core.py:88
+#: ewoa/importer/tests/test_core.py:133 ewoa/importer/tests/test_core.py:165
+#: ewoa/importer/tests/test_generic.py:34 ewoa/sales/models.py:21
+#: ewoa/sales/models.py:160
+msgid "description"
+msgstr "descripción"
+
+#: ewoa/core/models/clients_providers.py:202
+#: ewoa/core/models/generic_property.py:40
+msgid "value"
+msgstr "valor"
+
+#: ewoa/core/models/clients_providers.py:207
+#: ewoa/core/models/clients_providers.py:208
+#: ewoa/core/models/references_and_items.py:145 ewoa/audit/models.py:197
+msgid "additional data"
+msgstr "datos adicionales"
+
+#: ewoa/core/models/collection.py:15
+#: ewoa/core/models/references_and_items.py:58
+#: ewoa/core/models/season.py:12
+msgid "season"
+msgstr "temporada"
+
+#: ewoa/core/models/collection.py:19 ewoa/importer/models/core.py:113
+msgid "initial date"
+msgstr "fecha inicial"
+
+#: ewoa/core/models/collection.py:20 ewoa/importer/models/core.py:114
+#: ewoa/importer/models/core.py:146 ewoa/importer/tests/test_core.py:91
+msgid "end date"
+msgstr "fecha final"
+
+#: ewoa/core/models/collection.py:24
+#: ewoa/core/models/references_and_items.py:36 ewoa/sales/models.py:51
+#: ewoa/sales/models.py:117
+msgid "collection"
+msgstr "colección"
+
+#: ewoa/core/models/collection.py:25
+msgid "collections"
+msgstr "colecciones"
+
+#: ewoa/core/models/color.py:13
+msgid "color family"
+msgstr "familia de color"
+
+#: ewoa/core/models/color.py:14
+msgid "color families"
+msgstr "familias de color"
+
+#: ewoa/core/models/color.py:23
+msgid "family"
+msgstr "familia"
+
+#: ewoa/core/models/color.py:30
+#: ewoa/core/models/references_and_items.py:128
+msgid "color"
+msgstr "color"
+
+#: ewoa/core/models/color.py:31
+msgid "colors"
+msgstr "colores"
+
+#: ewoa/core/models/composition.py:12
+#: ewoa/core/models/references_and_items.py:39
+msgid "composition"
+msgstr "composición"
+
+#: ewoa/core/models/composition.py:13
+msgid "compositions"
+msgstr "composiciones"
+
+#: ewoa/core/models/concept.py:12
+#: ewoa/core/models/references_and_items.py:41
+msgid "concept"
+msgstr "concepto"
+
+#: ewoa/core/models/concept.py:13
+msgid "concepts"
+msgstr "conceptos"
+
+#: ewoa/core/models/costcenter.py:12
+#: ewoa/core/models/references_and_items.py:43
+#: ewoa/inventory/models/documents.py:78
+msgid "cost center"
+msgstr "centro de costo"
+
+#: ewoa/core/models/costcenter.py:13
+msgid "cost centers"
+msgstr "centros de costo"
+
+#: ewoa/core/models/country.py:15 ewoa/core/models/country.py:22
+msgid "country"
+msgstr "país"
+
+#: ewoa/core/models/country.py:16
+msgid "countries"
+msgstr "países"
+
+#: ewoa/core/models/country.py:31
+msgid "zones"
+msgstr "zonas"
+
+#: ewoa/core/models/country.py:38 ewoa/core/models/group.py:26
+msgid "alternative code"
+msgstr "código alternativo"
+
+#: ewoa/core/models/country.py:44
+msgid "cities"
+msgstr "ciudades"
+
+#: ewoa/core/models/design.py:12
+#: ewoa/core/models/references_and_items.py:45
+msgid "design"
+msgstr "diseño"
+
+#: ewoa/core/models/design.py:13
+msgid "designs"
+msgstr "diseños"
+
+#: ewoa/core/models/generic_property.py:16
+#: ewoa/core/models/generic_property.py:73 ewoa/sales/models.py:159
+msgid "name"
+msgstr "nombre"
+
+#: ewoa/core/models/generic_property.py:19
+msgid "can make multiple selections"
+msgstr "puede hacer selecciones múltiples"
+
+#: ewoa/core/models/generic_property.py:25
+msgid "generic property choice group"
+msgstr "grupo de opciones para propiedades genéricas"
+
+#: ewoa/core/models/generic_property.py:26
+msgid "generic properties choice groups"
+msgstr "grupos de opciones para propiedades genéricas"
+
+#: ewoa/core/models/generic_property.py:42
+#: ewoa/core/models/group.py:16 ewoa/core/models/group.py:23
+msgid "group"
+msgstr "grupo"
+
+#: ewoa/core/models/generic_property.py:49
+msgid "generic property choice"
+msgstr "opción de propiedad genérica"
+
+#: ewoa/core/models/generic_property.py:50
+msgid "generic properties choices"
+msgstr "opciones de propiedad genérica"
+
+#: ewoa/core/models/generic_property.py:66
+msgid "True / False"
+msgstr "Verdadero / Falso"
+
+#: ewoa/core/models/generic_property.py:67
+msgid "Date"
+msgstr "Fecha"
+
+#: ewoa/core/models/generic_property.py:68
+msgid "Integer"
+msgstr "Entero"
+
+#: ewoa/core/models/generic_property.py:69
+msgid "Decimal"
+msgstr "Decimal"
+
+#: ewoa/core/models/generic_property.py:70
+msgid "Text"
+msgstr "Texto"
+
+#: ewoa/core/models/generic_property.py:71
+msgid "List"
+msgstr "Lista"
+
+#: ewoa/core/models/generic_property.py:74
+msgid "help text"
+msgstr "texto de ayuda"
+
+#: ewoa/core/models/generic_property.py:77
+msgid "slug"
+msgstr "slug"
+
+#: ewoa/core/models/generic_property.py:82
+msgid "Short unique attribute label"
+msgstr "Etiqueta de atributo única"
+
+#: ewoa/core/models/generic_property.py:85
+msgid "field type"
+msgstr "tipo de campo"
+
+#: ewoa/core/models/generic_property.py:87
+msgid "initial value"
+msgstr "valor inicial"
+
+#: ewoa/core/models/generic_property.py:90
+msgid "choice group"
+msgstr "grupo de opciones"
+
+#: ewoa/core/models/generic_property.py:95
+msgid "is required"
+msgstr "es requerido"
+
+#: ewoa/core/models/generic_property.py:100
+msgid "generic property"
+msgstr "propiedad genérica"
+
+#: ewoa/core/models/generic_property.py:101
+msgid "generic properties"
+msgstr "propiedades genéricas"
+
+#: ewoa/core/models/generic_property.py:124
+msgid "You must set the choice group for multiple choice attributes"
+msgstr ""
+"Debes establecer el grupo de opciones para atributos de selección múltiple"
+
+#: ewoa/core/models/generic_property.py:129
+msgid "You can only assign a choice group to multiple choice attributes"
+msgstr ""
+"Solo puedes asignar un grupo de opciones para atributos de selección múltiple"
+
+#: ewoa/core/models/group.py:12
+msgid "for imperfects"
+msgstr "para imperfectos"
+
+#: ewoa/core/models/group.py:17
+msgid "groups"
+msgstr "grupos"
+
+#: ewoa/core/models/group.py:28 ewoa/core/models/size.py:26
+msgid "sizes"
+msgstr "tamaños"
+
+#: ewoa/core/models/group.py:32
+#: ewoa/core/models/references_and_items.py:47 ewoa/sales/models.py:47
+#: ewoa/sales/models.py:113
+msgid "subgroup"
+msgstr "subgrupo"
+
+#: ewoa/core/models/group.py:33
+msgid "subgroups"
+msgstr "subgrupos"
+
+#: ewoa/core/models/inventory_type.py:10
+msgid "finished product"
+msgstr "producto terminado"
+
+#: ewoa/core/models/inventory_type.py:14
+#: ewoa/core/models/references_and_items.py:50
+msgid "inventory type"
+msgstr "tipo de inventario"
+
+#: ewoa/core/models/inventory_type.py:15
+msgid "inventory types"
+msgstr "tipos de inventario"
+
+#: ewoa/core/models/measure_unit.py:12
+#: ewoa/core/models/references_and_items.py:53
+msgid "measure unit"
+msgstr "unidad de medida"
+
+#: ewoa/core/models/measure_unit.py:13
+msgid "measure units"
+msgstr "unidades de medida"
+
+#: ewoa/core/models/mixins.py:10
+msgid "is not active"
+msgstr "no está activo"
+
+#: ewoa/core/models/mixins.py:11
+msgid "is not for products"
+msgstr "no es para productos"
+
+#: ewoa/core/models/mixins.py:12
+msgid "is not for materials"
+msgstr "no es para materiales"
+
+#: ewoa/core/models/mixins.py:13
+msgid "is not for articles"
+msgstr "no es para artículos"
+
+#: ewoa/core/models/mixins.py:18 ewoa/importer/models/core.py:56
+#: ewoa/importer/models/core.py:90 ewoa/importer/models/core.py:115
+#: ewoa/importer/models/core.py:147 ewoa/importer/models/core.py:169
+#: ewoa/importer/models/core.py:199 ewoa/importer/tests/test_core.py:92
+#: ewoa/importer/tests/test_core.py:136 ewoa/importer/tests/test_core.py:166
+msgid "for products"
+msgstr "para productos"
+
+#: ewoa/core/models/mixins.py:19 ewoa/importer/models/core.py:57
+#: ewoa/importer/models/core.py:91 ewoa/importer/models/core.py:116
+#: ewoa/importer/models/core.py:148 ewoa/importer/models/core.py:170
+#: ewoa/importer/models/core.py:200 ewoa/importer/tests/test_core.py:93
+#: ewoa/importer/tests/test_core.py:137 ewoa/importer/tests/test_core.py:167
+msgid "for materials"
+msgstr "para materiales"
+
+#: ewoa/core/models/mixins.py:20
+msgid "for articles"
+msgstr "para artículos"
+
+#: ewoa/core/models/mixins.py:52
+#: ewoa/core/models/references_and_items.py:105
+#: ewoa/core/models/references_and_items.py:226
+#: ewoa/importer/models/core.py:236 ewoa/importer/models/core.py:292
+#: ewoa/importer/models/core.py:470 ewoa/importer/models/core.py:540
+#: ewoa/inventory/models/balances.py:304
+msgid "is active"
+msgstr "está activo"
+
+#: ewoa/core/models/mixins.py:68
+#: ewoa/core/models/references_and_items.py:97
+#: ewoa/core/models/references_and_items.py:127
+#: ewoa/core/models/size.py:19 ewoa/importer/models/core.py:54
+#: ewoa/importer/models/core.py:88 ewoa/importer/models/core.py:110
+#: ewoa/importer/models/core.py:142 ewoa/importer/models/core.py:165
+#: ewoa/importer/models/core.py:195 ewoa/importer/models/core.py:217
+#: ewoa/importer/models/core.py:273 ewoa/importer/models/core.py:353
+#: ewoa/importer/models/core.py:354 ewoa/importer/models/core.py:384
+#: ewoa/importer/models/core.py:447 ewoa/importer/models/core.py:517
+#: ewoa/importer/models/generic.py:42 ewoa/importer/models/generic.py:72
+#: ewoa/importer/tests/test_core.py:87 ewoa/importer/tests/test_core.py:132
+#: ewoa/importer/tests/test_core.py:164 ewoa/importer/tests/test_generic.py:33
+#: ewoa/sales/models.py:20
+msgid "code"
+msgstr "código"
+
+#: ewoa/core/models/prototype.py:12
+#: ewoa/core/models/references_and_items.py:56
+msgid "prototype"
+msgstr "prototipo"
+
+#: ewoa/core/models/prototype.py:13
+msgid "prototypes"
+msgstr "prototipos"
+
+#: ewoa/core/models/references_and_items.py:60
+#: ewoa/core/models/tax_rate.py:17 ewoa/importer/models/core.py:288
+#: ewoa/importer/models/core.py:536
+msgid "tax rate"
+msgstr "tasa de impuesto"
+
+#: ewoa/core/models/references_and_items.py:63
+msgid "imperfect group"
+msgstr "grupo de imperfectos"
+
+#: ewoa/core/models/references_and_items.py:67
+msgid "provider"
+msgstr "proveedor"
+
+#: ewoa/core/models/references_and_items.py:99
+#: ewoa/core/models/references_and_items.py:139
+#: ewoa/importer/models/core.py:219 ewoa/importer/models/core.py:275
+#: ewoa/importer/models/core.py:359 ewoa/importer/models/core.py:389
+#: ewoa/importer/models/core.py:453 ewoa/importer/models/core.py:523
+msgid "creation time"
+msgstr "tiempo de creación"
+
+#: ewoa/core/models/references_and_items.py:100
+#: ewoa/core/models/references_and_items.py:140
+#: ewoa/importer/models/core.py:220 ewoa/importer/models/core.py:276
+#: ewoa/importer/models/core.py:360 ewoa/importer/models/core.py:390
+#: ewoa/importer/models/core.py:454 ewoa/importer/models/core.py:524
+msgid "update time"
+msgstr "tiempo de actualización"
+
+#: ewoa/core/models/references_and_items.py:103
+#: ewoa/core/models/references_and_items.py:142
+#: ewoa/importer/models/core.py:235 ewoa/importer/models/core.py:291
+#: ewoa/importer/models/core.py:361 ewoa/importer/models/core.py:391
+#: ewoa/importer/models/core.py:469 ewoa/importer/models/core.py:539
+msgid "price"
+msgstr "precio"
+
+#: ewoa/core/models/references_and_items.py:106
+#: ewoa/core/models/references_and_items.py:228
+#: ewoa/importer/models/core.py:237 ewoa/importer/models/core.py:293
+#: ewoa/importer/models/core.py:471 ewoa/importer/models/core.py:541
+#: ewoa/inventory/models/document_type.py:12
+#: ewoa/inventory/models/warehouse.py:30
+msgid "manage stocks"
+msgstr "administrar stock"
+
+#: ewoa/core/models/references_and_items.py:131
+#: ewoa/core/models/references_and_items.py:262
+msgid "secondary color"
+msgstr "color secundario"
+
+#: ewoa/core/models/references_and_items.py:135
+#: ewoa/core/models/size.py:25
+msgid "size"
+msgstr "tamaño"
+
+#: ewoa/core/models/references_and_items.py:137
+#: ewoa/importer/models/core.py:358 ewoa/importer/models/core.py:388
+#: ewoa/importer/models/core.py:452 ewoa/importer/models/core.py:522
+msgid "bar code"
+msgstr "código de barra"
+
+#: ewoa/core/models/references_and_items.py:169
+msgid "product reference"
+msgstr "referencia de producto"
+
+#: ewoa/core/models/references_and_items.py:170
+msgid "product references"
+msgstr "referencias de producto"
+
+#: ewoa/core/models/references_and_items.py:185
+msgid "material reference"
+msgstr "referencia de material"
+
+#: ewoa/core/models/references_and_items.py:186
+msgid "material references"
+msgstr "referencias de material"
+
+#: ewoa/core/models/references_and_items.py:191
+#: ewoa/core/models/references_and_items.py:208
+msgid "reference"
+msgstr "referencia"
+
+#: ewoa/core/models/references_and_items.py:197
+msgid "product item"
+msgstr "ítem de producto"
+
+#: ewoa/core/models/references_and_items.py:198
+msgid "product items"
+msgstr "ítems de producto"
+
+#: ewoa/core/models/references_and_items.py:214
+msgid "material item"
+msgstr "ítem de material"
+
+#: ewoa/core/models/references_and_items.py:215
+msgid "material items"
+msgstr "ítems de material"
+
+#: ewoa/core/models/references_and_items.py:234
+msgid "article"
+msgstr "artículo"
+
+#: ewoa/core/models/references_and_items.py:235
+msgid "articles"
+msgstr "artículos"
+
+#: ewoa/core/models/references_and_items.py:272
+msgid "product reference color"
+msgstr "color de referencia de producto"
+
+#: ewoa/core/models/references_and_items.py:273
+msgid "product reference colors"
+msgstr "colores de referencia de producto"
+
+#: ewoa/core/models/season.py:13
+msgid "seasons"
+msgstr "temporadas"
+
+#: ewoa/core/models/size.py:20
+msgid "order"
+msgstr "órden"
+
+#: ewoa/core/models/tax_rate.py:10 ewoa/importer/models/core.py:232
+#: ewoa/importer/models/core.py:466
+msgid "rate"
+msgstr "tasa"
+
+#: ewoa/core/models/tax_rate.py:12
+msgid "is default"
+msgstr "es por defecto"
+
+#: ewoa/core/models/tax_rate.py:18
+msgid "tax rates"
+msgstr "tasas de impuesto"
+
+#: ewoa/core/utils/product_reference_utils.py:22
+msgid "reference needs to have a subgroup associated"
+msgstr "la referencia debe tener un subgrupo asociado"
+
+#: ewoa/audit/models.py:175
+msgid "delete"
+msgstr "borrar"
+
+#: ewoa/audit/models.py:176
+msgid "update"
+msgstr "actualizar"
+
+#: ewoa/audit/models.py:177
+msgid "create"
+msgstr "crear"
+
+#: ewoa/audit/models.py:178
+msgid "custom"
+msgstr "personalizado"
+
+#: ewoa/audit/models.py:181
+msgid "action"
+msgstr "acción"
+
+#: ewoa/audit/models.py:182
+msgid "change message"
+msgstr "cambiar mensaje"
+
+#: ewoa/audit/models.py:189
+msgid "actor"
+msgstr "actor"
+
+#: ewoa/audit/models.py:192
+msgid "remote address"
+msgstr "dirección remota"
+
+#: ewoa/audit/models.py:194
+msgid "timestamp"
+msgstr "marca de tiempo"
+
+#: ewoa/audit/models.py:202
+msgid "human identification"
+msgstr "identificación humana"
+
+#: ewoa/audit/models.py:210
+msgid "content type"
+msgstr "tipo de contenido"
+
+#: ewoa/audit/models.py:215
+msgid "object id"
+msgstr "id de objeto"
+
+#: ewoa/audit/models.py:218
+msgid "object pk"
+msgstr "pk de objeto"
+
+#: ewoa/audit/models.py:220
+msgid "object representation"
+msgstr "representación de objeto"
+
+#: ewoa/audit/models.py:226
+msgid "log entry"
+msgstr "entrada de log"
+
+#: ewoa/audit/models.py:227
+msgid "log entries"
+msgstr "entradas de log"
+
+#: ewoa/dashboard.py:19
+msgid "admin"
+msgstr "admin"
+
+#: ewoa/dashboard.py:48
+msgid "core"
+msgstr "base"
+
+#: ewoa/dashboard.py:78
+msgid "references and items (experimental)"
+msgstr "items y referencias (experimental)"
+
+#: ewoa/dashboard.py:91
+msgid "inventory"
+msgstr "inventario"
+
+#: ewoa/dashboard.py:98
+msgid "sales"
+msgstr "ventas"
+
+#: ewoa/importer/api/views.py:151 ewoa/importer/tests/test_api_views.py:81
+msgid "Successful import"
+msgstr "importación exitosa"
+
+#: ewoa/importer/models/core.py:112 ewoa/importer/models/core.py:144
+#: ewoa/importer/models/core.py:231 ewoa/importer/models/core.py:287
+#: ewoa/importer/models/core.py:465 ewoa/importer/models/core.py:535
+#: ewoa/importer/tests/test_core.py:89
+msgid "season code"
+msgstr "código de temporada"
+
+#: ewoa/importer/models/core.py:145 ewoa/importer/tests/test_core.py:90
+msgid "init date"
+msgstr "fecha inicial"
+
+#: ewoa/importer/models/core.py:168 ewoa/importer/models/core.py:198
+#: ewoa/importer/tests/test_core.py:135
+msgid "family code"
+msgstr "código de familia"
+
+#: ewoa/importer/models/core.py:197 ewoa/importer/tests/test_core.py:134
+msgid "rgb"
+msgstr "rgb"
+
+#: ewoa/importer/models/core.py:221 ewoa/importer/models/core.py:277
+#: ewoa/importer/models/core.py:455 ewoa/importer/models/core.py:525
+msgid "channel code"
+msgstr "código de canal"
+
+#: ewoa/importer/models/core.py:222 ewoa/importer/models/core.py:278
+#: ewoa/importer/models/core.py:456 ewoa/importer/models/core.py:526
+msgid "collection code"
+msgstr "código de colección"
+
+#: ewoa/importer/models/core.py:223 ewoa/importer/models/core.py:279
+#: ewoa/importer/models/core.py:457 ewoa/importer/models/core.py:527
+msgid "composition code"
+msgstr "código de composición"
+
+#: ewoa/importer/models/core.py:224 ewoa/importer/models/core.py:280
+#: ewoa/importer/models/core.py:458 ewoa/importer/models/core.py:528
+msgid "concept code"
+msgstr "código de concepto"
+
+#: ewoa/importer/models/core.py:225 ewoa/importer/models/core.py:281
+#: ewoa/importer/models/core.py:459 ewoa/importer/models/core.py:529
+#: ewoa/importer/models/inventory.py:212
+msgid "cost center code"
+msgstr "código de centro de costo"
+
+#: ewoa/importer/models/core.py:226 ewoa/importer/models/core.py:282
+#: ewoa/importer/models/core.py:460 ewoa/importer/models/core.py:530
+msgid "design code"
+msgstr "código de diseño"
+
+#: ewoa/importer/models/core.py:227 ewoa/importer/models/core.py:283
+#: ewoa/importer/models/core.py:461 ewoa/importer/models/core.py:531
+msgid "subgroup code"
+msgstr "código de subgrupo"
+
+#: ewoa/importer/models/core.py:228 ewoa/importer/models/core.py:284
+#: ewoa/importer/models/core.py:462 ewoa/importer/models/core.py:532
+msgid "inventory type code"
+msgstr "código de tipo de inventario"
+
+#: ewoa/importer/models/core.py:229 ewoa/importer/models/core.py:285
+#: ewoa/importer/models/core.py:463 ewoa/importer/models/core.py:533
+msgid "measure unit code"
+msgstr "código de unidad de medida"
+
+#: ewoa/importer/models/core.py:230 ewoa/importer/models/core.py:286
+#: ewoa/importer/models/core.py:464 ewoa/importer/models/core.py:534
+msgid "prototype code"
+msgstr "código de prototipo"
+
+#: ewoa/importer/models/core.py:233 ewoa/importer/models/core.py:289
+#: ewoa/importer/models/core.py:467 ewoa/importer/models/core.py:537
+msgid "imperfect group code"
+msgstr "código de grupo de imperfectos"
+
+#: ewoa/importer/models/core.py:234 ewoa/importer/models/core.py:290
+#: ewoa/importer/models/core.py:468 ewoa/importer/models/core.py:538
+msgid "provider identification"
+msgstr "identificación de proveedor"
+
+#: ewoa/importer/models/core.py:355 ewoa/importer/models/core.py:385
+#: ewoa/importer/models/core.py:449 ewoa/importer/models/core.py:519
+msgid "color code"
+msgstr "código de color"
+
+#: ewoa/importer/models/core.py:356 ewoa/importer/models/core.py:386
+#: ewoa/importer/models/core.py:450 ewoa/importer/models/core.py:520
+msgid "secondary color code"
+msgstr "código de color secundario"
+
+#: ewoa/importer/models/core.py:357 ewoa/importer/models/core.py:387
+#: ewoa/importer/models/core.py:451 ewoa/importer/models/core.py:521
+msgid "size code"
+msgstr "código de talla"
+
+#: ewoa/importer/models/core.py:383
+msgid "reference code"
+msgstr "código de referencia"
+
+#: ewoa/importer/models/interface.py:16
+msgid "imported"
+msgstr "importado"
+
+#: ewoa/importer/models/inventory.py:206 ewoa/inventory/models/documents.py:51
+msgid "number"
+msgstr "número"
+
+#: ewoa/importer/models/inventory.py:207 ewoa/inventory/models/documents.py:52
+msgid "date"
+msgstr "fecha"
+
+#: ewoa/importer/models/inventory.py:208
+msgid "warehouse prefix code"
+msgstr "prefijo de bodega"
+
+#: ewoa/importer/models/inventory.py:209
+msgid "document type code"
+msgstr "código tipo de documento"
+
+#: ewoa/importer/models/inventory.py:210
+msgid "client provider identification"
+msgstr "identificación de cliente/proveedor"
+
+#: ewoa/importer/models/inventory.py:211
+msgid "username"
+msgstr "nombre de usuario"
+
+#: ewoa/importer/models/inventory.py:214 ewoa/inventory/models/documents.py:100
+msgid "is open"
+msgstr "está abierto"
+
+#: ewoa/importer/models/inventory.py:215 ewoa/inventory/models/documents.py:101
+msgid "is cancelled"
+msgstr "está anulado"
+
+#: ewoa/importer/models/inventory.py:216 ewoa/inventory/models/documents.py:103
+msgid "apply balances on close"
+msgstr "applicar saldos al cerrar"
+
+#: ewoa/importer/models/inventory.py:217
+msgid "item code"
+msgstr "código de item"
+
+#: ewoa/importer/models/inventory.py:218
+msgid "from location code"
+msgstr "código de ubicación origen"
+
+#: ewoa/importer/models/inventory.py:219
+msgid "to location code"
+msgstr "código de ubicación destino"
+
+#: ewoa/importer/models/inventory.py:220 ewoa/inventory/models/documents.py:276
+msgid "unitary cost"
+msgstr "costo unitario"
+
+#: ewoa/importer/models/inventory.py:221 ewoa/inventory/models/documents.py:278
+msgid "quantity"
+msgstr "cantidad"
+
+#: ewoa/importer/models/inventory.py:222
+msgid "business unit code"
+msgstr "código de unidad de negocio"
+
+#: ewoa/importer/models/inventory.py:223
+msgid "payment method code"
+msgstr ""
+
+#: ewoa/inventory/models/balances.py:23
+msgid "period is not active"
+msgstr "el periodo no está activo"
+
+#: ewoa/inventory/models/balances.py:24
+msgid "period does not exist"
+msgstr "el periodo no existe"
+
+#: ewoa/inventory/models/balances.py:41
+msgid "balance would be negative"
+msgstr "el saldo sería negativo"
+
+#: ewoa/inventory/models/balances.py:42
+msgid "cost would be negative"
+msgstr "el costo sería negativo"
+
+#: ewoa/inventory/models/balances.py:43
+msgid "cannot determine cost"
+msgstr "no se puede determinar el costo"
+
+#: ewoa/inventory/models/balances.py:49 ewoa/inventory/models/location.py:29
+msgid "location"
+msgstr "ubicación"
+
+#: ewoa/inventory/models/balances.py:51
+msgid "balance"
+msgstr "saldo"
+
+#: ewoa/inventory/models/balances.py:53
+msgid "balance committed"
+msgstr "saldo comprometido"
+
+#: ewoa/inventory/models/balances.py:55
+msgid "total cost"
+msgstr "costo total"
+
+#: ewoa/inventory/models/balances.py:57 ewoa/inventory/models/balances.py:301
+msgid "year"
+msgstr "año"
+
+#: ewoa/inventory/models/balances.py:59 ewoa/inventory/models/balances.py:303
+msgid "month"
+msgstr "mes"
+
+#: ewoa/inventory/models/balances.py:239 ewoa/inventory/models/balances.py:255
+#: ewoa/inventory/models/balances.py:271 ewoa/inventory/models/documents.py:428
+#: ewoa/inventory/models/documents.py:457
+#: ewoa/inventory/models/documents.py:486
+msgid "item"
+msgstr "item"
+
+#: ewoa/inventory/models/balances.py:245
+msgid "product balance"
+msgstr "saldo de producto"
+
+#: ewoa/inventory/models/balances.py:246
+msgid "product balances"
+msgstr "saldos de producto"
+
+#: ewoa/inventory/models/balances.py:261
+msgid "material balance"
+msgstr "saldo de material"
+
+#: ewoa/inventory/models/balances.py:262
+msgid "material balances"
+msgstr "saldos de material"
+
+#: ewoa/inventory/models/balances.py:277
+#, fuzzy
+msgid "article balance"
+msgstr "saldo de artículo"
+
+#: ewoa/inventory/models/balances.py:278
+msgid "article balances"
+msgstr "saldos de artículos"
+
+#: ewoa/inventory/models/balances.py:309
+msgid "period"
+msgstr "periodo"
+
+#: ewoa/inventory/models/balances.py:310
+msgid "periods"
+msgstr "periodos"
+
+#: ewoa/inventory/models/consecutive.py:59
+msgid "consecutive"
+msgstr "consecutivo"
+
+#: ewoa/inventory/models/consecutive.py:60
+msgid "consecutives"
+msgstr "consecutivos"
+
+#: ewoa/inventory/models/document_type.py:11
+msgid "is relocation"
+msgstr "is reubicación"
+
+#: ewoa/inventory/models/document_type.py:16
+msgid "Document Type"
+msgstr "tipo de documento"
+
+#: ewoa/inventory/models/document_type.py:17
+msgid "document types"
+msgstr "tipos de documento"
+
+#: ewoa/inventory/models/documents.py:42
+msgid "document is closed"
+msgstr "el documento está cerrado"
+
+#: ewoa/inventory/models/documents.py:43
+msgid "document is cancelled"
+msgstr "el documento está anulado"
+
+#: ewoa/inventory/models/documents.py:56 ewoa/inventory/models/warehouse.py:79
+msgid "warehouse prefix"
+msgstr "prefijo de bodega"
+
+#: ewoa/inventory/models/documents.py:61
+msgid "document type"
+msgstr "tipo de documento"
+
+#: ewoa/inventory/models/documents.py:73 ewoa/inventory/models/warehouse.py:39
+#: ewoa/sales/models.py:65
+msgid "user"
+msgstr "usuario"
+
+#: ewoa/inventory/models/documents.py:92
+#: ewoa/inventory/models/payment_method.py:24
+msgid "payment method"
+msgstr "método de pago"
+
+#: ewoa/inventory/models/documents.py:197
+msgid "product document header"
+msgstr "documento de productos"
+
+#: ewoa/inventory/models/documents.py:198
+msgid "product document headers"
+msgstr "documentos de productos"
+
+#: ewoa/inventory/models/documents.py:216
+msgid "material document header"
+msgstr "documento de materiales"
+
+#: ewoa/inventory/models/documents.py:217
+msgid "material document headers"
+msgstr "documento de materiales"
+
+#: ewoa/inventory/models/documents.py:235
+msgid "article document header"
+msgstr "documento de artículos"
+
+#: ewoa/inventory/models/documents.py:236
+msgid "article document headers"
+msgstr "documentos de artículos"
+
+#: ewoa/inventory/models/documents.py:251
+msgid "origin and destination locations must be different"
+msgstr "las ubicaciones origen y destino deben ser diferentes"
+
+#: ewoa/inventory/models/documents.py:252
+msgid "quantity must be positive"
+msgstr "la cantidad debe ser positiva"
+
+#: ewoa/inventory/models/documents.py:253
+msgid "unitary cost cannot be negative"
+msgstr "el costo unitario no puede ser negativo"
+
+#: ewoa/inventory/models/documents.py:254
+msgid "relocations must have a destination location"
+msgstr "las reubicaciones deben tener una ubicación destino"
+
+#: ewoa/inventory/models/documents.py:264
+msgid "from location"
+msgstr "ubicación origen"
+
+#: ewoa/inventory/models/documents.py:270
+msgid "to location"
+msgstr "ubicación destino"
+
+#: ewoa/inventory/models/documents.py:421
+#: ewoa/inventory/models/documents.py:450
+#: ewoa/inventory/models/documents.py:479
+msgid "header"
+msgstr "cabecera"
+
+#: ewoa/inventory/models/documents.py:436
+msgid "product document detail"
+msgstr "detalle de documento de productos"
+
+#: ewoa/inventory/models/documents.py:437
+msgid "product document details"
+msgstr "detalles de documentos de productos"
+
+#: ewoa/inventory/models/documents.py:465
+msgid "material document detail"
+msgstr "detalle de documento de materiales"
+
+#: ewoa/inventory/models/documents.py:466
+msgid "material document details"
+msgstr "detalles de documentos de materiales"
+
+#: ewoa/inventory/models/documents.py:494
+msgid "article document detail"
+msgstr "detalle de documento de artículos"
+
+#: ewoa/inventory/models/documents.py:495
+msgid "article document details"
+msgstr "detalles de documentos de artículos"
+
+#: ewoa/inventory/models/location.py:23 ewoa/inventory/models/warehouse.py:35
+#: ewoa/inventory/models/warehouse.py:41 ewoa/inventory/models/warehouse.py:71
+msgid "warehouse"
+msgstr "bodega"
+
+#: ewoa/inventory/models/location.py:30
+msgid "locations"
+msgstr "ubicaciones"
+
+#: ewoa/inventory/models/payment_method.py:11
+msgid "term in days must be zero for cash payment methods"
+msgstr "el plazo en días debe ser cero para pagos en efectivo"
+
+#: ewoa/inventory/models/payment_method.py:17
+msgid "is cash"
+msgstr "es efectivo"
+
+#: ewoa/inventory/models/payment_method.py:18
+msgid "term in days"
+msgstr "plazo en días"
+
+#: ewoa/inventory/models/payment_method.py:19
+msgid "debit account code"
+msgstr "código de cuenta débito"
+
+#: ewoa/inventory/models/payment_method.py:20
+msgid "credit account code"
+msgstr "código de cuenta cŕedito"
+
+#: ewoa/inventory/models/payment_method.py:25
+msgid "payment methods"
+msgstr "métodos de pago"
+
+#: ewoa/inventory/models/warehouse.py:29
+msgid "fax"
+msgstr "fax"
+
+#: ewoa/inventory/models/warehouse.py:31
+msgid "is store"
+msgstr "is almacén"
+
+#: ewoa/inventory/models/warehouse.py:43 ewoa/inventory/models/warehouse.py:74
+msgid "default"
+msgstr "es por defecto"
+
+#: ewoa/inventory/models/warehouse.py:49
+msgid "warehouse user"
+msgstr "usuario por bodega"
+
+#: ewoa/inventory/models/warehouse.py:50
+msgid "warehouse users"
+msgstr "usuarios por bodega"
+
+#: ewoa/inventory/models/warehouse.py:65
+msgid "The user does not have access to the warehouse"
+msgstr "el usuario no tiene permiso para acceder a la bodega"
+
+#: ewoa/inventory/models/warehouse.py:73
+msgid "prefix"
+msgstr "prefijo"
+
+#: ewoa/inventory/models/warehouse.py:80
+msgid "warehouse prefixes"
+msgstr "prefijos de bodega"
+
+#: ewoa/sales/apps.py:7
+msgid "Sales"
+msgstr "ventas"
+
+#: ewoa/sales/models.py:23 ewoa/sales/models.py:41
+msgid "minimum discount"
+msgstr "descuento mínimo"
+
+#: ewoa/sales/models.py:26 ewoa/sales/models.py:44
+msgid "maximum discount"
+msgstr "descuento máximo"
+
+#: ewoa/sales/models.py:33
+msgid "Seller Category"
+msgstr "categoría de vendedor"
+
+#: ewoa/sales/models.py:34
+msgid "Seller Categories"
+msgstr "categoría de vendedores"
+
+#: ewoa/sales/models.py:58
+msgid "Discount range by subgroup and collection"
+msgstr "rango de descuento por subgrupo y colección"
+
+#: ewoa/sales/models.py:59
+msgid "Discounts range by subgroup and collection"
+msgstr "rangos de descuento por subgrupo y colleción"
+
+#: ewoa/sales/models.py:67
+msgid "Category"
+msgstr "categoría"
+
+#: ewoa/sales/models.py:70 ewoa/sales/models.py:110
+msgid "discount"
+msgstr "descuento"
+
+#: ewoa/sales/models.py:73
+msgid "Photo"
+msgstr "foto"
+
+#: ewoa/sales/models.py:80
+msgid "Seller"
+msgstr "vendedor"
+
+#: ewoa/sales/models.py:81
+msgid "Sellers"
+msgstr "vendedores"
+
+#: ewoa/sales/models.py:97 ewoa/sales/models.py:148
+#, python-format
+msgid ""
+"Cannot set a discount outside the category range: %(minimum)d - %(maximum)d"
+msgstr ""
+"No se puede definir un descuento fuera del rango de la categoría: "
+"%(minimum)d - %(maximum)d"
+
+#: ewoa/sales/models.py:135
+msgid "There isn't a discount range defined for subgroup and collection"
+msgstr "No hay un rango de descuentos definido para el subgrupo y la colección"
+
+#: ewoa/sales/models.py:166
+msgid "available for all sellers"
+msgstr "disponible para todos los vendedores"
+
+#: ewoa/templates/account/account_inactive.html:5
+#: ewoa/templates/account/account_inactive.html:8
+msgid "Account Inactive"
+msgstr "Cuenta Inactiva"
+
+#: ewoa/templates/account/account_inactive.html:10
+msgid "This account is inactive."
+msgstr "Esta cuenta está inactiva."
+
+#: ewoa/templates/account/email.html:7
+msgid "Account"
+msgstr "Cuenta"
+
+#: ewoa/templates/account/email.html:10
+msgid "E-mail Addresses"
+msgstr "Dirección de E-mail"
+
+#: ewoa/templates/account/email.html:13
+msgid "The following e-mail addresses are associated with your account:"
+msgstr "La siguiente dirección de e-email está asociada a esta cuenta:"
+
+#: ewoa/templates/account/email.html:27
+msgid "Verified"
+msgstr "Verificado"
+
+#: ewoa/templates/account/email.html:29
+msgid "Unverified"
+msgstr "Sin verificar"
+
+#: ewoa/templates/account/email.html:31
+msgid "Primary"
+msgstr "Primario"
+
+#: ewoa/templates/account/email.html:37
+msgid "Make Primary"
+msgstr "Hacer Primario"
+
+#: ewoa/templates/account/email.html:38
+msgid "Re-send Verification"
+msgstr "Re-enviar Verificación"
+
+#: ewoa/templates/account/email.html:39
+msgid "Remove"
+msgstr "Remover"
+
+#: ewoa/templates/account/email.html:46
+msgid "Warning:"
+msgstr "Advertencia:"
+
+#: ewoa/templates/account/email.html:46
+msgid ""
+"You currently do not have any e-mail address set up. You should really add "
+"an e-mail address so you can receive notifications, reset your password, etc."
+msgstr ""
+"Actualmente no tienes una dirección de e-mail establecia. Deberias agregar "
+"una dirección de e-mail para que puedas recibir notificaciones, reiniciar tu "
+"password, etc."
+
+#: ewoa/templates/account/email.html:51
+msgid "Add E-mail Address"
+msgstr "Agregar Dirección de E-mail"
+
+#: ewoa/templates/account/email.html:56
+msgid "Add E-mail"
+msgstr "Agregar E-mail"
+
+#: ewoa/templates/account/email.html:66
+msgid "Do you really want to remove the selected e-mail address?"
+msgstr "¿Realmente quieres remover la dirección de e-mail seleccionada?"
+
+#: ewoa/templates/account/email_confirm.html:6
+#: ewoa/templates/account/email_confirm.html:10
+msgid "Confirm E-mail Address"
+msgstr "Confirmar Dirección de E-mail"
+
+#: ewoa/templates/account/email_confirm.html:16
+#, python-format
+msgid ""
+"Please confirm that <a href=\"mailto:%(email)s\">%(email)s</a> is an e-mail "
+"address for user %(user_display)s."
+msgstr ""
+
+#: ewoa/templates/account/email_confirm.html:20
+msgid "Confirm"
+msgstr "Confirmar"
+
+#: ewoa/templates/account/email_confirm.html:27
+#, python-format
+msgid ""
+"This e-mail confirmation link expired or is invalid. Please <a href="
+"\"%(email_url)s\">issue a new e-mail confirmation request</a>."
+msgstr ""
+
+#: ewoa/templates/account/login.html:7 ewoa/templates/account/login.html:11
+#: ewoa/templates/account/login.html:44 ewoa/templates/base.html:70
+msgid "Sign In"
+msgstr "Ingresar"
+
+#: ewoa/templates/account/login.html:16
+#, python-format
+msgid ""
+"Please sign in with one\n"
+"of your existing third party accounts. Or, <a href=\"%(signup_url)s\">sign "
+"up</a>\n"
+"for a %(site_name)s account and sign in below:"
+msgstr ""
+
+#: ewoa/templates/account/login.html:26
+msgid "or"
+msgstr "o"
+
+#: ewoa/templates/account/login.html:33
+#, python-format
+msgid ""
+"If you have not created an account yet, then please\n"
+"<a href=\"%(signup_url)s\">sign up</a> first."
+msgstr ""
+
+#: ewoa/templates/account/login.html:43
+msgid "Forgot Password?"
+msgstr "¿Olvidaste tu Password?"
+
+#: ewoa/templates/account/logout.html:5 ewoa/templates/account/logout.html:8
+#: ewoa/templates/account/logout.html:17 ewoa/templates/base.html:61
+msgid "Sign Out"
+msgstr "Salir"
+
+#: ewoa/templates/account/logout.html:10
+msgid "Are you sure you want to sign out?"
+msgstr "¿Estás seguro que quieres salir?"
+
+#: ewoa/templates/account/password_change.html:6
+#: ewoa/templates/account/password_change.html:9
+#: ewoa/templates/account/password_change.html:14
+#: ewoa/templates/account/password_reset_from_key.html:5
+#: ewoa/templates/account/password_reset_from_key.html:8
+#: ewoa/templates/account/password_reset_from_key_done.html:4
+#: ewoa/templates/account/password_reset_from_key_done.html:7
+msgid "Change Password"
+msgstr "Cambiar Password"
+
+#: ewoa/templates/account/password_reset.html:7
+#: ewoa/templates/account/password_reset.html:11
+#: ewoa/templates/account/password_reset_done.html:6
+#: ewoa/templates/account/password_reset_done.html:9
+msgid "Password Reset"
+msgstr "Reiniciar Password"
+
+#: ewoa/templates/account/password_reset.html:16
+msgid ""
+"Forgotten your password? Enter your e-mail address below, and we'll send you "
+"an e-mail allowing you to reset it."
+msgstr ""
+"¿Olvidaste tu password? Ingresa tu dirección de e-mail abajo y te enviaremos "
+"un e-mail que te permitirá reiniciarlo"
+
+#: ewoa/templates/account/password_reset.html:21
+msgid "Reset My Password"
+msgstr "Reiniciar Mi Password"
+
+#: ewoa/templates/account/password_reset.html:24
+msgid "Please contact us if you have any trouble resetting your password."
+msgstr ""
+"Por favor contactanos si tienes algún inconveniente reiniciando tu password."
+
+#: ewoa/templates/account/password_reset_done.html:15
+msgid ""
+"We have sent you an e-mail. Please contact us if you do not receive it "
+"within a few minutes."
+msgstr ""
+
+#: ewoa/templates/account/password_reset_from_key.html:8
+msgid "Bad Token"
+msgstr ""
+
+#: ewoa/templates/account/password_reset_from_key.html:12
+#, python-format
+msgid ""
+"The password reset link was invalid, possibly because it has already been "
+"used.  Please request a <a href=\"%(passwd_reset_url)s\">new password reset</"
+"a>."
+msgstr ""
+
+#: ewoa/templates/account/password_reset_from_key.html:18
+msgid "change password"
+msgstr "cambiar password"
+
+#: ewoa/templates/account/password_reset_from_key.html:21
+#: ewoa/templates/account/password_reset_from_key_done.html:8
+msgid "Your password is now changed."
+msgstr "Tu password ha sido cambiado."
+
+#: ewoa/templates/account/password_set.html:6
+#: ewoa/templates/account/password_set.html:9
+#: ewoa/templates/account/password_set.html:14
+msgid "Set Password"
+msgstr "Establecer Password"
+
+#: ewoa/templates/account/signup.html:6
+msgid "Signup"
+msgstr "Registrarse"
+
+#: ewoa/templates/account/signup.html:9 ewoa/templates/account/signup.html:19
+#: ewoa/templates/base.html:66
+msgid "Sign Up"
+msgstr "Registrarse"
+
+#: ewoa/templates/account/signup.html:11
+#, python-format
+msgid ""
+"Already have an account? Then please <a href=\"%(login_url)s\">sign in</a>."
+msgstr ""
+
+#: ewoa/templates/account/signup_closed.html:5
+#: ewoa/templates/account/signup_closed.html:8
+msgid "Sign Up Closed"
+msgstr "Registros Cerrados"
+
+#: ewoa/templates/account/signup_closed.html:10
+msgid "We are sorry, but the sign up is currently closed."
+msgstr "Lo lamentas pero el registro está actualmente cerrado."
+
+#: ewoa/templates/account/verification_sent.html:5
+#: ewoa/templates/account/verification_sent.html:8
+#: ewoa/templates/account/verified_email_required.html:5
+#: ewoa/templates/account/verified_email_required.html:8
+msgid "Verify Your E-mail Address"
+msgstr "Verifica Tu Dirección de E-mail"
+
+#: ewoa/templates/account/verification_sent.html:10
+msgid ""
+"We have sent an e-mail to you for verification. Follow the link provided to "
+"finalize the signup process. Please contact us if you do not receive it "
+"within a few minutes."
+msgstr ""
+
+#: ewoa/templates/account/verified_email_required.html:12
+msgid ""
+"This part of the site requires us to verify that\n"
+"you are who you claim to be. For this purpose, we require that you\n"
+"verify ownership of your e-mail address. "
+msgstr ""
+
+#: ewoa/templates/account/verified_email_required.html:16
+msgid ""
+"We have sent an e-mail to you for\n"
+"verification. Please click on the link inside this e-mail. Please\n"
+"contact us if you do not receive it within a few minutes."
+msgstr ""
+
+#: ewoa/templates/account/verified_email_required.html:20
+#, python-format
+msgid ""
+"<strong>Note:</strong> you can still <a href=\"%(email_url)s\">change your e-"
+"mail address</a>."
+msgstr ""
+
+#: ewoa/templates/base.html:52
+msgid "Home"
+msgstr "Inicio"
+
+#: ewoa/templates/base.html:57
+msgid "My Profile"
+msgstr "Mi perfil"
+
+#: ewoa/users/apps.py:7
+msgid "Users"
+msgstr "Usuarios"
+
+#: ewoa/users/forms.py:16
+msgid "This username has already been taken."
+msgstr "Este nombre de usuario ya ha sido tomado."
+
+#: ewoa/users/models.py:14
+msgid "Name of User"
+msgstr "Nombre de Usuario"
+
+#: ewoa/users/views.py:39
+msgid "Infos successfully updated"
+msgstr "Información actualizada exitosamente"
+
+#~ msgid "color_code"
+#~ msgstr "código de color"
+
+#~ msgid "user email"
+#~ msgstr "email"
+
+#~ msgid "manages inventory"
+#~ msgstr "maneja inventarios"

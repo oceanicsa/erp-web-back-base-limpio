@@ -1,0 +1,3 @@
+{% if tercero_nombre %}Estimado(a) {{ tercero_nombre }}:
+
+{% endif %}{{ cuerpo }}

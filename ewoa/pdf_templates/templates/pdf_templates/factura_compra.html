@@ -1,0 +1,163 @@
+{# prettier-ignore #}
+{# @formatter:off #}
+{% extends "pdf_templates/base.html" %}
+{% load number_format %}
+
+{% block title %}Factura de Compra - {{ documento.prefijo }}{{ documento.numero_documento }}{% endblock %}
+
+{% block content %}
+
+{% block extra_css %}
+<style>
+    @page {
+        size: letter;
+        @bottom-right {
+            content: "Página " counter(page) " de " counter(pages);
+            font-size: 8.5pt;
+            color: #555;
+        }
+    }
+    .items-table {
+        page-break-inside: auto !important;
+    }
+    .items-table tr {
+        page-break-inside: avoid !important;
+        page-break-after: auto !important;
+    }
+    .items-table thead {
+        display: table-header-group;
+    }
+    .items-table tfoot {
+        display: table-footer-group;
+    }
+</style>
+{% endblock %}
+
+<!-- ========== HEADER CON LOGO, TITULO Y INFO DOCUMENTO ========== -->
+<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+    <!-- LOGO (IZQUIERDA) -->
+    <div style="flex: 0 0 20%; align-self: flex-start;">
+        {% include "pdf_templates/snippets/logo_empresa_slot.html" with logo_h=100 logo_w=100 %}
+    </div>
+    
+    <!-- TITULO (CENTRADO EN LA MITAD) -->
+    <div style="flex: 1; text-align: center; min-width: 0; padding: 0 10px; align-self: flex-start;">
+        <div style="font-size: 11pt; font-weight: bold;">{{ documento.tipo_de_documento.descripcion|default:"Factura de Compra" }}</div>
+    </div>
+    
+    <!-- INFO DOCUMENTO (DERECHA, MÁS ABAJO) -->
+    <div style="flex: 0 0 30%; text-align: right; align-self: flex-start; margin-top: 35px;">
+        <div style="font-size: 8pt; margin-bottom: 3px;"><strong>Número</strong> {{ documento.prefijo }} - {{ documento.numero_documento }}</div>
+        <div style="font-size: 7.5pt; margin-bottom: 3px;"><strong>Fecha Documento:</strong> {{ documento.fecha|date:"d/m/Y" }}</div>
+        {% if documento.documento_externo %}
+        <div style="font-size: 7.5pt; margin-bottom: 3px;"><strong>Doc Externo</strong> {{ documento.documento_externo }}</div>
+        {% endif %}
+        <div style="font-size: 7.5pt; margin-bottom: 3px;">Fecha Impresion Documenta {{ documento.created_at|date:"d/m/Y" }}</div>
+    </div>
+</div>
+
+<!-- ========== DATOS DEL PROVEEDOR ========== -->
+<div style="border: 1px solid #bdc3c7; margin-bottom: 8px;">
+    <div style="background-color: #e8ecf0; color: #374151; padding: 4px 8px; font-weight: bold; font-size: 8.5pt;">Datos del Proveedor</div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 6px; font-size: 7pt;">
+        <div><strong>TERCERO:</strong> {{ adquiriente.identificacion|default:"0" }} {{ adquiriente.razon_social|default:"" }}</div>
+        <div><strong>DIRECCION:</strong> {{ adquiriente.direccion|default:"N/A" }}</div>
+        <div><strong>TELEFONO:</strong> {{ adquiriente.telefono|default:"N/A" }}</div>
+        <div><strong>EMAIL:</strong> {{ adquiriente.email|default:"N/A" }}</div>
+        <div><strong>CIUDAD:</strong> {{ adquiriente.ciudad|default:"N/A" }}</div>
+    </div>
+</div>
+
+<!-- ========== TABLA DE ITEMS (7 COLUMNAS CON BODEGA) ========== -->
+<table class="items-table" style="width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 7pt;">
+    <thead>
+        <tr style="background-color: #e8ecf0; color: #374151; font-weight: bold;">
+            <th style="padding: 4px 3px; text-align: center; border: 1px solid #d1d5db; width: 8%;">Bod</th>
+            <th style="padding: 4px 3px; text-align: left; border: 1px solid #d1d5db; width: 12%;">Producto</th>
+            <th style="padding: 4px 3px; text-align: left; border: 1px solid #d1d5db; width: 26%;">Descripcion</th>
+            <th style="padding: 4px 3px; text-align: right; border: 1px solid #d1d5db; width: 9%;">Cantidad</th>
+            <th style="padding: 4px 3px; text-align: center; border: 1px solid #d1d5db; width: 6%;">Und</th>
+            <th style="padding: 4px 3px; text-align: right; border: 1px solid #d1d5db; width: 7%;">IVA %</th>
+            <th style="padding: 4px 3px; text-align: right; border: 1px solid #d1d5db; width: 12%;">Descuento</th>
+            <th style="padding: 4px 3px; text-align: right; border: 1px solid #d1d5db; width: 10%;">{{ etiqueta_valor_unitario|default:"Vr.Unitario" }}</th>
+            <th style="padding: 4px 3px; text-align: right; border: 1px solid #d1d5db; width: 10%;">Valor Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td style="padding: 3px; text-align: center; border: 1px solid #bdc3c7;">{{ item.bodega.codigo|default:"01" }}</td>
+            <td style="padding: 3px; border: 1px solid #bdc3c7;">{{ item.producto.codigo|default:"-" }}</td>
+            <td style="padding: 3px; border: 1px solid #bdc3c7;">{{ item.producto.descripcion }}</td>
+            <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">{{ item.cantidad_fmt }}</td>
+            <td style="padding: 3px; text-align: center; border: 1px solid #bdc3c7;">{{ item.producto.unidad_medida.codigo|default:"UND" }}</td>
+            <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">{{ item.impuesto_iva_porcentaje_fmt }}</td>
+            <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">{{ item.descuento_fmt }}</td>
+            <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">{{ item.precio_unitario_fmt }}</td>
+            <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7; font-weight: bold;">{{ item.tot_gran_total_fmt }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- ========== IMPUESTOS, RETENCIONES (izq.) Y TOTALES (der.) — como factura venta ========== -->
+<div style="display: flex; gap: 8px; margin-bottom: 10px;">
+    <div style="flex: 1; border: 1px solid #bdc3c7;">
+        {% if impuestos %}
+        <div style="margin-bottom: 12px; border-bottom: 1px solid #bdc3c7;">
+            <div style="background-color: #e8ecf0; color: #374151; padding: 4px 8px; font-weight: bold; font-size: 8.5pt;">
+                Impuestos
+            </div>
+            <div style="padding: 6px;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 7pt;">
+                <thead style="background-color: #f1f5f9; color: #374151;">
+                    <tr>
+                        <th style="padding: 3px; text-align: left; border: 1px solid #7f8c8d;">Tipo de Impuestos</th>
+                        <th style="padding: 3px; text-align: right; border: 1px solid #7f8c8d;">Monto Base</th>
+                        <th style="padding: 3px; text-align: right; border: 1px solid #7f8c8d;">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for impuesto in impuestos %}
+                    <tr>
+                        <td style="padding: 3px; border: 1px solid #bdc3c7;">{{ impuesto.nombre }}: {{ impuesto.porcentaje_fmt }}%</td>
+                        <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">${{ impuesto.base_fmt }}</td>
+                        <td style="padding: 3px; text-align: right; border: 1px solid #bdc3c7;">${{ impuesto.total_fmt }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+        </div>
+        {% endif %}
+        {% include "pdf_templates/snippets/retenciones_bloque.html" %}
+        <div style="background-color: #e8ecf0; color: #374151; padding: 4px 8px; font-weight: bold; font-size: 8.5pt;">Observaciones</div>
+        <div style="padding: 6px; font-size: 7pt; min-height: 60px;">
+            {{ documento.observaciones|default:"N/A"|observaciones_impresion }}
+        </div>
+    </div>
+
+    <div style="flex: 1; border: 1px solid #bdc3c7;">
+        <div style="background-color: #e8ecf0; color: #374151; padding: 4px 8px; font-weight: bold; font-size: 8.5pt;">Totales</div>
+        <div style="padding: 6px; font-size: 8pt;">
+            {% include "pdf_templates/snippets/totales_documento_filas.html" %}
+        </div>
+    </div>
+</div>
+
+<!-- ========== FIRMAS ========== -->
+<div style="display: flex; justify-content: space-between; margin-top: 30px; margin-bottom: 10px;">
+    <div style="flex: 1; text-align: center; font-size: 7pt;">
+        <div style="border-top: 1px solid #bdc3c7; padding-top: 5px; margin-top: 40px;">
+            <strong>Almacenista</strong>
+        </div>
+    </div>
+    <div style="flex: 1; text-align: center; font-size: 7pt;">
+        <div style="border-top: 1px solid #bdc3c7; padding-top: 5px; margin-top: 40px;">
+            <strong>Revisor</strong>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+

@@ -1,0 +1,224 @@
+{# prettier-ignore #}
+{# @formatter:off #}
+{% extends "pdf_templates/base_informe.html" %}
+
+{% block title %}Gráfico de Ventas{% endblock %}
+
+{% block titulo_informe_estilo %}display: inline-block; background: #e8ecf0; color: #1e3a5f; border: 1px solid #d1d5db; padding: 8px 35px; border-radius: 6px; font-size: 11pt; font-weight: 700; letter-spacing: 0.3px;{% endblock %}
+
+{% block titulo_informe %}Gráfico de Ventas{% endblock %}
+
+{% block subtitulo_informe %}
+<div style="font-size: 8pt; color: #1e3a5f; margin-top: 6px; font-weight: 600;">
+    Rango de fechas: {{ fecha_desde|date:"Y/m/d" }} - {{ fecha_hasta|date:"Y/m/d" }}
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    @page {
+        size: letter portrait;
+        margin: 10mm 10mm 10mm 10mm;
+    }
+
+    /* Tabla de datos */
+    .datos-table {
+        page-break-inside: auto !important;
+    }
+    .datos-table tr {
+        page-break-inside: avoid !important;
+        page-break-after: auto !important;
+    }
+    .datos-table thead {
+        display: table-header-group;
+    }
+    .datos-table tfoot {
+        display: table-footer-group;
+    }
+
+    /* Celdas numéricas */
+    .celda-numero {
+        text-align: right;
+        font-family: 'Courier New', monospace;
+        font-size: 8pt;
+        white-space: nowrap;
+    }
+
+    /* Card de resumen */
+    .resumen-card {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 12px;
+        margin-bottom: 15px;
+    }
+
+    .resumen-valor {
+        font-size: 8pt;
+        font-weight: 700;
+        color: #1e3a5f;
+    }
+
+    .resumen-label {
+        font-size: 6pt;
+        color: #64748b;
+    }
+
+    /* Filtros aplicados */
+    .filtros-container {
+        border-radius: 6px;
+        overflow: hidden;
+        margin: 10px 0 15px 0;
+        font-size: 8pt;
+        border: 1px solid #e2e8f0;
+    }
+
+    .filtros-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+    }
+
+    .filtros-table td {
+        padding: 6px 12px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .filtros-label {
+        width: 20%;
+        font-weight: 600;
+        color: #1e3a5f;
+        background: #f1f5f9;
+    }
+
+    .filtros-value {
+        color: #1e3a5f;
+    }
+
+    /* Contenedor del gráfico */
+    .grafico-container {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 15px;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .grafico-titulo {
+        font-size: 10pt;
+        font-weight: 600;
+        color: #1e3a5f;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ========== FILTROS APLICADOS ========== -->
+<div class="filtros-container">
+    <table class="filtros-table">
+        <tr>
+            <td class="filtros-label">Dato graficado</td>
+            <td class="filtros-value">{{ dato_graficar }}</td>
+            <td class="filtros-label">Agrupación</td>
+            <td class="filtros-value">{{ agrupacion }}</td>
+        </tr>
+        <tr>
+            <td class="filtros-label">Tipo de gráfico</td>
+            <td class="filtros-value">{{ tipo_grafico }}</td>
+            <td class="filtros-label">Serie</td>
+            <td class="filtros-value">{{ serie }}</td>
+        </tr>
+        <tr>
+            <td class="filtros-label">Incluir impuestos</td>
+            <td class="filtros-value">{{ incluir_impuestos }}</td>
+            <td class="filtros-label"></td>
+            <td class="filtros-value"></td>
+        </tr>
+    </table>
+</div>
+
+<!-- ========== GRÁFICO SVG ========== -->
+{% if grafico_svg %}
+<div class="grafico-container">
+    <div class="grafico-titulo">{{ dato_graficar }} por {{ agrupacion }}</div>
+    {{ grafico_svg|safe }}
+</div>
+{% endif %}
+
+<!-- ========== RESUMEN ========== -->
+<div class="resumen-card">
+    <table style="width: 100%;">
+        <tr>
+            <td style="text-align: center; width: 20%;">
+                <div class="resumen-valor">{{ resumen.total_formateado|default:"0" }}</div>
+                <div class="resumen-label">Total</div>
+            </td>
+            <td style="text-align: center; width: 20%; border-left: 1px solid #cbd5e1;">
+                <div class="resumen-valor">{{ resumen.maximo_formateado|default:"0" }}</div>
+                <div class="resumen-label">Máximo</div>
+            </td>
+            <td style="text-align: center; width: 20%; border-left: 1px solid #cbd5e1;">
+                <div class="resumen-valor">{{ resumen.minimo_formateado|default:"0" }}</div>
+                <div class="resumen-label">Mínimo</div>
+            </td>
+            <td style="text-align: center; width: 20%; border-left: 1px solid #cbd5e1;">
+                <div class="resumen-valor">{{ resumen.promedio_formateado|default:"0" }}</div>
+                <div class="resumen-label">Promedio</div>
+            </td>
+            <td style="text-align: center; width: 20%; border-left: 1px solid #cbd5e1;">
+                <div class="resumen-valor">{{ resumen.cantidad_registros|default:"0" }}</div>
+                <div class="resumen-label">Registros</div>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<!-- ========== TABLA DE DATOS ========== -->
+<div style="border-radius: 6px; overflow: hidden; border: 1px solid #e2e8f0; margin-top: 15px;">
+<table class="datos-table" style="width: 100%; border-collapse: collapse; font-size: 8pt; table-layout: fixed;">
+    <thead>
+        <tr style="background: #e8ecf0;">
+            <th style="padding: 8px 10px; text-align: center; width: 5%; font-weight: 600; color: #374151; border-bottom: 1px solid #e2e8f0;">#</th>
+            <th style="padding: 8px 10px; text-align: left; width: 60%; font-weight: 600; color: #374151; border-bottom: 1px solid #e2e8f0;">Categoría</th>
+            <th style="padding: 8px 10px; text-align: right; width: 35%; font-weight: 600; color: #374151; border-bottom: 1px solid #e2e8f0;">Valor</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for label, valor in datos_lista %}
+        <tr style="background: {% cycle '#ffffff' '#f8fafc' %};">
+            <td style="padding: 6px 10px; text-align: center; border-bottom: 1px solid #e2e8f0; color: #1e3a5f; font-weight: 500;">
+                {{ forloop.counter }}
+            </td>
+            <td style="padding: 6px 10px; text-align: left; border-bottom: 1px solid #e2e8f0; color: #1e3a5f;">
+                {{ label }}
+            </td>
+            <td class="celda-numero" style="padding: 6px 10px; border-bottom: 1px solid #e2e8f0; color: #1e3a5f;">
+                {{ valor }}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3" style="padding: 20px; text-align: center; color: #64748b;">
+                {% include "pdf_templates/snippets/mensaje_informe_sin_datos.html" %}
+            </td>
+        </tr>
+        {% endfor %}
+        {% if datos_lista %}
+        <tr class="gv-total-doc" style="background: #f1f5f9; font-weight: 600; page-break-inside: avoid;">
+            <td colspan="2" style="padding: 8px 10px; text-align: right; border-top: 1px solid #d1d5db; color: #1e3a5f;">
+                TOTAL
+            </td>
+            <td class="celda-numero" style="padding: 8px 10px; border-top: 1px solid #d1d5db; color: #1e3a5f;">
+                {{ resumen.total_formateado }}
+            </td>
+        </tr>
+        {% endif %}
+    </tbody>
+</table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,8 @@
+{% if mostrar_retenciones_en_filas_totales and retenciones %}
+{% for retencion in retenciones %}
+<div style="display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid #ecf0f1;">
+    <span>{{ retencion.nombre }}{% if retencion.porcentaje_fmt %} ({{ retencion.porcentaje_fmt }}%){% endif %}:</span>
+    <span style="font-weight: bold;">${{ retencion.total_fmt }}</span>
+</div>
+{% endfor %}
+{% endif %}

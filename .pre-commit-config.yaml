@@ -1,0 +1,50 @@
+exclude: '(^|/)migrations/'
+
+repos:
+  - repo: local
+    hooks:
+      - id: black
+        name: black
+        entry: scripts/docker-precommit.sh
+        language: system
+        args: [black, --line-length=88]
+        files: \.py$
+
+      - id: isort
+        name: isort
+        entry: scripts/docker-precommit.sh
+        language: system
+        args: [isort, --profile=black, --line-length=88]
+        files: \.py$
+
+      - id: docformatter
+        name: docformatter
+        entry: scripts/docker-precommit.sh
+        language: system
+        args:
+          [
+            docformatter,
+            --in-place,
+            --wrap-summaries=88,
+            --wrap-descriptions=88,
+            --make-summary-multi-line,
+          ]
+        files: \.py$
+
+      - id: flake8
+        name: flake8
+        entry: scripts/docker-precommit.sh
+        language: system
+        args: [flake8, --max-line-length=88, "--extend-ignore=E203,W503"]
+        files: \.py$
+
+      - id: pylint
+        name: pylint
+        entry: scripts/docker-precommit.sh
+        language: system
+        args:
+          [
+            pylint,
+            "--disable=C0114,C0115,C0116,C0301,C0302,C0415,R0903,W0201,W0613",
+          ]
+        files: \.py$

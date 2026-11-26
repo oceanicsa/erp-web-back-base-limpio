@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+  <title>{% block email_title %}Unno{% endblock %}</title>
+  <style type="text/css">
+    body, table, td, p, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    body { margin: 0 !important; padding: 0 !important; width: 100% !important; }
+    img { border: 0; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; }
+    @media only screen and (min-width: 621px) {
+      .outer-padding { padding: 48px 24px !important; }
+      .body-padding { padding: 0 48px 40px !important; }
+      .header-padding { padding: 36px 48px 0 !important; }
+      .footer-padding { padding: 28px 48px 32px !important; }
+      .title-desktop { font-size: 32px !important; line-height: 1.2 !important; }
+    }
+    @media only screen and (max-width: 620px) {
+      .outer-padding { padding: 20px 12px !important; }
+      .body-padding { padding: 0 24px 28px !important; }
+      .header-padding { padding: 28px 24px 0 !important; }
+      .footer-padding { padding: 24px 22px 28px !important; }
+      .title-mobile { font-size: 26px !important; line-height: 1.25 !important; }
+      .stat-col { display: block !important; width: 100% !important; padding-bottom: 8px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background-color:#eef2f7;font-family:'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#eef2f7;width:100%;">
+    <tr>
+      <td align="center" class="outer-padding" style="padding:48px 24px;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:600px;width:100%;margin:0 auto;">
+          <!-- Accent bar -->
+          <tr>
+            <td style="background-color:{{ color_primario|default:'#FF6F28' }};background-image:linear-gradient(90deg,{{ color_primario|default:'#FF6F28' }} 0%,{{ color_primario_claro|default:'#FF9A56' }} 100%);border-radius:16px 16px 0 0;height:6px;font-size:0;line-height:0;">&nbsp;</td>
+          </tr>
+          <!-- Main card -->
+          <tr>
+            <td style="background-color:#ffffff;border-radius:0 0 16px 16px;box-shadow:0 4px 24px rgba(15,23,42,0.08);border:1px solid #e5e7eb;border-top:none;">
+              <!-- Header -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td class="header-padding" style="padding:36px 48px 0;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td align="left" valign="middle" style="padding-bottom:24px;">
+                          {% if logo_src %}
+                          <img src="{{ logo_src }}" alt="Oceanic Software Empresarial" width="{{ logo_ancho|default:72 }}" style="display:block;max-width:{{ logo_ancho|default:72 }}px;width:{{ logo_ancho|default:72 }}px;height:auto;"/>
+                          {% endif %}
+                        </td>
+                      </tr>
+                      {% block pre_title %}{% endblock %}
+                      <tr>
+                        <td style="padding-bottom:8px;">
+                          <h1 class="title-desktop title-mobile" style="margin:0;font-size:32px;font-weight:800;color:#0f172a;line-height:1.2;letter-spacing:-0.02em;">{% block header_title %}Unno 🚀{% endblock %}</h1>
+                        </td>
+                      </tr>
+                      {% block post_title %}{% endblock %}
+                    </table>
+                  </td>
+                </tr>
+              </table>
+              <!-- Body -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td class="body-padding" style="padding:0 48px 40px;">
+                    {% block content %}{% endblock %}
+                  </td>
+                </tr>
+              </table>
+              <!-- Footer -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td class="footer-padding" style="background-color:#f8fafc;border-radius:0 0 16px 16px;padding:28px 48px 32px;text-align:center;border-top:1px solid #e5e7eb;">
+                    <p style="margin:0 0 6px;font-size:14px;font-weight:700;color:#334155;">Equipo Oceanic Software Empresarial</p>
+                    <p style="margin:0;font-size:12px;line-height:1.65;color:#64748b;">
+                      Este es un mensaje automático, por favor no responda a este correo.<br/>
+                      © {{ year }} Oceanic Software Empresarial
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

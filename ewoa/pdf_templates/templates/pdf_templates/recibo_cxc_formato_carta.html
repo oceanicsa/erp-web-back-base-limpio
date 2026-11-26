@@ -1,0 +1,231 @@
+{# prettier-ignore #}
+{# @formatter:off #}
+{% extends "pdf_templates/base_informe.html" %}
+{% load number_format %}
+
+{% block title %}{{ titulo_documento_pdf }}{% endblock %}
+
+{% block titulo_informe %}{{ titulo_documento_pdf }}{% endblock %}
+
+{% block subtitulo_informe %}
+<div style="font-size: 8pt; color: #1e3a5f; margin-top: 6px; font-weight: 600;">
+    Número {{ numero_visible }} — {{ recibo.fecha|date:"d/m/Y" }}
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    @page { size: letter; margin: 10mm 10mm 12mm 10mm; }
+    .card {
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        overflow: hidden;
+        margin-top: 10px;
+        background: #fff;
+    }
+    .card-title {
+        background: #f1f5f9;
+        border-bottom: 1px solid #d1d5db;
+        padding: 7px 10px;
+        color: #1e3a5f;
+        font-size: 8pt;
+        font-weight: 700;
+    }
+    .tbl {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 7pt;
+    }
+    .tbl th {
+        background: #e8ecf0;
+        color: #374151;
+        font-weight: 600;
+        text-align: left;
+        padding: 5px 6px;
+    }
+    .tbl td {
+        border-bottom: 1px solid #e5e7eb;
+        padding: 5px 6px;
+        color: #1f2937;
+    }
+    .tbl th.right,
+    .tbl td.right,
+    .right { text-align: right; }
+</style>
+{% endblock %}
+
+{% block header_informe %}
+<div style="margin-bottom: 0; padding-bottom: 10px; border-bottom: 1px solid #d1d5db;">
+    <table style="width: 100%; border-collapse: collapse; table-layout: fixed;">
+        <tr>
+            <td style="width: 16%; vertical-align: middle;">
+                {% include "pdf_templates/snippets/logo_empresa_slot.html" with logo_h=62 logo_w=62 logo_radius=True %}
+            </td>
+            <td style="width: 68%; text-align: center; vertical-align: middle; padding: 0 10px;">
+                <div style="display: inline-block; background: #e8ecf0; color: #1e3a5f; border: 1px solid #d1d5db; padding: 8px 24px; border-radius: 6px; font-size: 10.5pt; font-weight: 700;">
+                    {{ titulo_documento_pdf }}
+                </div>
+                <div style="font-size: 8pt; color: #1e3a5f; margin-top: 6px; font-weight: 600;">
+                    Número {{ numero_visible }} — {{ recibo.fecha|date:"d/m/Y" }}
+                </div>
+            </td>
+            <td style="width: 16%; text-align: right; vertical-align: middle;">
+                <div style="font-size: 8.8pt; font-weight: 700; color: #1e3a5f;">{{ empresa.razon_social }}</div>
+                <div style="font-size: 7.3pt; color: #64748b;">{{ empresa|etiqueta_nit_empresa }}: {{ empresa.nit|default:"N/A"|formato_nit }}</div>
+</td>
+        </tr>
+    </table>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-title">Datos del recibo</div>
+    <table class="tbl" style="font-size: 7.5pt;">
+        <tbody>
+            <tr>
+                <td style="width: 16%; font-weight: 700;">Tipo documento</td>
+                <td style="width: 34%;">{{ recibo.tipo_documento_recibo }}</td>
+                <td style="width: 16%; font-weight: 700;">Fecha documento</td>
+                <td style="width: 34%;">{{ recibo.fecha|date:"d/m/Y" }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: 700;">Cliente</td>
+                <td colspan="3">{{ tercero_nit }} — {{ tercero_desc }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: 700;">No. recibo</td>
+                <td>{{ numero_visible }}</td>
+                <td style="font-weight: 700;">Descripción</td>
+                <td>{{ recibo.descripcion|default:"—" }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <div class="card-title">Cuentas bancarias</div>
+    <table class="tbl">
+        <colgroup>
+            <col style="width: 33%;">
+            <col style="width: 33%;">
+            <col style="width: 34%;">
+        </colgroup>
+        <thead>
+            <tr>
+                <th>Banco / caja</th>
+                <th>Número cuenta</th>
+                <th class="right">Valor recibido</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if cuentas %}
+            {% for c in cuentas %}
+            <tr>
+                <td>{{ c.banco }}</td>
+                <td>{{ c.numero_cuenta }}</td>
+                <td class="right">{{ c.valor_recibido|formato_colombiano:2 }}</td>
+            </tr>
+            {% endfor %}
+            {% else %}
+            <tr>
+                <td colspan="3" style="text-align: center; color: #6b7280;">Sin cuentas bancarias registradas</td>
+            </tr>
+            {% endif %}
+            <tr class="rc-total-bloque" style="background: #f3f4f6; font-weight: 700; page-break-inside: avoid;">
+                <td colspan="2" style="text-align: left;">Total valor recibido</td>
+                <td class="right">{{ totales.recibido|formato_colombiano:2 }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <div class="card-title">Obligaciones pagadas total o parcialmente</div>
+    <table class="tbl">
+        <colgroup>
+            <col style="width: 10%;">
+            <col style="width: 12%;">
+            <col style="width: 14%;">
+            <col style="width: 14%;">
+            <col style="width: 14%;">
+            <col style="width: 13%;">
+            <col style="width: 12%;">
+            <col style="width: 12%;">
+            <col style="width: 12%;">
+        </colgroup>
+        <thead>
+            <tr>
+                <th>Prefijo</th>
+                <th>Número</th>
+                <th class="right">Valor factura</th>
+                <th class="right">Saldo pendiente</th>
+                <th class="right">Valor pagado</th>
+                <th class="right">Descuento</th>
+                <th class="right">Retefuente</th>
+                <th class="right">Reteica</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if facturas %}
+            {% for f in facturas %}
+            <tr>
+                <td>{{ f.prefijo|default:"—" }}</td>
+                <td>{{ f.numero }}</td>
+                <td class="right">{{ f.valor_factura|formato_colombiano:2 }}</td>
+                <td class="right">{{ f.saldo_pendiente|formato_colombiano:2 }}</td>
+                <td class="right">{{ f.valor_pagado|formato_colombiano:2 }}</td>
+                <td class="right">{{ f.valor_descuento|formato_colombiano:2 }}</td>
+                <td class="right">{{ f.valor_retefuente|formato_colombiano:2 }}</td>
+                <td class="right">{{ f.valor_reteica|formato_colombiano:2 }}</td>
+            </tr>
+            {% endfor %}
+            {% else %}
+            <tr>
+                <td colspan="8" style="text-align: center; color: #6b7280;">Sin facturas aplicadas en el recibo</td>
+            </tr>
+            {% endif %}
+            <tr class="rc-total-bloque" style="background: #f3f4f6; font-weight: 700; page-break-inside: avoid;">
+                <td colspan="2" class="right">Totales</td>
+                <td class="right">{{ totales.valor_factura|formato_colombiano:2 }}</td>
+                <td class="right">{{ totales.saldo_pendiente|formato_colombiano:2 }}</td>
+                <td class="right">{{ totales.pagado|formato_colombiano:2 }}</td>
+                <td class="right">{{ totales.descuento|formato_colombiano:2 }}</td>
+                <td class="right">{{ totales.retefuente|formato_colombiano:2 }}</td>
+                <td class="right">{{ totales.reteica|formato_colombiano:2 }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <div class="card-title">Resumen final</div>
+    <table class="tbl" style="font-size: 7.5pt;">
+        <tbody>
+            <tr>
+                <td style="font-weight: 700;">Valor recibido</td>
+                <td class="right">{{ totales.recibido|formato_colombiano:2 }}</td>
+            </tr>
+            {% if totales.anticipo_aplicado > 0 %}
+            <tr>
+                <td style="font-weight: 700;">Valor anticipo aplicado</td>
+                <td class="right">{{ totales.anticipo_aplicado|formato_colombiano:2 }}</td>
+            </tr>
+            {% endif %}
+            <tr>
+                <td style="font-weight: 700;">Valor aplicado</td>
+                <td class="right">{{ totales.aplicado|formato_colombiano:2 }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: 700;">Valor excedente</td>
+                <td class="right">{{ totales.excedente|formato_colombiano:2 }}</td>
+            </tr>
+            <tr>
+                <td style="font-weight: 700;">Saldo pendiente total de cartera</td>
+                <td class="right">{{ recibo.saldo_cartera|formato_colombiano:2 }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+

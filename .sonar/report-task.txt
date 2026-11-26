@@ -1,0 +1,6 @@
+projectKey=Erp-Back
+serverUrl=http://localhost:9000
+serverVersion=25.9.0.112764
+dashboardUrl=http://localhost:9000/dashboard?id=Erp-Back
+ceTaskId=3b8e8887-7da0-46a2-8552-cbb1874acf06
+ceTaskUrl=http://localhost:9000/api/ce/task?id=3b8e8887-7da0-46a2-8552-cbb1874acf06

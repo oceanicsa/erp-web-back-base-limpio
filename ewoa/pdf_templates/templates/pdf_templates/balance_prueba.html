@@ -1,0 +1,177 @@
+{# prettier-ignore #}
+{# @formatter:off #}
+{% extends "pdf_templates/base_informe.html" %}
+{% load number_format %}
+
+{% block title %}Balance de prueba{% endblock %}
+
+{% block header_informe %}
+<div style="margin-bottom: 0; padding-bottom: 10px; border-bottom: 2px solid #1e3a5f;">
+    <table style="width: 100%; border-collapse: collapse;">
+        <tr>
+            <td style="width: 16%; vertical-align: middle;">
+                {% include "pdf_templates/snippets/logo_empresa_slot.html" with logo_h=62 logo_w=62 logo_radius=True %}
+            </td>
+            <td style="width: 68%; text-align: center; vertical-align: middle; padding: 0 10px;">
+                <div style="display: inline-block; background: #e8ecf0; color: #1e3a5f; border: 1px solid #d1d5db; padding: 8px 24px; border-radius: 6px; font-size: 10.5pt; font-weight: 700;">
+                    Balance de prueba
+                </div>
+                <div style="font-size: 8pt; color: #1e3a5f; margin-top: 6px; font-weight: 600;">
+                    Período {{ filtros.periodo_desde }} — {{ filtros.periodo_hasta }}
+                </div>
+            </td>
+            <td style="width: 16%; text-align: right; vertical-align: middle;">
+                <div style="font-size: 8.8pt; font-weight: 700; color: #1e3a5f;">{{ empresa.razon_social }}</div>
+                <div style="font-size: 7.3pt; color: #64748b;">{{ empresa|etiqueta_nit_empresa }}: {{ empresa.nit|default:"N/A"|formato_nit }}</div>
+                <div style="font-size: 7pt; color: #64748b;">{{ fecha_generacion|formato_fecha_impresion }}</div>
+            </td>
+        </tr>
+    </table>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    @page { size: letter; margin: 10mm 9mm 12mm 9mm; }
+    .is-table { width: 100%; border-collapse: collapse; font-size: 7pt; table-layout: fixed; }
+    .is-table thead { display: table-header-group; }
+    .is-table th {
+        background: #f1f5f9; color: #1e3a5f; padding: 6px 4px; text-align: center;
+        border: 1px solid #cbd5e1;
+    }
+    .is-table th.is-col-num { text-align: right; }
+    .is-table th.is-col-text { text-align: left; }
+    .is-table td { padding: 4px; border: 1px solid #e2e8f0; vertical-align: top; }
+    .is-table tr:nth-child(even) td { background: #f8fafc; }
+    .is-table tr.is-mayor td { font-weight: 700; color: #334155; }
+    .is-table tr.is-tercero td { font-style: italic; color: #64748b; }
+    .is-table tr.is-total td { font-weight: 700; background: #e2e8f0 !important; color: #334155; }
+    .is-table .is-cuenta { font-family: monospace; }
+    .is-table .is-num {
+        text-align: right; white-space: nowrap;
+        font-family: 'Courier New', monospace; font-weight: 600; color: #1e3a5f;
+    }
+    .is-table tr.is-mayor .is-num,
+    .is-table tr.is-total .is-num { font-weight: 700; }
+    .bp-empty { text-align: center; padding: 20px; color: #64748b; }
+    .bp-verificacion {
+        margin-top: 14px;
+        padding: 14px 18px;
+        border-radius: 10px;
+        text-align: center;
+        font-size: 8.5pt;
+        line-height: 1.6;
+    }
+    .bp-verificacion--ok {
+        background: #ecfdf5;
+        border: 1px solid #047857;
+        color: #065f46;
+    }
+    .bp-verificacion--error {
+        background: #fef2f2;
+        border: 1px solid #991b1b;
+        color: #7f1d1d;
+    }
+    .bp-verificacion__estado {
+        font-weight: 700;
+        font-size: 9pt;
+        margin-bottom: 6px;
+        letter-spacing: 0.02em;
+    }
+    .bp-verificacion__libros {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px dashed rgba(0, 0, 0, 0.15);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+{% if sin_datos %}
+<p class="bp-empty">No hay datos para los filtros seleccionados.</p>
+{% else %}
+<table class="is-table">
+    <thead>
+        <tr>
+            <th class="is-col-text" style="width:12%;">Cuenta</th>
+            <th class="is-col-text" style="width:28%;">Nombre cuenta</th>
+            <th class="is-col-num" style="width:15%;">Saldo anterior</th>
+            <th class="is-col-num" style="width:15%;">Débitos</th>
+            <th class="is-col-num" style="width:15%;">Créditos</th>
+            <th class="is-col-num" style="width:15%;">Saldo final</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for fila in filas %}
+        <tr class="{% if fila.es_tercero %}is-tercero{% elif fila.hijos %}is-mayor{% endif %}">
+            <td class="is-cuenta">
+                {% if fila.es_tercero and fila.nit %}{{ fila.nit }}{% elif not fila.es_tercero %}{{ fila.cuenta }}{% endif %}
+            </td>
+            <td class="is-nombre" style="padding-left: {{ fila.indent|add:1 }}mm;">
+                {% if fila.es_tercero %}{{ fila.nit_descripcion|default:fila.nombre_cuenta }}{% else %}{{ fila.nombre_cuenta }}{% endif %}
+            </td>
+            <td class="is-num">{{ fila.saldo_anterior|formato_colombiano:2 }}</td>
+            <td class="is-num">{{ fila.debitos|formato_colombiano:2 }}</td>
+            <td class="is-num">{{ fila.creditos|formato_colombiano:2 }}</td>
+            <td class="is-num">{{ fila.saldo_final|formato_colombiano:2 }}</td>
+        </tr>
+        {% endfor %}
+        <tr class="is-total">
+            <td colspan="2">Totales</td>
+            <td class="is-num">{{ totales.saldo_anterior|formato_colombiano:2 }}</td>
+            <td class="is-num">{{ totales.debitos|formato_colombiano:2 }}</td>
+            <td class="is-num">{{ totales.creditos|formato_colombiano:2 }}</td>
+            <td class="is-num">{{ totales.saldo_final|formato_colombiano:2 }}</td>
+        </tr>
+        {% if totales.diferencia_debitos_creditos and totales.diferencia_debitos_creditos != 0 %}
+        <tr class="is-total">
+            <td colspan="3">Diferencia débitos − créditos</td>
+            <td class="is-num" colspan="3">{{ totales.diferencia_debitos_creditos|formato_colombiano:2 }}</td>
+        </tr>
+        {% endif %}
+    </tbody>
+</table>
+
+{% if verificacion_patrimonial %}
+<div class="bp-verificacion {% if verificacion_patrimonial.cuadrado %}bp-verificacion--ok{% else %}bp-verificacion--error{% endif %}">
+    <div class="bp-verificacion__estado">
+        Estado patrimonial: {{ verificacion_patrimonial.estado|title }}
+    </div>
+    <div>
+        <strong>Verificación (Activos − Pasivos):</strong>
+        {{ verificacion_patrimonial.verificacion_activo_menos_pasivo|formato_colombiano:2 }}
+        vs
+        <strong>Patrimonio + Utilidad:</strong>
+        {{ verificacion_patrimonial.patrimonio_mas_utilidad|formato_colombiano:2 }}
+    </div>
+    <div>
+        <strong>Utilidad del periodo:</strong>
+        {{ verificacion_patrimonial.utilidad|formato_colombiano:2 }}
+    </div>
+    {% if not verificacion_patrimonial.cuadrado %}
+    <div>
+        <strong>Diferencia a Conciliar:</strong>
+        {{ verificacion_patrimonial.diferencia|formato_colombiano:2 }}
+    </div>
+    {% endif %}
+    {% if verificacion_patrimonial.libros %}
+    <div class="bp-verificacion__libros">
+        <div class="bp-verificacion__estado">
+            Estado de libros: {{ verificacion_patrimonial.libros.estado|title }}
+        </div>
+        <div>
+            <strong>Diferencia débitos − créditos (periodo):</strong>
+            {{ verificacion_patrimonial.libros.diferencia_debitos_creditos|formato_colombiano:2 }}
+        </div>
+        {% if verificacion_patrimonial.libros.cantidad_documentos_descuadrados > 0 %}
+        <div>
+            <strong>Documentos descuadrados:</strong>
+            {{ verificacion_patrimonial.libros.cantidad_documentos_descuadrados }}
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

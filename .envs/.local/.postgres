@@ -1,0 +1,13 @@
+# PostgreSQL (local: mismo contenedor postgres y BD ewoa)
+# ------------------------------------------------------------------------------
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
+POSTGRES_DB=ewoa
+POSTGRES_USER=GVsURssSJbIllTxSSufAmRNVRpIxISGr
+POSTGRES_PASSWORD=pk28Goj7RgWhTGrlpiYF35F9YBbJhwJj79TjW0SqRtzmmsXdK1eD6QZ73sHtQB0T
+# Para que Django use esta BD en local (no ewoa_test del .env)
+ADMIN_POSTGRES_HOST=postgres
+ADMIN_POSTGRES_PORT=5432
+ADMIN_POSTGRES_DB=ewoa
+ADMIN_POSTGRES_USER=GVsURssSJbIllTxSSufAmRNVRpIxISGr
+ADMIN_POSTGRES_PASSWORD=pk28Goj7RgWhTGrlpiYF35F9YBbJhwJj79TjW0SqRtzmmsXdK1eD6QZ73sHtQB0T

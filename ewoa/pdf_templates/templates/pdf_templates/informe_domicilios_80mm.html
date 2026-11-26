@@ -1,0 +1,132 @@
+{% extends "pdf_templates/base.html" %}
+
+{% block title %}Informe de domicilios{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* Igual que precuenta POS: base.html usa tr{page-break-inside:avoid}, que en tirillas
+     deja hueco al pie y manda totales/pie a una 2.ª página aunque quepan en una sola. */
+  table { page-break-inside: auto !important; }
+  tr { page-break-inside: auto !important; page-break-after: auto !important; }
+  thead, tfoot { display: table-row-group !important; }
+
+  @page { size: {{ ancho_impresora_pos_mm }}mm {{ alto_tirilla_pos_mm }}mm; margin: 3mm 4mm; }
+  body {
+    font-family: Arial, sans-serif;
+    font-size: {{ precuenta_tipografia.body }};
+    line-height: 1.25;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .center { text-align: center; }
+  .right { text-align: right; }
+  .bold { font-weight: 700; }
+  .sep { border-top: 1px solid #000; margin: 4px 0; }
+  .logo { height: {{ precuenta_tipografia.logo_h }}; display: block; margin: 0 auto 2px auto; }
+  .title { font-size: {{ precuenta_tipografia.title }}; font-weight: 800; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  th, td { padding: 1px 0; border-bottom: 1px solid #ddd; vertical-align: top; }
+  th { text-align: left; background: #ffffff; word-wrap: break-word; }
+  .num { text-align: right; white-space: nowrap; }
+  .small { font-size: {{ precuenta_tipografia.small }}; color: #000; }
+  .group-title { margin-top: 4px; font-weight: 700; }
+  .footer-box {
+    margin-top: 3px;
+    text-align: center;
+    font-size: {{ precuenta_tipografia.footer }};
+    line-height: 1.2;
+    color: #000;
+  }
+
+  {% include "pdf_templates/snippets/tirilla_pos_legibilidad_termica.html" %}
+</style>
+{% endblock %}
+
+{% block content %}
+{% include "pdf_templates/snippets/logo_empresa_slot.html" with class_name="logo" %}
+<div class="center bold">{{ payload.cabecera.empresa }}</div>
+<div class="center">{{ payload.cabecera.nit_etiqueta|default:"NIT" }}: {{ payload.cabecera.nit|default:"N/A"|formato_nit }}</div>
+<div class="center">{{ payload.cabecera.bodega }}</div>
+<div class="center title">Informe de domicilios</div>
+<div class="center small">Desde: {{ payload.cabecera.fecha_desde }} Hasta: {{ payload.cabecera.fecha_hasta }}</div>
+<div class="sep"></div>
+
+{% if payload.cabecera.por_vendedor %}
+  {% for g in payload.grupos_vendedor %}
+    <div class="group-title">{{ g.vendedor }}</div>
+    {% if payload.cabecera.modo == "detallado" %}
+      <table>
+        <thead>
+          <tr><th>Fecha</th><th>Factura</th><th>Domiciliario</th><th class="num">Valor domicilio</th></tr>
+        </thead>
+        <tbody>
+          {% for f in g.filas %}
+          <tr>
+            <td>{{ f.fecha_fmt }}</td>
+            <td>{{ f.factura_fmt }}</td>
+            <td>{{ f.domiciliario_fmt }}</td>
+            <td class="num">{{ f.domicilio_fmt }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+    <table>
+      <tbody>
+        {% for r in g.resumen_forma_pago %}
+        <tr><td>{{ r.label }}</td><td class="num">{{ r.valor_fmt }}</td></tr>
+        {% endfor %}
+        <tr><td class="bold">Total {{ g.vendedor }}</td><td class="num bold">{{ g.total_fmt }}</td></tr>
+      </tbody>
+    </table>
+    <div class="sep"></div>
+  {% endfor %}
+{% else %}
+  {% if payload.cabecera.modo == "detallado" %}
+    <table>
+      <thead>
+        <tr><th>Fecha</th><th>Factura</th><th>Domiciliario</th><th class="num">Valor domicilio</th></tr>
+      </thead>
+      <tbody>
+        {% for f in payload.filas %}
+        <tr>
+          <td>{{ f.fecha_fmt }}</td>
+          <td>{{ f.factura_fmt }}</td>
+          <td>{{ f.domiciliario_fmt }}</td>
+          <td class="num">{{ f.domicilio_fmt }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="sep"></div>
+  {% endif %}
+  <table>
+    <tbody>
+      {% for r in payload.resumen_forma_pago %}
+      <tr><td>{{ r.label }}</td><td class="num">{{ r.valor_fmt }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+
+<div>
+  <div class="sep"></div>
+  <table>
+    <tbody>
+      <tr><td class="bold">Total Domicilios</td><td class="num bold">{{ payload.totales.general_fmt }}</td></tr>
+      {% if payload.cabecera.por_vendedor %}
+        {% for r in payload.resumen_totales %}
+        <tr><td>{{ r.label }}</td><td class="num">{{ r.valor_fmt }}</td></tr>
+        {% endfor %}
+      {% endif %}
+    </tbody>
+  </table>
+
+  <div class="footer-box">
+    <div>Software desarrollado por: OCEANICSA</div>
+    <div>Nit: 901.057.473</div>
+    <div>https://oceanicsa.com/</div>
+  </div>
+</div>
+{% endblock %}
+

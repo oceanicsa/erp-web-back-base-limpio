@@ -1,0 +1,17 @@
+{% load number_format %}
+<div class="aux-sub" style="margin-left: {{ indent|default:1 }}0px;">
+    <div class="aux-sub-hdr">
+        {% if sub.nit %}{{ sub.nit }}&nbsp;&nbsp;{% endif %}{{ sub.descripcion }}
+        &nbsp;&nbsp;Saldo inicial: {{ sub.saldo_inicial|formato_colombiano:2 }}
+    </div>
+    {% if sub.movimientos %}
+        {% include "pdf_templates/snippets/auxiliar_contable_tabla.html" with movimientos=sub.movimientos %}
+    {% endif %}
+    {% for hijo in sub.subgrupos %}
+        {% if hijo.tipo == "centro" %}
+            {% include "pdf_templates/snippets/auxiliar_contable_sub_centro.html" with sub=hijo indent=indent|add:1 %}
+        {% elif hijo.tipo == "nit" %}
+            {% include "pdf_templates/snippets/auxiliar_contable_sub_nit.html" with sub=hijo indent=indent|add:1 %}
+        {% endif %}
+    {% endfor %}
+</div>

@@ -1,0 +1,287 @@
+{# prettier-ignore #}
+{# @formatter:off #}
+{% extends "pdf_templates/base.html" %}
+{% load number_format %}
+
+{% block title %}{{ payload.cabecera.titulo }}{% endblock %}
+
+{% block extra_css %}
+<style>
+  table { page-break-inside: auto !important; }
+  tr { page-break-inside: auto !important; page-break-after: auto !important; }
+
+  @page {
+    size: {{ ancho_impresora_pos_mm }}mm {{ alto_tirilla_pos_mm }}mm;
+    margin: 3mm 4mm;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    font-size: {{ precuenta_tipografia.body }};
+    line-height: 1.25;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .center { text-align: center; }
+  .row { margin: 1.5px 0; }
+  .sep { border-top: 1px solid #000; margin: 5px 0; opacity: 0.9; }
+  .sep-dashed { border-top: 1px dashed #555; margin: 4px 0; opacity: 0.85; }
+  .bold { font-weight: 700; }
+  .small { font-size: {{ precuenta_tipografia.small }}; color: #000; }
+  .right { text-align: right; }
+  .muted { color: #000; }
+
+  .logo {
+    height: {{ precuenta_tipografia.logo_h }};
+    width: auto;
+    margin-bottom: 2px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .title {
+    font-size: {{ precuenta_tipografia.title }};
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  .box-title {
+    border: 1px solid #000;
+    padding: 2px 0;
+    margin: 2px 0 4px 0;
+    font-size: {{ precuenta_tipografia.box_title }};
+    font-weight: 800;
+    letter-spacing: 0.4px;
+  }
+
+  .meta-block {
+    margin: 3px 0 4px 0;
+    padding: {{ precuenta_tipografia.pad_block }};
+    background: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 2px;
+  }
+
+  .kv-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin: 0;
+  }
+  .kv-table td {
+    padding: 1px 0;
+    font-size: {{ precuenta_tipografia.kv }};
+    vertical-align: top;
+  }
+  .kv-label {
+    text-align: left;
+    padding-left: 0;
+    width: 42%;
+  }
+  .kv-value {
+    text-align: right;
+    padding-right: 0;
+    overflow-wrap: anywhere;
+    width: 58%;
+  }
+
+  .section-box {
+    background: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 2px;
+    padding: 2px 3px;
+    margin-top: 5px;
+  }
+  .section-heading {
+    font-size: {{ precuenta_tipografia.section_heading }};
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+
+  .doc-head {
+    font-size: {{ precuenta_tipografia.section_heading }};
+    font-weight: 700;
+    margin-top: 3px;
+    word-break: break-word;
+  }
+
+  .items-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-top: 2px;
+    font-family: "Courier New", monospace;
+    font-size: {{ precuenta_tipografia.body }};
+  }
+  .items-table thead th {
+    font-size: {{ precuenta_tipografia.th }};
+    font-weight: 700;
+    padding: {{ precuenta_tipografia.pad_sm }} {{ precuenta_tipografia.pad_sm }};
+    background: #ffffff;
+    border-top: 1px solid #cfcfcf;
+    border-bottom: 1px solid #cfcfcf;
+  }
+  .items-table td {
+    padding: {{ precuenta_tipografia.pad_sm }} {{ precuenta_tipografia.pad_sm }};
+    vertical-align: top;
+    border-bottom: 1px solid #cfcfcf;
+  }
+  .col-prod { width: 40%; text-align: left; word-wrap: break-word; overflow-wrap: anywhere; }
+  .col-cant { width: 15%; text-align: right; font-size: {{ precuenta_tipografia.small }}; }
+  .col-price { width: 22%; text-align: right; font-size: {{ precuenta_tipografia.small }}; }
+  .col-total { width: 23%; text-align: right; font-size: {{ precuenta_tipografia.small }}; }
+
+  .footer-box {
+    margin-top: 6px;
+    text-align: center;
+    font-size: {{ precuenta_tipografia.footer }};
+    line-height: 1.2;
+    page-break-inside: avoid;
+  }
+
+  {% include "pdf_templates/snippets/tirilla_pos_legibilidad_termica.html" %}
+</style>
+{% endblock %}
+
+{% block content %}
+{% include "pdf_templates/snippets/logo_empresa_slot.html" with class_name="logo" %}
+
+<div class="center title">{{ empresa.razon_social|default:"N/A" }}</div>
+<div class="row center bold">{{ empresa|etiqueta_nit_empresa }}: {{ empresa.nit|default:"N/A"|formato_nit }}</div>
+
+<div class="box-title center">{{ payload.cabecera.titulo }}</div>
+
+<div class="meta-block">
+  <table class="kv-table">
+    <tbody>
+      <tr>
+        <td class="kv-label">Bodega:</td>
+        <td class="kv-value">{{ payload.cabecera.bodega|default:"—" }}{% if payload.cabecera.prefijo_bodega %} ({{ payload.cabecera.prefijo_bodega }}){% endif %}</td>
+      </tr>
+      <tr>
+        <td class="kv-label">Periodo:</td>
+        <td class="kv-value">{{ payload.cabecera.periodo_fmt }}</td>
+      </tr>
+      <tr>
+        <td class="kv-label">Jornada fiscal:</td>
+        <td class="kv-value">{{ payload.cabecera.jornada_fiscal_fmt }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sep"></div>
+
+{% for d in payload.documentos %}
+  <div class="doc-head">{{ d.tipo_codigo }} {{ d.numero_completo_fmt }} — {{ d.fecha_fmt }}</div>
+  {% if d.tercero_identificacion or d.tercero_nombre %}
+  <div class="row small">Cliente: {{ d.tercero_identificacion }} {{ d.tercero_nombre }}</div>
+  {% endif %}
+  {% if d.vendedor_fmt %}
+  <div class="row small">Vendedor: {{ d.vendedor_fmt }}</div>
+  {% endif %}
+  {% if d.mesa_descripcion %}
+  <div class="row small">Mesa: {{ d.mesa_descripcion }}</div>
+  {% endif %}
+
+  <table class="items-table">
+    <thead>
+      <tr>
+        <th class="col-prod">Producto</th>
+        <th class="col-cant">Cant.</th>
+        <th class="col-price">P. unit.</th>
+        <th class="col-total">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for it in d.items %}
+      <tr>
+        <td class="col-prod">
+          {% if it.producto_referencia %}{{ it.producto_referencia }} {% endif %}
+          {{ it.producto_descripcion|truncatechars:32 }}
+        </td>
+        <td class="col-cant">{{ it.cantidad_fmt }}</td>
+        <td class="col-price">{{ it.precio_unitario_fmt }}</td>
+        <td class="col-total">{{ it.total_linea_fmt }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4" class="center muted">{% include "pdf_templates/snippets/mensaje_informe_sin_datos.html" %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="row small">{{ d.items_count }} ítem(s) · Total doc.: {{ d.tot_gran_total_fmt }}
+    {% if d.cantidad_de_bolsas %} · Bolsas: {{ d.cantidad_de_bolsas }} ({{ d.valor_total_bolsas_fmt }}){% endif %}
+  </div>
+
+  {% if d.pagos %}
+  <div class="sep-dashed"></div>
+  <div class="bold">Pagos</div>
+  <table class="kv-table">
+    {% for p in d.pagos %}
+    <tr>
+      <td class="kv-label">{{ p.forma_pago_descripcion|truncatechars:22 }}</td>
+      <td class="kv-value">{{ p.valor_pago_fmt }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  <div class="sep-dashed"></div>
+{% empty %}
+  <div class="center muted" style="padding:8px;">{% include "pdf_templates/snippets/mensaje_informe_sin_datos.html" %}</div>
+{% endfor %}
+
+<div class="section-box">
+  <div class="section-heading">Resumen facturación</div>
+  {% with r=payload.resumen.facturacion %}
+  <table class="kv-table">
+    <tr><td class="kv-label">Unidades vendidas</td><td class="kv-value">{{ r.unidades_vendidas_fmt }}</td></tr>
+    <tr><td class="kv-label">Facturación bruta</td><td class="kv-value">{{ r.facturacion_bruta_fmt }}</td></tr>
+    <tr><td class="kv-label">Descuentos</td><td class="kv-value">{{ r.descuentos_fmt }}</td></tr>
+    <tr><td class="kv-label bold">Facturación neta</td><td class="kv-value bold">{{ r.facturacion_neta_fmt }}</td></tr>
+    <tr><td class="kv-label">Fact. gravada (IVA)</td><td class="kv-value">{{ r.gravada_iva_fmt }}</td></tr>
+    <tr><td class="kv-label">IVA facturación</td><td class="kv-value">{{ r.iva_facturacion_fmt }}</td></tr>
+    <tr><td class="kv-label">Fact. gravada (ICO)</td><td class="kv-value">{{ r.gravada_ico_fmt }}</td></tr>
+    <tr><td class="kv-label">Impoconsumo facturas</td><td class="kv-value">{{ r.impoconsumo_facturas_fmt }}</td></tr>
+    <tr><td class="kv-label">Total INC bolsas</td><td class="kv-value">{{ r.total_inc_bolsas_fmt }}</td></tr>
+  </table>
+  {% endwith %}
+</div>
+
+<div class="section-box">
+  <div class="section-heading">Resumen notas crédito</div>
+  {% with r=payload.resumen.notas_credito %}
+  <table class="kv-table">
+    <tr><td class="kv-label">Total notas crédito</td><td class="kv-value">{{ r.total_fmt }}</td></tr>
+    <tr><td class="kv-label">NC gravadas (IVA)</td><td class="kv-value">{{ r.gravada_iva_fmt }}</td></tr>
+    <tr><td class="kv-label">IVA NC</td><td class="kv-value">{{ r.iva_fmt }}</td></tr>
+    <tr><td class="kv-label">NC gravadas (ICO)</td><td class="kv-value">{{ r.gravada_ico_fmt }}</td></tr>
+    <tr><td class="kv-label">Impoconsumo NC</td><td class="kv-value">{{ r.impoconsumo_fmt }}</td></tr>
+  </table>
+  {% endwith %}
+</div>
+
+<div class="section-box">
+  <div class="section-heading">Ventas netas</div>
+  {% with r=payload.resumen.ventas_netas %}
+  <table class="kv-table">
+    <tr><td class="kv-label bold">Total ventas</td><td class="kv-value bold">{{ r.total_fmt }}</td></tr>
+    <tr><td class="kv-label">Ventas gravadas (IVA)</td><td class="kv-value">{{ r.gravada_iva_fmt }}</td></tr>
+    <tr><td class="kv-label">IVA ventas</td><td class="kv-value">{{ r.iva_fmt }}</td></tr>
+    <tr><td class="kv-label">Ventas gravadas (ICO)</td><td class="kv-value">{{ r.gravada_ico_fmt }}</td></tr>
+    <tr><td class="kv-label">Impoconsumo ventas</td><td class="kv-value">{{ r.impoconsumo_fmt }}</td></tr>
+    <tr><td class="kv-label">Total INC bolsas</td><td class="kv-value">{{ r.total_inc_bolsas_fmt }}</td></tr>
+  </table>
+  {% endwith %}
+</div>
+
+<div class="footer-box">
+  <div>Software desarrollado por: OCEANICSA</div>
+  <div>Nit: 901.057.473</div>
+  <div>https://oceanicsa.com/</div>
+</div>
+{% endblock %}

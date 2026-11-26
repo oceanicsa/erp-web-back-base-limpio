@@ -1,0 +1,17 @@
+{# Rejilla de filtros (2 columnas etiqueta/valor) #}
+<div style="border-radius: 6px; overflow: hidden; margin: 10px 0 8px 0; font-size: 7pt; border: 1px solid #e2e8f0;">
+    <table style="width: 100%; border-collapse: collapse; background: #fff;">
+        {% for fila in filtros_filas %}
+        <tr>
+            <td style="padding: 5px 10px; width: 28%; font-weight: 600; color: #1e3a5f; background: #f1f5f9;{% if not forloop.last %} border-bottom: 1px solid #e2e8f0;{% endif %}">{{ fila.0 }}</td>
+            {% if fila.2 %}
+            <td style="padding: 5px 10px; color: #334155;{% if not forloop.last %} border-bottom: 1px solid #e2e8f0;{% endif %}">{{ fila.1 }}</td>
+            <td style="padding: 5px 10px; width: 22%; font-weight: 600; color: #1e3a5f; background: #f1f5f9;{% if not forloop.last %} border-bottom: 1px solid #e2e8f0;{% endif %}">{{ fila.2 }}</td>
+            <td style="padding: 5px 10px; color: #334155;{% if not forloop.last %} border-bottom: 1px solid #e2e8f0;{% endif %}">{{ fila.3 }}</td>
+            {% else %}
+            <td style="padding: 5px 10px; color: #334155;{% if not forloop.last %} border-bottom: 1px solid #e2e8f0;{% endif %}" colspan="3">{{ fila.1 }}</td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </table>
+</div>

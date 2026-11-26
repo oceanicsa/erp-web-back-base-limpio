@@ -1,0 +1,17 @@
+{
+  "base_url": "http://localhost:8085",
+  "accounts": [
+    {
+      "label": "empresa_10",
+      "username": "usuario_sin_prefijo_o_email",
+      "password": "TU_PASSWORD",
+      "nit_empresa": "900000000"
+    },
+    {
+      "label": "empresa_11",
+      "username": "otro_usuario",
+      "password": "TU_PASSWORD",
+      "nit_empresa": "800000000"
+    }
+  ]
+}

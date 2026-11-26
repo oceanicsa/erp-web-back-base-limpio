@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"name": "tenant-back",
+			"path": "../../.."
+		},
+		{
+			"name": "tenant-front",
+			"path": "../../../../tenant-front"
+		},
+		{
+			"name": "admin-back",
+			"path": "../../../../admin-back"
+		}
+	],
+	"settings": {}
+}

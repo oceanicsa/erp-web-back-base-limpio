@@ -1,0 +1,20 @@
+{% extends "emails/base_correo.html" %}
+
+{% block email_title %}{{ asunto }}{% endblock %}
+{% block header_title %}{{ titulo_cabecera }} 📄{% endblock %}
+
+{% block content %}
+{% if tercero_nombre %}
+<p style="margin:0 0 18px;font-size:17px;line-height:1.75;color:#4b5563;">
+  Estimado(a) <strong style="color:#FF6F28;">{{ tercero_nombre }}</strong>:
+</p>
+{% endif %}
+{% for parrafo in parrafos %}
+<p style="margin:0{% if not forloop.last %} 0 18px{% endif %};font-size:17px;line-height:1.75;color:#4b5563;">{{ parrafo|linebreaksbr }}</p>
+{% endfor %}
+{% if empresa_correo %}
+<p style="margin:18px 0 0;font-size:15px;line-height:1.6;color:#6b7280;">
+  Si tiene alguna duda o necesita ayuda, por favor contáctenos al correo <strong>{{ empresa_correo }}</strong>.
+</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,82 @@
+log:
+  level: WARN
+
+entryPoints:
+  web:
+    address: ":80"
+  websecure:
+    address: ":443"
+
+certificatesResolvers:
+  letsencrypt:
+    acme:
+      email: "spineda@oceanicsa.com"
+      storage: /etc/traefik/acme/acme.json
+      httpChallenge:
+        entryPoint: web
+
+http:
+  middlewares:
+    operaciones-ratelimit:
+      rateLimit:
+        average: 30
+        burst: 60
+    redirect-to-https:
+      redirectScheme:
+        scheme: https
+        permanent: true
+
+  routers:
+    static-router-http:
+      rule: "Host(`operaciones.pymesoftware.co`) && (PathPrefix(`/static/`) || PathPrefix(`/media/`))"
+      entryPoints:
+        - web
+      service: nginx
+      priority: 10
+
+    static-router-https:
+      rule: "Host(`operaciones.pymesoftware.co`) && (PathPrefix(`/static/`) || PathPrefix(`/media/`))"
+      entryPoints:
+        - websecure
+      service: nginx
+      tls:
+        certResolver: letsencrypt
+      priority: 10
+
+    app-router-http:
+      rule: "Host(`operaciones.pymesoftware.co`)"
+      entryPoints:
+        - web
+      middlewares:
+        - redirect-to-https
+      service: django
+      priority: 1
+
+    app-router-https:
+      rule: "Host(`operaciones.pymesoftware.co`) && !HeadersRegexp(`Content-Encoding`, `(?i)(^|,|[[:space:]])br([[:space:]]|,|$)`)"
+      entryPoints:
+        - websecure
+      middlewares:
+        - operaciones-ratelimit
+      service: django
+      tls:
+        certResolver: letsencrypt
+      priority: 1
+
+  services:
+    django:
+      loadBalancer:
+        servers:
+          - url: http://django:8085
+        passHostHeader: true
+
+    nginx:
+      loadBalancer:
+        servers:
+          - url: http://nginx:80
+        passHostHeader: true
+
+providers:
+  file:
+    filename: /etc/traefik/traefik.yml
+    watch: true

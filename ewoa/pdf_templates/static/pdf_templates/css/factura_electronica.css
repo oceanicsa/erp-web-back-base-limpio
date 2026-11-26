@@ -1,0 +1,278 @@
+/**
+ * CSS específico para Factura Electrónica
+ * Estilos adicionales que extienden base.css
+ */
+
+/* Header de factura */
+.factura-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #333;
+}
+
+.factura-title {
+    text-align: center;
+    flex-grow: 1;
+    padding: 0 20px;
+}
+
+.factura-title h1 {
+    font-size: 18px;
+    color: #374151;
+    margin-bottom: 5px;
+}
+
+.sin-valor-fiscal {
+    color: #dc3545;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Sección de datos del documento */
+.doc-info {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    padding: 10px;
+    font-size: 9px;
+}
+
+.doc-info-row {
+    margin-bottom: 3px;
+}
+
+.doc-info-label {
+    font-weight: bold;
+    display: inline-block;
+    min-width: 100px;
+}
+
+/* Resolución DIAN */
+.resolucion-dian {
+    background: #f8fafc;
+    border: 1px solid #d1d5db;
+    padding: 8px;
+    margin: 10px 0;
+    font-size: 8px;
+    text-align: center;
+}
+
+/* Grid de emisor/adquiriente */
+.partes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.parte-box {
+    border: 1px solid #d1d5db;
+    padding: 10px;
+}
+
+.parte-box h3 {
+    background: #e8ecf0;
+    color: #374151;
+    padding: 5px;
+    margin: -10px -10px 10px -10px;
+    font-size: 11px;
+}
+
+.parte-field {
+    margin-bottom: 5px;
+    font-size: 8.5px;
+}
+
+.parte-field-label {
+    font-weight: bold;
+    display: inline-block;
+    min-width: 80px;
+    color: #666;
+}
+
+/* Tabla de items */
+.items-table {
+    margin: 15px 0;
+}
+
+.items-table th {
+    background: #e8ecf0;
+    color: #374151;
+    font-size: 8px;
+    text-align: center;
+}
+
+.items-table td {
+    font-size: 8.5px;
+}
+
+.items-table .col-numero {
+    width: 4%;
+    text-align: center;
+}
+
+.items-table .col-codigo {
+    width: 10%;
+}
+
+.items-table .col-cantidad {
+    width: 8%;
+    text-align: right;
+}
+
+.items-table .col-medida {
+    width: 8%;
+    text-align: center;
+}
+
+.items-table .col-descripcion {
+    width: 25%;
+}
+
+.items-table .col-valor {
+    width: 12%;
+    text-align: right;
+}
+
+.items-table .col-porcentaje {
+    width: 8%;
+    text-align: right;
+}
+
+.items-table .col-total {
+    width: 13%;
+    text-align: right;
+    font-weight: bold;
+}
+
+/* Resumen financiero */
+.resumen-financiero {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.impuestos-box {
+    border: 1px solid #d1d5db;
+}
+
+.totales-box {
+    border: 1px solid #d1d5db;
+}
+
+.resumen-header {
+    background: #e8ecf0;
+    color: #374151;
+    padding: 8px;
+    font-weight: bold;
+    font-size: 11px;
+}
+
+.resumen-content {
+    padding: 10px;
+}
+
+.totales-linea {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding: 5px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.totales-linea-label {
+    font-weight: bold;
+    color: #666;
+}
+
+.totales-linea-valor {
+    font-weight: bold;
+    color: #333;
+}
+
+.total-final {
+    background: #e9ecef;
+    padding: 10px;
+    margin-top: 10px;
+    border-top: 2px solid #d1d5db;
+}
+
+.total-final-label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.total-final-valor {
+    font-size: 16px;
+    font-weight: bold;
+    color: #374151;
+}
+
+.total-letras {
+    font-size: 8px;
+    color: #666;
+    font-style: italic;
+    margin-top: 5px;
+}
+
+/* Retenciones */
+.retenciones-table {
+    margin: 10px 0;
+}
+
+.retenciones-table th {
+    background: #e8ecf0;
+    color: #374151;
+}
+
+/* Medios de pago */
+.medios-pago-box {
+    border: 1px solid #dee2e6;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+/* CUFE */
+.cufe-section {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 2px solid #d1d5db;
+}
+
+.cufe-label {
+    font-weight: bold;
+    font-size: 10px;
+    margin-bottom: 5px;
+}
+
+.cufe-value {
+    font-family: 'Courier New', monospace;
+    font-size: 7px;
+    word-break: break-all;
+    background: #f8f9fa;
+    padding: 5px;
+    border: 1px solid #dee2e6;
+}
+
+/* Footer */
+.factura-footer {
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px solid #dee2e6;
+    font-size: 7px;
+    color: #666;
+}
+
+.footer-info {
+    margin-bottom: 5px;
+}
+
+.software-info {
+    text-align: center;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #dee2e6;
+}

@@ -1,0 +1,46 @@
+{
+    "python.defaultInterpreterPath": "./venv/bin/python",
+    "python.pythonPath": "./venv/bin/python",
+    "python.terminal.activateEnvironment": true,
+    "python.formatting.provider": "black",
+    "python.formatting.blackPath": "./venv/bin/black",
+    "python.formatting.blackArgs": [
+        "--line-length=88"
+    ],
+    "python.linting.enabled": true,
+    "python.linting.flake8Enabled": true,
+    "python.linting.flake8Args": [
+        "--max-line-length=88",
+        "--extend-ignore=E203,W503"
+    ],
+    "python.linting.autoflakeEnabled": true,
+    "python.linting.autoflakeArgs": [
+        "--remove-all-unused-imports",
+        "--in-place"
+    ],
+    "python.linting.pylintEnabled": false,
+    "python.linting.pylintArgs": [
+        "--disable=C0114,C0116,R0903,W0613"
+    ],
+    "python.sortImports.path": "./venv/bin/isort",
+    "python.sortImports.args": [
+        "--profile=black",
+        "--line-length=88"
+    ],
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        "source.organizeImports": "explicit",
+        "source.fixAll": "explicit"
+    },
+    "files.autoSave": "onFocusChange",
+    "python.terminal.activateEnvironment": true,
+    "python.terminal.activateEnvInCurrentTerminal": true,
+    "editor.rulers": [
+        88
+    ],
+    "editor.wordWrap": "wordWrapColumn",
+    "editor.wordWrapColumn": 88,
+    "editor.formatOnPaste": true,
+    "editor.formatOnType": true,
+    "python.linting.mypyEnabled": false
+}

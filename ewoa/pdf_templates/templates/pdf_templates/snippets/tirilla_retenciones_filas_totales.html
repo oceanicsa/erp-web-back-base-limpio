@@ -1,0 +1,10 @@
+{% if mostrar_retenciones_en_filas_totales and retenciones %}
+{% for retencion in retenciones %}
+  <div class="info-line totals-line-kv totals-line-kv--muted">
+    <span class="total-lbl">
+      {{ retencion.nombre }}{% if retencion.porcentaje_fmt %} ({{ retencion.porcentaje_fmt }}%){% endif %}:
+    </span>
+    <span class="total-val">${{ retencion.total_fmt }}</span>
+  </div>
+{% endfor %}
+{% endif %}

@@ -1,0 +1,6 @@
+{# Bloque derecha de cabecera: empresa + NIT + fecha (estilo pais.imprimir). #}
+{# Uso: {% include "pdf_templates/snippets/empresa_derecha_cabecera.html" %} #}
+{% load number_format %}
+<div style="font-size: 8.8pt; font-weight: 700; color: #1e3a5f; margin-bottom: 2px;">{{ empresa.razon_social }}</div>
+<div style="font-size: 7.3pt; color: #64748b;">{{ empresa|etiqueta_nit_empresa }}: {{ empresa.nit|default:"N/A"|formato_nit }}</div>
+<div style="font-size: 7pt; color: #64748b;">{{ fecha_generacion|formato_fecha_impresion }}</div>

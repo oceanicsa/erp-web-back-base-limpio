@@ -1,0 +1,66 @@
+{% extends "pdf_templates/base_informe.html" %}
+
+{% block title %}Desprendible de nómina{% endblock %}
+{% block titulo_informe %}Desprendible de nómina{% endblock %}
+{% block subtitulo_informe %}
+<div style="font-size: 8pt; color: #1e3a5f; margin-top: 6px; font-weight: 600;">
+  Periodo {{ fecha_inicio }} — {{ fecha_fin }}
+</div>
+{% endblock %}
+
+{% block content %}
+<table style="width: 100%; border-collapse: collapse; margin-top: 12px;">
+  <tr>
+    <td style="width: 28%; background: #eef3f8; padding: 4px 8px;">Empleado</td>
+    <td style="padding: 4px 8px;">{{ nombre }}</td>
+    <td style="width: 28%; background: #eef3f8; padding: 4px 8px;">Identificación</td>
+    <td style="padding: 4px 8px;">{{ identificacion }}</td>
+  </tr>
+  <tr>
+    <td style="background: #eef3f8; padding: 4px 8px;">Cargo</td>
+    <td style="padding: 4px 8px;">{{ cargo }}</td>
+    <td style="background: #eef3f8; padding: 4px 8px;">Contrato</td>
+    <td style="padding: 4px 8px;">{{ tipo_contrato }}</td>
+  </tr>
+  <tr>
+    <td style="background: #eef3f8; padding: 4px 8px;">Cuenta</td>
+    <td style="padding: 4px 8px;">{{ cuenta_bancaria }}</td>
+    <td style="background: #eef3f8; padding: 4px 8px;">Salario</td>
+    <td style="padding: 4px 8px;">{{ salario_mensual }}</td>
+  </tr>
+  <tr>
+    <td style="background: #eef3f8; padding: 4px 8px;">Auxilio de transporte</td>
+    <td style="padding: 4px 8px;">{{ auxilio_transporte }}</td>
+    <td style="background: #eef3f8; padding: 4px 8px;">Contacto</td>
+    <td style="padding: 4px 8px;">{{ empresa_telefono }} · {{ empresa_email }}</td>
+  </tr>
+  <tr>
+    <td style="background: #eef3f8; padding: 4px 8px;">Dirección</td>
+    <td colspan="3" style="padding: 4px 8px;">{{ empresa_direccion }}</td>
+  </tr>
+</table>
+
+<table style="width: 100%; border-collapse: collapse; margin-top: 14px;">
+  <thead>
+    <tr style="background: #e8eef5;">
+      <th style="padding: 4px 6px;">Descripción</th>
+      <th style="padding: 4px 6px;">Cantidad</th>
+      <th style="padding: 4px 6px;">Devengado</th>
+      <th style="padding: 4px 6px;">Deducido</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for linea in lineas %}
+    <tr>
+      <td style="padding: 3px 6px; border-bottom: 1px solid #e5e7eb;">{{ linea.descripcion }}</td>
+      <td style="padding: 3px 6px; border-bottom: 1px solid #e5e7eb;">{{ linea.cantidad }}</td>
+      <td style="padding: 3px 6px; border-bottom: 1px solid #e5e7eb;">{{ linea.devengado }}</td>
+      <td style="padding: 3px 6px; border-bottom: 1px solid #e5e7eb;">{{ linea.deducido }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p style="margin-top: 10px;">Devengos: {{ total_devengos }}</p>
+<p>Deducidos: {{ total_deducidos }}</p>
+<p style="margin-top: 8px; font-size: 11pt;"><strong>Neto: {{ neto }}</strong></p>
+{% endblock %}
