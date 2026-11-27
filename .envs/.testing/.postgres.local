@@ -1,11 +1,6 @@
-# PostgreSQL local para testing.local.yml / CI (sin RDS).
+# PostgreSQL local (testing.local.yml / contenedor postgres)
 POSTGRES_HOST=postgres
 POSTGRES_PORT=5432
-POSTGRES_DB=ewoa_test
+POSTGRES_DB=ewoa
 POSTGRES_USER=postgres
-POSTGRES_PASSWORD=ocsxxi2026
-ADMIN_POSTGRES_HOST=postgres
-ADMIN_POSTGRES_PORT=5432
-ADMIN_POSTGRES_DB=ewoa_test
-ADMIN_POSTGRES_USER=postgres
-ADMIN_POSTGRES_PASSWORD=ocsxxi2026
+POSTGRES_PASSWORD=change-me-local

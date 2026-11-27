@@ -5,6 +5,7 @@ PlanValidationError (403 + is_plan_error) cuando no se cumple la restricción, p
 el front muestre la alerta naranja.
 """
 
+from django.conf import settings
 from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import BasePermission
 
@@ -16,6 +17,15 @@ from ewoa.core.services.plan_validator import (
     count_bodegas_for_plan_limit,
     count_users_for_plan_limit,
 )
+
+
+def _on_prem_local_admin(request) -> bool:
+    if not getattr(settings, "ERP_SINGLE_TENANT", False):
+        return False
+    user = getattr(request, "user", None)
+    if not user or not user.is_authenticated:
+        return False
+    return bool(user.is_superuser or user.is_staff)
 
 
 def _plan_error_payload(message, errors=None):
@@ -121,6 +131,12 @@ class PlanActivoPermission(BasePermission):
     def has_permission(self, request, view):
         if not request.user or not request.user.is_authenticated:
             return False
+        if _on_prem_local_admin(request):
+            try:
+                request.plan_validator = PlanValidator(request)
+            except ValidationError:
+                pass
+            return True
         if not getattr(request.user, "empresa_id", None):
             return False
         try:
@@ -475,6 +491,8 @@ class RequireCanCreateUserPermission(BasePermission):
     """
 
     def has_permission(self, request, view):
+        if _on_prem_local_admin(request):
+            return True
         validator = getattr(request, "plan_validator", None)
         if validator is None:
             try:

@@ -12,6 +12,7 @@ from django.contrib.auth import get_user_model
 from django.utils import timezone
 
 from ewoa.core.models.suscriptor import SuscriptorEmpresa
+from ewoa.core.services.deployment_guards import assert_facturacion_electronica_enabled
 from ewoa.inventory.constants.tipo_documento_constants import TipoDocumentoConstants
 from ewoa.inventory.models.documentos import DocumentoElectronico, EstadoEnvioChoices
 from ewoa.inventory.services.documento_electronico_services import (
@@ -70,6 +71,7 @@ def ejecutar_envio_facturacion_electronica(
     Raises:
         Las mismas excepciones que validar_documento_para_envio / enviar_peticion
     """
+    assert_facturacion_electronica_enabled()
     if user is not None:
         documento_obj, documento_electronico = (
             DocumentoElectronicoService.validar_documento_para_envio(user, documento_id)

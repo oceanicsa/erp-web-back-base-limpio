@@ -19,12 +19,6 @@ from ewoa.core.errors.errores_empresa_comercial import (
     field_errors_desde_validation_error,
 )
 from ewoa.core.models.suscriptor import SuscriptorEmpresa
-from ewoa.core.services.admin_api_client import (
-    get_empresa_comercial as get_empresa_comercial_admin_api,
-)
-from ewoa.core.services.admin_api_client import (
-    patch_empresa_comercial as patch_empresa_comercial_admin_api,
-)
 from ewoa.core.utils.suscriptor_utils import (
     CAMPOS_CATALOGO_OTRA_BD,
     sincronizar_suscriptor_desde_empresa,
@@ -129,32 +123,8 @@ def patch_empresa_comercial_local(
 
 
 def get_empresa_comercial(empresa_id: int) -> dict[str, Any]:
-    try:
-        return get_empresa_comercial_local(empresa_id)
-    except ValueError as local_exc:
-        logger.info(
-            "Lectura local empresa %s falló (%s); intentando admin API",
-            empresa_id,
-            local_exc,
-        )
-        return get_empresa_comercial_admin_api(empresa_id)
+    return get_empresa_comercial_local(empresa_id)
 
 
 def patch_empresa_comercial(empresa_id: int, payload: dict[str, Any]) -> dict[str, Any]:
-    try:
-        return patch_empresa_comercial_local(empresa_id, payload)
-    except EmpresaComercialValidationError:
-        raise
-    except ValueError as local_exc:
-        msg = str(local_exc).lower()
-        if "no encontrada" not in msg:
-            raise
-        logger.info(
-            "Patch local empresa %s falló (%s); intentando admin API",
-            empresa_id,
-            local_exc,
-        )
-        try:
-            return patch_empresa_comercial_admin_api(empresa_id, payload)
-        except EmpresaComercialValidationError:
-            raise
+    return patch_empresa_comercial_local(empresa_id, payload)

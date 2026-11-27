@@ -1,10 +1,5 @@
-# PostgreSQL - Testing 2 (RDS vía PgBouncer del stack testing_2.yml)
-# ------------------------------------------------------------------------------
-POSTGRES_HOST=ewoa-test.cfmoeo9wpfuc.us-east-2.rds.amazonaws.com
+POSTGRES_HOST=postgres
 POSTGRES_PORT=5432
-POSTGRES_DB=ewoa_test
+POSTGRES_DB=ewoa
 POSTGRES_USER=postgres
-POSTGRES_PASSWORD=ocsxxi2026
-ADMIN_POSTGRES_DB=ewoa_test
-ADMIN_POSTGRES_USER=postgres
-ADMIN_POSTGRES_PASSWORD=ocsxxi2026
+POSTGRES_PASSWORD=change-me

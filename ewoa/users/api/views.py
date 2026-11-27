@@ -1836,6 +1836,8 @@ def _obtener_empresas_disponibles_para_usuario(user):
     Se excluye la empresa actual para soportar "cambiar de empresa" en frontend. Solo
     incluye empresas donde exista una cuenta activa y no eliminada para ese correo.
     """
+    if getattr(settings, "ERP_SINGLE_TENANT", False):
+        return []
     email_base = _email_base_from_user_email(getattr(user, "email", "") or "")
     if not email_base:
         return []
@@ -2453,6 +2455,15 @@ class SwitchCompanyView(APIView):
     permission_classes = (IsAuthenticated,)
 
     def post(self, request, format=None):
+        if getattr(settings, "ERP_SINGLE_TENANT", False):
+            return _error_cambio_empresa(
+                "Cambio de empresa no disponible",
+                "AUTH_011",
+                "Esta instalación usa una sola empresa.",
+                "Contacte al administrador local si necesita otro acceso.",
+                "nit_empresa",
+                status.HTTP_403_FORBIDDEN,
+            )
         _recover_default_db_if_aborted()
         usuario_destino = _usuario_cambio_empresa(request)
         if isinstance(usuario_destino, Response):

@@ -6,8 +6,6 @@ from django.views import defaults as default_views
 from django.views.generic.base import RedirectView, TemplateView
 from rest_framework.authtoken.views import obtain_auth_token
 
-from ewoa.core.views.admin_back_proxy import AdminBackProxyView
-
 # Servir archivos estáticos cuando se accede directamente a Django (desarrollo/testing)
 # En producción, estos archivos se sirven a través de nginx/Traefik
 static_urlpatterns = []
@@ -25,11 +23,6 @@ if settings.DEBUG or getattr(settings, "TESTING", False):
 
 urlpatterns = [
     path("", RedirectView.as_view(url=reverse_lazy("admin:index"))),
-    path(
-        "api-admin/<path:subpath>",
-        AdminBackProxyView.as_view(),
-        name="admin-back-proxy",
-    ),
     path("home", TemplateView.as_view(template_name="pages/home.html"), name="home"),
     path("grappelli/", include("grappelli.urls")),  # grappelli URLS
     # Django Admin, use {% url 'admin:index' %}

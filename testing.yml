@@ -26,14 +26,15 @@ services:
       - "host.docker.internal:host-gateway"
     environment:
       - TZ=America/Bogota # Zona horaria Colombia
-      - POSTGRES_HOST=${POSTGRES_HOST:-ewoa.cfmoeo9wpfuc.us-east-2.rds.amazonaws.com}
+      - POSTGRES_HOST=${POSTGRES_HOST:-postgres}
       - POSTGRES_PORT=${POSTGRES_PORT:-5432}
-      - POSTGRES_DB=${POSTGRES_DB:-ewoa_test}
+      - POSTGRES_DB=${POSTGRES_DB:-ewoa}
       - POSTGRES_USER=${POSTGRES_USER:-postgres}
-      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
-      # Por defecto NO forzamos ADMIN_* ni COMPANY_DB_* aqui.
-      # Se usan desde .env (comportamiento servidor) y solo se sobreescriben
-      # si se quiere probar pooler/local explicitamente.
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-change-me}
+      - ERP_SINGLE_TENANT=true
+      - ERP_FACTURACION_ELECTRONICA_ENABLED=false
+      - ERP_ADMIN_INTEGRATION_ENABLED=false
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-change-me}@${POSTGRES_HOST:-postgres}:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-ewoa}
       - CONN_MAX_AGE=0
       # AWS Route53 Configuration - TOMADAS DEL HOST (SEGURO)
       - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
@@ -43,10 +44,6 @@ services:
       - DOMAIN_NAME=${DOMAIN_NAME}
       - DEFAULT_IP_DESTINO=${DEFAULT_IP_DESTINO}
       - AWS_STORAGE_BUCKET_NAME=${AWS_STORAGE_BUCKET_NAME}
-      - FACLATAM_SQS_REGION=${FACLATAM_SQS_REGION}
-      - FACLATAM_SQS_REQUEST_QUEUE_URL=${FACLATAM_SQS_REQUEST_QUEUE_URL}
-      - FACLATAM_SQS_CALLBACK_QUEUE_URL=${FACLATAM_SQS_CALLBACK_QUEUE_URL}
-      - FACLATAM_SQS_DLQ_URL=${FACLATAM_SQS_DLQ_URL}
       - GOOGLE_APPLICATION_CREDENTIALS=${GOOGLE_APPLICATION_CREDENTIALS:-config/google-credentials/google-translate-credentials.json}
       - UVICORN_RELOAD=0
       - UVICORN_WORKERS=${UVICORN_WORKERS:-2}

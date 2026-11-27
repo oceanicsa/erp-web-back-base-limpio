@@ -45,13 +45,25 @@ USE_TZ = True
 LOCALE_PATHS = [str(ROOT_DIR / "locale")]
 DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
 
+# On-prem / base limpia (un solo PostgreSQL; sin admin-back obligatorio)
+# ------------------------------------------------------------------------------
+ERP_SINGLE_TENANT = env.bool("ERP_SINGLE_TENANT", default=True)
+ERP_FACTURACION_ELECTRONICA_ENABLED = env.bool(
+    "ERP_FACTURACION_ELECTRONICA_ENABLED", default=False
+)
+ERP_ADMIN_INTEGRATION_ENABLED = env.bool(
+    "ERP_ADMIN_INTEGRATION_ENABLED", default=False
+)
+
 # DATABASES
 # ------------------------------------------------------------------------------
 # https://docs.djangoproject.com/en/dev/ref/settings/#databases
 # Si está definido ADMIN_DATABASE_URL (o ADMIN_POSTGRES_*), se usa la BD del admin
 # como "default" solo para login y core; el router envía el resto a la BD de empresa.
 _admin_db_url = os.environ.get("ADMIN_DATABASE_URL")
-if _admin_db_url:
+if ERP_SINGLE_TENANT:
+    DATABASES = {"default": env.db("DATABASE_URL")}
+elif _admin_db_url:
     DATABASES = {"default": env.db("ADMIN_DATABASE_URL")}
 elif os.environ.get("ADMIN_POSTGRES_HOST"):
     # Construir config desde variables ADMIN_POSTGRES_* (misma BD que el admin)
@@ -89,7 +101,10 @@ CONN_MAX_AGE = DATABASES["default"]["CONN_MAX_AGE"]
 
 # True cuando "default" es la BD del admin (login): no tiene tablas ERP como log_evento.
 # No escribimos logs de acceso en login/logout para no depender de esa tabla.
-ADMIN_DB_AS_DEFAULT = bool(_admin_db_url or os.environ.get("ADMIN_POSTGRES_HOST"))
+if ERP_SINGLE_TENANT:
+    ADMIN_DB_AS_DEFAULT = False
+else:
+    ADMIN_DB_AS_DEFAULT = bool(_admin_db_url or os.environ.get("ADMIN_POSTGRES_HOST"))
 
 # Host y puerto fijos para las BDs de empresa (por empresa/suscriptor).
 # Si se definen, se usan para todas las conexiones a BDs de empresa en lugar de

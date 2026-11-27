@@ -24,6 +24,7 @@ from rest_framework.views import APIView
 from ewoa.conciliacion.errors.errores_conciliacion import (
     ConciliacionSinModuloContabilidadError,
 )
+from ewoa.core.services.deployment_guards import admin_integration_habilitada
 from ewoa.conciliacion.services.conciliacion_sso_service import (
     ConciliacionSsoError,
     iniciar_sso_conciliacion,
@@ -43,6 +44,14 @@ class ConciliacionSsoView(APIView):
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
+        if not admin_integration_habilitada():
+            return Response(
+                {
+                    "error": "Conciliación SaaS no disponible en esta instalación.",
+                    "code": "ADMIN_INTEGRATION_DISABLED",
+                },
+                status=status.HTTP_404_NOT_FOUND,
+            )
         user = request.user
         empresa = getattr(user, "empresa", None)
 

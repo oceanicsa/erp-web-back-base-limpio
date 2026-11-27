@@ -446,6 +446,8 @@ class DynamicDatabaseRouter:
         empresa / estado intermedio), el ORM enrutaba consultas del tenant a ``default``
         y los demás clientes veían datos vacíos.
         """
+        if getattr(settings, "ERP_SINGLE_TENANT", False):
+            return "default"
         try:
             from ewoa.core.middleware import (
                 get_current_db_name,

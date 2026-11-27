@@ -18,6 +18,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from ewoa.core.models.configuracion_general import ConfiguracionGeneral
+from ewoa.core.services.deployment_guards import assert_facturacion_electronica_enabled
 from ewoa.core.models.suscriptor import TipoPersonaEmpresaChoices
 from ewoa.core.services.company_db_resolver import (
     get_company_db_name,
@@ -1464,6 +1465,7 @@ class FaclatamService:
             FaclatamDocumentoNotFoundError: Si el documento no existe
             FaclatamValidationError: Si hay errores de validación
         """
+        assert_facturacion_electronica_enabled()
         # Validar que el documento existe
         qs = Documento.objects.filter(id=documento_id)
         if using_db:

@@ -6,17 +6,7 @@ from rest_framework.routers import DefaultRouter, SimpleRouter
 from ewoa.audit.api.views import BitacoraViewSet
 from ewoa.common.views.common import TablaGenericaViewSet
 from ewoa.common.views.version import VersionViewSet
-from ewoa.conciliacion.views.conciliacion_sso_view import ConciliacionSsoView
-from ewoa.conciliacion.views.documentos_electronicos_view import (
-    ConciliacionDocumentosElectronicosView,
-)
-from ewoa.core.views.anuncios_views import AnunciosPendientesView, AnuncioVistoView
-from ewoa.core.views.empresa_cobro_moneda_views import EmpresaCobroMonedaView
-from ewoa.core.views.empresa_datos_facturacion_views import (
-    EmpresaDatosFacturacionConsultarDianView,
-    EmpresaDatosFacturacionEstadoView,
-    EmpresaDatosFacturacionView,
-)
+from ewoa.core.views.deployment_profile import DeploymentProfileView
 from ewoa.core.views.habilitacion_dian import (
     ConfigurarSetPruebasView,
     ConsultarResolucionesView,
@@ -27,28 +17,6 @@ from ewoa.core.views.habilitacion_dian import (
     GuardarResolucionManualView,
     SoftwareOceanicView,
     SolicitarCertificadoCamerfirmaView,
-)
-from ewoa.core.views.internal_erp_mantenimiento_views import (
-    ErpAccesoPlataformaBloquearView,
-    ErpAccesoPlataformaDesbloquearView,
-    ErpAccesoPlataformaEstadoView,
-    InvalidateAllErpWebSessionsView,
-    InvalidateCompanySessionsView,
-)
-from ewoa.core.views.internal_views import (
-    ActualizarFacturaFoliosView,
-    FinalizarEmpresaBodegaUsuariosView,
-    GlobalAccessProvisionEmpresaView,
-    GlobalAccessReprovisionView,
-    ImpresionDirectaLimpiarPrintnodeView,
-    InvalidateCompanyDbBySchemaView,
-    InvalidateCompanyDbConfigView,
-    LimpiarMovimientosEjecutarView,
-    LimpiarMovimientosPreviewView,
-    NotificarResultadoPagoView,
-    RegistrarFoliosView,
-    TercerosActivosPorNitView,
-    VincularTiposComprobanteInventarioView,
 )
 from ewoa.core.views.parametrizacion_agente import (
     ParametrizacionAgenteConfirmarView,
@@ -69,19 +37,6 @@ from ewoa.core.views.parametrizacion_inicial import (
     ParametrizacionResponsableIvaView,
     ParametrizacionTarifasProductoPorDefectoView,
 )
-from ewoa.core.views.plan_onboarding_views import (
-    EmpresaOnboardingPlanGratuitoView,
-    EmpresaOnboardingPlanSuscribirView,
-)
-from ewoa.core.views.planes import PlanSuscripcionCotizarView, PlanSuscripcionListView
-from ewoa.core.views.provisioning_views import (
-    ProvisioningFinalizeView,
-    ProvisioningRetryView,
-    ProvisioningStatusView,
-)
-from ewoa.inventory.views.consulta_datos_tercero_admin_views import (
-    ConsultarDatosTerceroDianAdminView,
-)
 from ewoa.inventory.views.faclatam import (
     ConfiguracionInicialFaclatamView,
     ConfigurarEmpresaFaclatamView,
@@ -91,9 +46,6 @@ from ewoa.inventory.views.faclatam import (
     ConsultarCrearResolucionesDianView,
     FaclatamCallbackView,
     PruebasHabilitacionFaclatamView,
-)
-from ewoa.inventory.views.prueba_facturacion_electronica_admin_views import (
-    PruebaFacturacionElectronicaAdminView,
 )
 from ewoa.users.api.diploma_primer_mes_views import DiplomaPrimerMesViewSet
 from ewoa.users.api.erp_login_aviso_views import ErpLoginMantenimientoAvisoView
@@ -112,8 +64,6 @@ from ewoa.users.api.views import (
     LogEstadisticaFuncionalidadViewSet,
     LoginView,
     LogoutView,
-    MensajeriaSsoView,
-    OsdSsoView,
     PermissionViewSet,
     ResetPasswordViewSet,
     SwitchCompanyView,
@@ -165,6 +115,11 @@ router.register("version", VersionViewSet, basename="version")
 app_name = "api"
 
 urlpatterns = [
+    path(
+        "deployment-profile/",
+        DeploymentProfileView.as_view(),
+        name="deployment-profile",
+    ),
     path("auth/login/", LoginView.as_view()),
     path("auth/logout/", LogoutView.as_view()),
     path(
@@ -178,169 +133,7 @@ urlpatterns = [
         ErpLoginMantenimientoAvisoView.as_view(),
         name="auth-mantenimiento-aviso",
     ),
-    path("provisioning/status/", ProvisioningStatusView.as_view()),
-    path("provisioning/finalize/", ProvisioningFinalizeView.as_view()),
-    path("provisioning/retry/", ProvisioningRetryView.as_view()),
-    path(
-        "auth/conciliacion-sso/",
-        ConciliacionSsoView.as_view(),
-        name="auth-conciliacion-sso",
-    ),
-    path(
-        "auth/mensajeria-sso/", MensajeriaSsoView.as_view(), name="auth-mensajeria-sso"
-    ),
-    path("auth/osd-sso/", OsdSsoView.as_view(), name="auth-osd-sso"),
     path("info-empresa-usuario/", InfoEmpresaUsuarioView.as_view()),
-    path(
-        "anuncios/pendientes/",
-        AnunciosPendientesView.as_view(),
-        name="anuncios-pendientes",
-    ),
-    path(
-        "anuncios/<int:pk>/visto/",
-        AnuncioVistoView.as_view(),
-        name="anuncio-visto",
-    ),
-    path("planes/", PlanSuscripcionListView.as_view(), name="planes"),
-    path(
-        "planes/cotizar/", PlanSuscripcionCotizarView.as_view(), name="planes-cotizar"
-    ),
-    path(
-        "empresa/cobro-moneda/",
-        EmpresaCobroMonedaView.as_view(),
-        name="empresa-cobro-moneda",
-    ),
-    path(
-        "empresa/datos-facturacion/estado/",
-        EmpresaDatosFacturacionEstadoView.as_view(),
-        name="empresa-datos-facturacion-estado",
-    ),
-    path(
-        "empresa/datos-facturacion/",
-        EmpresaDatosFacturacionView.as_view(),
-        name="empresa-datos-facturacion",
-    ),
-    path(
-        "empresa/datos-facturacion/consultar-dian/",
-        EmpresaDatosFacturacionConsultarDianView.as_view(),
-        name="empresa-datos-facturacion-consultar-dian",
-    ),
-    path(
-        "empresa/onboarding-plan/gratuito/",
-        EmpresaOnboardingPlanGratuitoView.as_view(),
-        name="empresa-onboarding-plan-gratuito",
-    ),
-    path(
-        "empresa/onboarding-plan/suscribir/",
-        EmpresaOnboardingPlanSuscribirView.as_view(),
-        name="empresa-onboarding-plan-suscribir",
-    ),
-    path(
-        "internal/notificar-resultado-pago/",
-        NotificarResultadoPagoView.as_view(),
-        name="internal-notificar-resultado-pago",
-    ),
-    path(
-        "internal/folios/registrar/",
-        RegistrarFoliosView.as_view(),
-        name="internal-folios-registrar",
-    ),
-    path(
-        "internal/contabilidad/vincular-tipos-inventario/",
-        VincularTiposComprobanteInventarioView.as_view(),
-        name="internal-contabilidad-vincular-tipos-inventario",
-    ),
-    path(
-        "internal/empresas/terceros-activos/",
-        TercerosActivosPorNitView.as_view(),
-        name="internal-terceros-activos-por-nit",
-    ),
-    path(
-        "internal/folios/actualizar-factura/",
-        ActualizarFacturaFoliosView.as_view(),
-        name="internal-folios-actualizar-factura",
-    ),
-    path(
-        "internal/empresas/<int:empresa_id>/limpiar-movimientos/preview/",
-        LimpiarMovimientosPreviewView.as_view(),
-        name="internal-limpiar-movimientos-preview",
-    ),
-    path(
-        "internal/empresas/<int:empresa_id>/limpiar-movimientos/",
-        LimpiarMovimientosEjecutarView.as_view(),
-        name="internal-limpiar-movimientos-ejecutar",
-    ),
-    path(
-        "internal/empresas/<int:empresa_id>/impresion-directa/limpiar-printnode/",
-        ImpresionDirectaLimpiarPrintnodeView.as_view(),
-        name="internal-impresion-directa-limpiar-printnode",
-    ),
-    path(
-        "internal/acceso-erp/estado/",
-        ErpAccesoPlataformaEstadoView.as_view(),
-        name="internal-acceso-erp-estado",
-    ),
-    path(
-        "internal/acceso-erp/bloquear/",
-        ErpAccesoPlataformaBloquearView.as_view(),
-        name="internal-acceso-erp-bloquear",
-    ),
-    path(
-        "internal/acceso-erp/desbloquear/",
-        ErpAccesoPlataformaDesbloquearView.as_view(),
-        name="internal-acceso-erp-desbloquear",
-    ),
-    path(
-        "internal/sessions/invalidate-all/",
-        InvalidateAllErpWebSessionsView.as_view(),
-        name="internal-invalidate-all-sessions",
-    ),
-    path(
-        "internal/empresas/<int:empresa_id>/invalidate-sessions/",
-        InvalidateCompanySessionsView.as_view(),
-        name="internal-invalidate-empresa-sessions",
-    ),
-    path(
-        "internal/empresas/<int:empresa_id>/invalidate-db/",
-        InvalidateCompanyDbConfigView.as_view(),
-        name="internal-invalidate-empresa-db",
-    ),
-    # Por compatibilidad (si alguien llama sin slash final)
-    path(
-        "internal/empresas/<int:empresa_id>/invalidate-db",
-        InvalidateCompanyDbConfigView.as_view(),
-        name="internal-invalidate-empresa-db-no-slash",
-    ),
-    path(
-        "internal/empresas/invalidate-db-by-schema/",
-        InvalidateCompanyDbBySchemaView.as_view(),
-        name="internal-invalidate-empresa-db-by-schema",
-    ),
-    path(
-        "internal/global-access/provision-empresa/<int:empresa_id>/",
-        GlobalAccessProvisionEmpresaView.as_view(),
-        name="internal-global-access-provision-empresa",
-    ),
-    path(
-        "internal/global-access/finalizar-empresa-bodega/<int:empresa_id>/",
-        FinalizarEmpresaBodegaUsuariosView.as_view(),
-        name="internal-global-access-finalizar-empresa-bodega",
-    ),
-    path(
-        "internal/global-access/reprovision/",
-        GlobalAccessReprovisionView.as_view(),
-        name="internal-global-access-reprovision",
-    ),
-    path(
-        "internal/empresas/<int:empresa_id>/prueba-facturacion-electronica/",
-        PruebaFacturacionElectronicaAdminView.as_view(),
-        name="internal-prueba-facturacion-electronica",
-    ),
-    path(
-        "internal/empresas/<int:empresa_id>/consultar-datos-tercero-dian/",
-        ConsultarDatosTerceroDianAdminView.as_view(),
-        name="internal-consultar-datos-tercero-dian",
-    ),
     path("utils/", include("ewoa.utils.health_urls", namespace="health")),
     # Endpoint de prueba para notificaciones WebSocket (solo en DEBUG/testing)
     path("notificaciones/", include("ewoa.core.urls_notificaciones")),
@@ -363,13 +156,6 @@ urlpatterns = [
         include("ewoa.core.urls_public_consulta_dian"),
     ),
     path("contabilidad/", include("ewoa.contabilidad.urls")),
-    path("conciliacion/", include("ewoa.conciliacion.urls")),
-    path(
-        "documentos-electronicos/",
-        ConciliacionDocumentosElectronicosView.as_view(),
-        name="documentos-electronicos-conciliacion",
-    ),
-    path("marketing/", include("ewoa.marketing.urls")),
     path("nomina/", include("ewoa.nomina.urls")),
     path("cxc/", include("ewoa.cxc.urls")),
     path("cxp/", include("ewoa.cxp.urls")),

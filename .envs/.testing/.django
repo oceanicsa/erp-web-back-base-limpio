@@ -1,41 +1,18 @@
-# Django Testing
-# ------------------------------------------------------------------------------
-# Misma clave que operaciones / admin — passwords tenant en Admin DB (Fernet).
-FERNET_KEY=TFAHZy4B6PgSVTCff-8ca0pZPdjiAWfe5ughtJmWvP0=
+# Django — base limpia / on-prem
+FERNET_KEY=change-me-generate-fernet-key
 USE_DOCKER=yes
-# HTTPS / CDN (testing.pymesoftware.co): cookies Secure + Domain vía middleware2
-USE_PRODUCTION_DOMAIN=true
-# WooCommerce (contenedor) → ERP en el host (puerto publicado 8085)
-WOOCOMMERCE_ERP_PUBLIC_URL=http://host.docker.internal:8085/api
+USE_PRODUCTION_DOMAIN=false
 DJANGO_SETTINGS_MODULE=config.settings.test
-# Rechazar rutas de escáneres antes del stack Django (bots / internet)
-SCANNER_SHIELD_ENABLED=True
-# BD: 0 = usar servidor (POSTGRES_HOST del .env); 1 = usar Postgres del compose (host 'postgres')
+DJANGO_DEBUG=true
+SCANNER_SHIELD_ENABLED=false
 USE_LOCAL_DB_FOR_TESTS=0
-IPYTHONDIR=/app/.ipython
-PORT_IN_USE=8085
-PORT_SECOND=8085
 REDIS_URL=redis://redis:6379/0
 REDIS_EVENTS_URL=redis://redis:6379/2
-DJANGO_ADMIN_URL=admin/
-DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,18.191.50.11,3.140.167.13,oceanicunno.com,*.oceanicunno.com,pymesoftware.co,*.pymesoftware.co,testing.pymesoftware.co
-# DATABASE_URL no se usa cuando USE_LOCAL_DB_FOR_TESTS=0; se usan POSTGRES_* del .env
-DATABASE_URL=postgres://GVsURssSJbIllTxSSufAmRNVRpIxISGr:pk28Goj7RgWhTGrlpiYF35F9YBbJhwJj79TjW0SqRtzmmsXdK1eD6QZ73sHtQB0T@postgres:5432/ewoa_testing
-# Optimización local de login/WebSocket (poner en .env, no versionado):
-# ERP_LOGIN_LOCAL_SPEEDUPS=True|False
-# CHANNEL_LAYER_BACKEND=auto|redis|memory
-PASARELA_HOST=
-PASARELA_PORT=
-PASARELA_TOKEN=
-# Opcional en tu ``.env``: ERP_LOGIN_LOCAL_SPEEDUPS=True (login + WS sin Redis entre contenedores).
-# Forzar capa de canales: CHANNEL_LAYER_BACKEND=redis|memory|auto
-# Proxy provisioning → admin-back
-ADMIN_API_BASE_URL=http://adminv2.oceanicunno.com/api
-ADMIN_SERVICE_TOKEN=8Au_bUI-R7GceeBoes9oxlzZZVinyNlLgawdHPJaUcIyHjQ0aGU33IBLbUevPpqY-hx5c2ivn3CPTVEvft8C9Q
-# Consulta DIAN pública — mismo valor que en erp-web-back/.env
-CONSULTA_DIAN_PUBLIC_TOKEN=
-CONSULTA_DIAN_PUBLIC_EMPRESA_ID=15
-# SSO Comercial / Mensajería y OSD / Mesa de Ayuda (AppsMenu): secret compartido en .env
-# MENSAJERIA_SSO_URL=https://mensajeria.oceanicsa.com/api/sso
-# OSD_SSO_URL=https://osdpruebas.oceanicsa.com/api/sso/login/
-# MENSAJERIA_SSO_SECRET=
+DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
+DATABASE_URL=postgres://postgres:change-me-local@postgres:5432/ewoa
+ERP_SINGLE_TENANT=true
+ERP_FACTURACION_ELECTRONICA_ENABLED=false
+ERP_ADMIN_INTEGRATION_ENABLED=false
+ADMIN_API_BASE_URL=
+ADMIN_SERVICE_TOKEN=
+CONN_MAX_AGE=60

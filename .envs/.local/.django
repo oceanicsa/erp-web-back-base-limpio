@@ -1,19 +1,5 @@
-# General
-# ------------------------------------------------------------------------------
-USE_DOCKER=yes
-DJANGO_SETTINGS_MODULE=config.settings.local
-IPYTHONDIR=/app/.ipython
-PORT_IN_USE=8085
-PORT_SECOND=8085
-REDIS_URL=redis://redis:6379/0
-DJANGO_ADMIN_URL=admin/
-DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,18.191.50.11,3.140.167.13,192.168.10.6,oceanicunno.com,*.oceanicunno.com
-DJANGO_SECRET_KEY=rj3RHODbp865a3Tm54PkDdbbOREvh7M6gNNwoOVK4FiNvaRpEcNhmEGWGLrleZVY
-DATABASE_URL=postgres://GVsURssSJbIllTxSSufAmRNVRpIxISGr:pk28Goj7RgWhTGrlpiYF35F9YBbJhwJj79TjW0SqRtzmmsXdK1eD6QZ73sHtQB0T@postgres:5432/ewoa
-PASARELA_HOST=
-PASARELA_PORT=
-PASARELA_TOKEN=
-# Lectura factura FC compra (OpenRouter → gpt-4o-mini vision)
-OPENAI_API_KEY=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
-OPENAI_BASE_URL=https://openrouter.ai/api/v1
-OPENAI_VISION_MODEL=openai/gpt-4o-mini
+DJANGO_DEBUG=true
+ERP_SINGLE_TENANT=true
+ERP_FACTURACION_ELECTRONICA_ENABLED=false
+ERP_ADMIN_INTEGRATION_ENABLED=false
+DATABASE_URL=postgres://postgres:change-me@localhost:5432/ewoa

@@ -49,12 +49,10 @@ services:
       # Red interna docker (servicio postgres). Puerto publicado 5438 para no chocar con testing.yml (:5437).
       - POSTGRES_HOST=postgres
       - POSTGRES_PORT=5432
-      # base.py prioriza ADMIN_DATABASE_URL sobre ADMIN_POSTGRES_*; sin esto el .env seguiría usando RDS.
-      - ADMIN_DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-ocsxxi2026}@postgres:5432/${POSTGRES_DB:-ewoa_test}
-      - ADMIN_POSTGRES_HOST=postgres
-      - ADMIN_POSTGRES_PORT=5432
-      - COMPANY_DB_HOST=postgres
-      - COMPANY_DB_PORT=5432
+      - ERP_SINGLE_TENANT=true
+      - ERP_FACTURACION_ELECTRONICA_ENABLED=false
+      - ERP_ADMIN_INTEGRATION_ENABLED=false
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-change-me-local}@postgres:5432/${POSTGRES_DB:-ewoa}
       # Conexión directa a Postgres local: pooler no aplica
       - CONN_MAX_AGE=60
       - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
@@ -64,10 +62,6 @@ services:
       - DOMAIN_NAME=${DOMAIN_NAME}
       - DEFAULT_IP_DESTINO=${DEFAULT_IP_DESTINO}
       - AWS_STORAGE_BUCKET_NAME=${AWS_STORAGE_BUCKET_NAME}
-      - FACLATAM_SQS_REGION=${FACLATAM_SQS_REGION}
-      - FACLATAM_SQS_REQUEST_QUEUE_URL=${FACLATAM_SQS_REQUEST_QUEUE_URL}
-      - FACLATAM_SQS_CALLBACK_QUEUE_URL=${FACLATAM_SQS_CALLBACK_QUEUE_URL}
-      - FACLATAM_SQS_DLQ_URL=${FACLATAM_SQS_DLQ_URL}
       - GOOGLE_APPLICATION_CREDENTIALS=${GOOGLE_APPLICATION_CREDENTIALS:-config/google-credentials/google-translate-credentials.json}
       - UVICORN_RELOAD=1
       - UVICORN_WORKERS=1
