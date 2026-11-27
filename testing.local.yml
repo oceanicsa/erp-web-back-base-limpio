@@ -9,7 +9,9 @@
 # Tras cambios de migraciones o fallos de esquema en pytest (p. ej. columna inexistente):
 #   docker compose -f testing.local.yml exec django bash /app/scripts/testing-local-sync-pytest-db.sh
 #   # o manual: migrate + pytest ... --create-db
-# Bootstrap completo (CI): docker compose -f testing.local.yml exec django bash /app/scripts/testing-ci-bootstrap.sh
+# Bootstrap: start con RUN_DEFAULT_MIGRATE=1 → migrate_on_prem; instalación:
+#   docker compose -f testing.local.yml exec django bash /app/scripts/setup_on_prem.sh ...
+# CI: bash /app/scripts/testing-ci-bootstrap.sh
 #
 #   RUN_MULTITEN_ADMIN_DEFAULT_TESTS=1 docker compose ... exec django python -m pytest ewoa/...
 #

@@ -59,63 +59,12 @@ PY
 }
 
 if _should_run_default_migrate; then
-  echo "==> RUN_DEFAULT_MIGRATE=1: aplicando migrate en BD local (default/admin)..."
-  python /app/manage_prod.py migrate
-  python manage.py migrate --noinput
-  python manage.py instalar_trigger_saldos || echo "⚠️ Advertencia: No se pudo instalar el trigger de saldos (puede que ya exista)"
-  python manage.py instalar_trigger_verificacion_saldos || echo "⚠️ Advertencia: No se pudo instalar el trigger de verificación de saldos (puede que ya exista)"
-  python manage.py instalar_trigger_verificar_totales || echo "⚠️ Advertencia: No se pudo instalar el procedimiento de verificación de totales (puede que ya exista)"
-  python manage.py instalar_trigger_saldos_contables || echo "⚠️ Advertencia: No se pudo instalar el trigger de saldos contables (puede que ya exista)"
-  python manage.py crear_superadmin
-  python manage.py poblar_unidades_dian || echo "⚠️ Advertencia: No se pudo poblar unidades DIAN (puede que ya existan)"
-  python manage.py poblar_unidades_medida || echo "⚠️ Advertencia: No se pudo poblar unidades de medida (puede que ya existan)"
-  python manage.py poblar_medios_pago_dian || echo "⚠️ Advertencia: No se pudo poblar medios de pago DIAN (puede que ya existan)"
-  python manage.py poblar_formas_pago || echo "⚠️ Advertencia: No se pudo poblar formas de pago (puede que ya existan)"
-  python manage.py poblar_tipos_identificacion || echo "⚠️ Advertencia: No se pudo poblar tipos de identificación (puede que ya existan)"
-  python manage.py poblar_tercero_consumidor_final || echo "⚠️ Advertencia: No se pudo crear tercero Consumidor Final (puede que ya exista)"
-  python manage.py poblar_paises || echo "⚠️ Advertencia: No se pudo poblar países (puede que ya existan)"
-  python manage.py poblar_regiones || echo "⚠️ Advertencia: No se pudo poblar regiones (puede que ya existan)"
-  python manage.py poblar_ciudades || echo "⚠️ Advertencia: No se pudo poblar ciudades (puede que ya existan)"
-  python manage.py poblar_responsabilidades_dian || echo "⚠️ Advertencia: No se pudo poblar responsabilidades DIAN (puede que ya existan)"
-  python manage.py poblar_tipos_impuesto_dian || echo "⚠️ Advertencia: No se pudo poblar tipos de impuesto DIAN (puede que ya existan)"
-  python manage.py poblar_motivos_notas_dc || echo "⚠️ Advertencia: No se pudo poblar motivos de notas D/C DIAN (puede que ya existan)"
-  python manage.py poblar_tipos_operacion_dian || echo "⚠️ Advertencia: No se pudo poblar tipos de operación DIAN (puede que ya existan)"
-  python manage.py poblar_motivos_ajuste_ds || echo "⚠️ Advertencia: No se pudo poblar motivos de ajuste DS (puede que ya existan)"
-  python manage.py poblar_tipos_documento || echo "⚠️ Advertencia: No se pudo poblar tipos de documento (puede que ya existan)"
-  python manage.py poblar_plan_de_cuentas || echo "⚠️ Advertencia: No se pudo poblar plan de cuentas (puede que ya exista)"
-  python manage.py poblar_nomenclatura_direcciones_dian || echo "⚠️ Advertencia: No se pudo poblar nomenclatura de direcciones DIAN (puede que ya existan)"
-  python manage.py poblar_icui_tarifa || echo "⚠️ Advertencia: No se pudo poblar tarifas ICUI DIAN (puede que ya existan)"
-  python manage.py poblar_ibua_impuesto || echo "⚠️ Advertencia: No se pudo poblar rangos IBUA DIAN (puede que ya existan)"
-  python manage.py poblar_ibua_tarifa || echo "⚠️ Advertencia: No se pudo poblar tarifas IBUA DIAN (puede que ya existan)"
+  echo "==> RUN_DEFAULT_MIGRATE=1: bootstrap BD on-prem (migrate_on_prem)..."
+  bash /app/scripts/on-prem-db-bootstrap.sh
 elif [ -n "${ADMIN_POSTGRES_HOST:-}" ] || [ -n "${ADMIN_DATABASE_URL:-}" ]; then
-  echo "⚠️  BD default es la del admin (login); omitiendo migrate, triggers y poblaciones en default."
+  echo "⚠️  BD default es la del admin (login); omitiendo migrate_on_prem."
 else
-  python /app/manage_prod.py migrate
-  python manage.py migrate --noinput
-  python manage.py instalar_trigger_saldos || echo "⚠️ Advertencia: No se pudo instalar el trigger de saldos (puede que ya exista)"
-  python manage.py instalar_trigger_verificacion_saldos || echo "⚠️ Advertencia: No se pudo instalar el trigger de verificación de saldos (puede que ya exista)"
-  python manage.py instalar_trigger_verificar_totales || echo "⚠️ Advertencia: No se pudo instalar el procedimiento de verificación de totales (puede que ya exista)"
-  python manage.py crear_superadmin
-  python manage.py poblar_unidades_dian || echo "⚠️ Advertencia: No se pudo poblar unidades DIAN (puede que ya existan)"
-  python manage.py poblar_unidades_medida || echo "⚠️ Advertencia: No se pudo poblar unidades de medida (puede que ya existan)"
-  python manage.py poblar_medios_pago_dian || echo "⚠️ Advertencia: No se pudo poblar medios de pago DIAN (puede que ya existan)"
-  python manage.py poblar_formas_pago || echo "⚠️ Advertencia: No se pudo poblar formas de pago (puede que ya existan)"
-  python manage.py poblar_tipos_identificacion || echo "⚠️ Advertencia: No se pudo poblar tipos de identificación (puede que ya existan)"
-  python manage.py poblar_tercero_consumidor_final || echo "⚠️ Advertencia: No se pudo crear tercero Consumidor Final (puede que ya exista)"
-  python manage.py poblar_paises || echo "⚠️ Advertencia: No se pudo poblar países (puede que ya existan)"
-  python manage.py poblar_regiones || echo "⚠️ Advertencia: No se pudo poblar regiones (puede que ya existan)"
-  python manage.py poblar_ciudades || echo "⚠️ Advertencia: No se pudo poblar ciudades (puede que ya existan)"
-  python manage.py poblar_responsabilidades_dian || echo "⚠️ Advertencia: No se pudo poblar responsabilidades DIAN (puede que ya existan)"
-  python manage.py poblar_tipos_impuesto_dian || echo "⚠️ Advertencia: No se pudo poblar tipos de impuesto DIAN (puede que ya existan)"
-  python manage.py poblar_motivos_notas_dc || echo "⚠️ Advertencia: No se pudo poblar motivos de notas D/C DIAN (puede que ya existan)"
-  python manage.py poblar_tipos_operacion_dian || echo "⚠️ Advertencia: No se pudo poblar tipos de operación DIAN (puede que ya existan)"
-  python manage.py poblar_motivos_ajuste_ds || echo "⚠️ Advertencia: No se pudo poblar motivos de ajuste DS (puede que ya existan)"
-  python manage.py poblar_tipos_documento || echo "⚠️ Advertencia: No se pudo poblar tipos de documento (puede que ya existan)"
-  python manage.py poblar_plan_de_cuentas || echo "⚠️ Advertencia: No se pudo poblar plan de cuentas (puede que ya exista)"
-  python manage.py poblar_nomenclatura_direcciones_dian || echo "⚠️ Advertencia: No se pudo poblar nomenclatura de direcciones DIAN (puede que ya existan)"
-  python manage.py poblar_icui_tarifa || echo "⚠️ Advertencia: No se pudo poblar tarifas ICUI DIAN (puede que ya existan)"
-  python manage.py poblar_ibua_impuesto || echo "⚠️ Advertencia: No se pudo poblar rangos IBUA DIAN (puede que ya existan)"
-  python manage.py poblar_ibua_tarifa || echo "⚠️ Advertencia: No se pudo poblar tarifas IBUA DIAN (puede que ya existan)"
+  bash /app/scripts/on-prem-db-bootstrap.sh
 fi
 
 python /app/manage_prod.py collectstatic --noinput

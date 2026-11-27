@@ -26,86 +26,11 @@ _use_external_admin_db() {
   return 1
 }
 
+_ON_PREM_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 if _use_external_admin_db; then
-  echo "==> BD default es la del admin externo; omitiendo migrate, triggers y poblaciones en default."
+  echo "==> BD default es la del admin externo; omitiendo migrate_on_prem."
 else
-# Ejecutar migraciones
-python manage.py migrate --noinput
-
-# Instalar/actualizar trigger de saldos de inventario
-python manage.py instalar_trigger_saldos || echo "⚠️ Advertencia: No se pudo instalar el trigger de saldos (puede que ya exista)"
-
-# Instalar/actualizar trigger de verificación de saldos de inventario
-python manage.py instalar_trigger_verificacion_saldos || echo "⚠️ Advertencia: No se pudo instalar el trigger de verificación de saldos (puede que ya exista)"
-
-# Instalar/actualizar procedimiento de verificación de totales de documentos
-python manage.py instalar_trigger_verificar_totales || echo "⚠️ Advertencia: No se pudo instalar el procedimiento de verificación de totales (puede que ya exista)"
-
-# Instalar/actualizar trigger de saldos contables
-python manage.py instalar_trigger_saldos_contables || echo "⚠️ Advertencia: No se pudo instalar el trigger de saldos contables (puede que ya exista)"
-
-# Crear superadmin por defecto
-python manage.py crear_superadmin
-
-# Poblar datos maestros oficiales DIAN (Unidades de Medida DIAN)
-python manage.py poblar_unidades_dian || echo "⚠️ Advertencia: No se pudo poblar unidades DIAN (puede que ya existan)"
-
-# Poblar datos maestros de Unidades de Medida (relacionadas con DIAN)
-python manage.py poblar_unidades_medida || echo "⚠️ Advertencia: No se pudo poblar unidades de medida (puede que ya existan)"
-
-# Poblar datos maestros de Medios de Pago DIAN
-python manage.py poblar_medios_pago_dian || echo "⚠️ Advertencia: No se pudo poblar medios de pago DIAN (puede que ya existan)"
-
-# Poblar datos maestros de Formas de Pago (relacionadas con Medios de Pago DIAN)
-python manage.py poblar_formas_pago || echo "⚠️ Advertencia: No se pudo poblar formas de pago (puede que ya existan)"
-
-# Poblar datos maestros de Tipos de Identificación DIAN
-python manage.py poblar_tipos_identificacion || echo "⚠️ Advertencia: No se pudo poblar tipos de identificación (puede que ya existan)"
-
-# Tercero Consumidor Final (requiere tipos de identificación DIAN)
-python manage.py poblar_tercero_consumidor_final || echo "⚠️ Advertencia: No se pudo crear tercero Consumidor Final (puede que ya exista)"
-
-# Poblar datos maestros de Países
-python manage.py poblar_paises || echo "⚠️ Advertencia: No se pudo poblar países (puede que ya existan)"
-
-# Poblar datos maestros de Regiones (Departamentos de Colombia)
-python manage.py poblar_regiones || echo "⚠️ Advertencia: No se pudo poblar regiones (puede que ya existan)"
-
-# Poblar datos maestros de Ciudades (1123 ciudades de Colombia)
-python manage.py poblar_ciudades || echo "⚠️ Advertencia: No se pudo poblar ciudades (puede que ya existan)"
-
-# Poblar datos maestros de Responsabilidades DIAN
-python manage.py poblar_responsabilidades_dian || echo "⚠️ Advertencia: No se pudo poblar responsabilidades DIAN (puede que ya existan)"
-
-# Poblar datos maestros de Tipos de Impuesto DIAN
-python manage.py poblar_tipos_impuesto_dian || echo "⚠️ Advertencia: No se pudo poblar tipos de impuesto DIAN (puede que ya existan)"
-
-# Poblar datos maestros de Motivos de Notas Débito/Crédito DIAN
-python manage.py poblar_motivos_notas_dc || echo "⚠️ Advertencia: No se pudo poblar motivos de notas D/C DIAN (puede que ya existan)"
-
-# Poblar datos maestros de Tipos de Operación DIAN
-python manage.py poblar_tipos_operacion_dian || echo "⚠️ Advertencia: No se pudo poblar tipos de operación DIAN (puede que ya existan)"
-
-# Poblar datos maestros de Motivos de Ajuste Documento Soporte DIAN
-python manage.py poblar_motivos_ajuste_ds || echo "⚠️ Advertencia: No se pudo poblar motivos de ajuste DS (puede que ya existan)"
-# Poblar datos maestros de Tipos de Documento
-python manage.py poblar_tipos_documento || echo "⚠️ Advertencia: No se pudo poblar tipos de documento (puede que ya existan)"
-
-# Poblar plan de cuentas base (PUC clases 1-9; ampliar en contabilidad/sql/poblar_plan_de_cuentas.sql)
-python manage.py poblar_plan_de_cuentas || echo "⚠️ Advertencia: No se pudo poblar plan de cuentas (puede que ya exista)"
-
-# Poblar datos maestros de Nomenclatura de Direcciones DIAN
-python manage.py poblar_nomenclatura_direcciones_dian || echo "⚠️ Advertencia: No se pudo poblar nomenclatura de direcciones DIAN (puede que ya existan)"
-
-# Poblar datos maestros de Tarifas ICUI DIAN
-python manage.py poblar_icui_tarifa || echo "⚠️ Advertencia: No se pudo poblar tarifas ICUI DIAN (puede que ya existan)"
-
-# Poblar datos maestros de Rangos IBUA DIAN
-python manage.py poblar_ibua_impuesto || echo "⚠️ Advertencia: No se pudo poblar rangos IBUA DIAN (puede que ya existan)"
-
-# Poblar datos maestros de Tarifas IBUA DIAN
-python manage.py poblar_ibua_tarifa || echo "⚠️ Advertencia: No se pudo poblar tarifas IBUA DIAN (puede que ya existan)"
-
+  bash "${_ON_PREM_ROOT}/scripts/on-prem-db-bootstrap.sh"
 fi
 
 # ASGI (Django Channels). runserver WSGI cannot upgrade /ws/notificaciones/.

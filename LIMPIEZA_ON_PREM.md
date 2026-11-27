@@ -26,7 +26,11 @@ Plantilla: [.env.example](.env.example). No commitear secretos reales.
 
 ```bash
 docker compose -f testing.local.yml up -d --build
-docker compose -f testing.local.yml exec -T django python manage.py migrate
+# Con RUN_DEFAULT_MIGRATE=1 el contenedor ya ejecuta migrate_on_prem al arrancar.
+# Instalación nueva (recomendado, un solo paso):
+docker compose -f testing.local.yml exec -T django bash /app/scripts/setup_on_prem.sh \
+  --email admin@empresa.local --password 'TU_CLAVE'
+# O manual:
 docker compose -f testing.local.yml exec -T django python manage.py migrate_on_prem
 docker compose -f testing.local.yml exec -T django python manage.py bootstrap_on_prem \
   --nit 900123456 --razon-social "Mi Empresa" --link-superusers

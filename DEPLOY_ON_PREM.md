@@ -7,10 +7,8 @@
 
 ```bash
 docker compose -f testing.local.yml up -d
-docker compose -f testing.local.yml exec -T django python manage.py migrate_on_prem
-docker compose -f testing.local.yml exec -T django python manage.py bootstrap_on_prem \
-  --link-superusers
-docker compose -f testing.local.yml exec -T django python manage.py ensure_on_prem_administrator \
+# Arranque con RUN_DEFAULT_MIGRATE=1 ya corre migrate_on_prem en start.
+docker compose -f testing.local.yml exec -T django bash /app/scripts/setup_on_prem.sh \
   --email admin@empresa.local --password 'cambiar-me'
 ```
 

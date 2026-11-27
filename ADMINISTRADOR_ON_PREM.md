@@ -19,6 +19,17 @@ Rol expuesto al front: tipo **administrador** (`is_superuser` / `is_staff` / gru
 
 ## Crear el primer administrador
 
+### Opción 0 — script completo (BD + empresa + período + admin)
+
+```bash
+bash scripts/setup_on_prem.sh \
+  --email admin@empresa.local \
+  --password 'CLAVE_SEGURA'
+```
+
+Con Docker: `docker compose -f testing.local.yml exec -T django bash /app/scripts/setup_on_prem.sh ...`
+(`--skip-migrate` si el contenedor ya corrió `migrate_on_prem` en el start).
+
 ### Opción A — un solo comando (empresa + admin)
 
 ```bash
