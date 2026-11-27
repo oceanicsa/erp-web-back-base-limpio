@@ -1105,7 +1105,9 @@ class AllUsersViewSet(viewsets.ModelViewSet):
         )
         from ewoa.users.utils import sync_user_to_company_db
 
-        if not request.user.has_perm("users.change_user"):
+        from ewoa.users.on_prem_permissions import tiene_permiso_usuario
+
+        if not tiene_permiso_usuario(request.user, "users.change_user"):
             raise UserAccessDeniedError()
 
         user = self.get_object()
@@ -1432,7 +1434,9 @@ class AllUsersViewSet(viewsets.ModelViewSet):
     def create(self, request, *args, **kwargs):
         try:
             # Verificar permisos primero (límite de plan lo hace RequireCanCreateUserPermission)
-            if not request.user.has_perm("users.add_user"):
+            from ewoa.users.on_prem_permissions import tiene_permiso_usuario
+
+            if not tiene_permiso_usuario(request.user, "users.add_user"):
                 raise UserAccessDeniedError()
 
             serializer = UserCreateSerializer(
@@ -1578,8 +1582,9 @@ class AllUsersViewSet(viewsets.ModelViewSet):
 
     def update(self, request, *args, **kwargs):
         try:
-            # Verificar permisos primero
-            if not request.user.has_perm("users.change_user"):
+            from ewoa.users.on_prem_permissions import tiene_permiso_usuario
+
+            if not tiene_permiso_usuario(request.user, "users.change_user"):
                 raise UserAccessDeniedError()
 
             partial = kwargs.pop("partial", False)
@@ -1634,7 +1639,9 @@ class AllUsersViewSet(viewsets.ModelViewSet):
     def destroy(self, request, *args, **kwargs):
         try:
             # Verificar permisos primero
-            if not request.user.has_perm("users.delete_user"):
+            from ewoa.users.on_prem_permissions import tiene_permiso_usuario
+
+            if not tiene_permiso_usuario(request.user, "users.delete_user"):
                 raise UserAccessDeniedError()
 
             # Obtener la instancia del usuario

@@ -66,6 +66,16 @@ class Command(BaseCommand):
             default="",
             help="Asigna empresa_id solo a este email (opcional).",
         )
+        parser.add_argument(
+            "--admin-email",
+            default="",
+            help="Tras bootstrap, crea admin local (ensure_on_prem_administrator).",
+        )
+        parser.add_argument(
+            "--admin-password",
+            default="",
+            help="Clave del admin (no commitear).",
+        )
 
     def handle(self, *args, **options):
         try:
@@ -96,3 +106,21 @@ class Command(BaseCommand):
                 email=options["link_email"] or None,
             )
             self.stdout.write(f"Usuarios vinculados a empresa_id={empresa.id}: {linked}")
+
+        admin_email = (options["admin_email"] or "").strip()
+        admin_password = (options["admin_password"] or "").strip()
+        if admin_email and admin_password:
+            from ewoa.core.services.on_prem_admin_service import (
+                ensure_on_prem_administrator,
+            )
+
+            admin = ensure_on_prem_administrator(
+                email=admin_email,
+                password=admin_password,
+                empresa_id=empresa.id,
+            )
+            self.stdout.write(
+                self.style.SUCCESS(
+                    f"Administrador: id={admin.id} email={admin.email}"
+                )
+            )

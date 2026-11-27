@@ -75,9 +75,11 @@ Define qué mostrar en menú sin hardcodear SaaS.
 
 ### Administración de usuarios (on-prem)
 
-- CRUD: **`/api/all_users/`** (DRF, permisos Django `auth.*` / `users.*`).
-- Administrador local: `is_superuser` + `is_staff` + `empresa_id` (comando `ensure_on_prem_administrator`).
-- En on-prem, **staff/superuser** no tienen tope de plan al crear usuarios.
+Guía detallada: **[ADMINISTRADOR_ON_PREM.md](ADMINISTRADOR_ON_PREM.md)**.
+
+- CRUD: **`/api/all_users/`** en la **misma BD**.
+- Admin: `ensure_on_prem_administrator` o `bootstrap_on_prem --admin-email ...`.
+- **staff/superuser** gestionan usuarios sin tope de plan SaaS.
 
 ## 5. Rutas que ya no existen
 
