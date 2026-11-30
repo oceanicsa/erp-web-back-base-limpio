@@ -48,9 +48,22 @@ class CommonActionsMixin:
         return base_queryset.filter(query)
 
     def _search_display_serializer_class(self):
+        """Serializer para autocomplete: solo value + display_name.
+
+        display_serializer_class suele ser ReadSerializer (list/retrieve);
+        no reutilizarlo si no expone el contrato del autocomplete.
+        """
+        search_cls = getattr(self, "search_display_serializer_class", None)
+        if search_cls is not None:
+            return search_cls
+
         display_cls = getattr(self, "display_serializer_class", None)
         if display_cls is not None:
-            return display_cls
+            meta = getattr(display_cls, "Meta", None)
+            fields = getattr(meta, "fields", None)
+            if fields == ["value", "display_name"]:
+                return display_cls
+
         return create_display_serializer(self.queryset.model)
 
     @action(detail=False, methods=["get"], permission_classes=[DjangoModelPermissions])
